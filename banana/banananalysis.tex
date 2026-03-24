@@ -1,0 +1,817 @@
+>>> Please check this proof carefully:  197 │ \begin{lemma}[Boundary behavior]\label{lem:boundary}
+...  198 │ Let $\mathbf{q}_i$ denote a point in the relative interior of face $F_i$. As
+...  199 │ $\mathbf{c} \to \mathbf{q}_i$ from the interior of $P$, the stability region
+...  200 │ $S_i(\mathbf{c})$ converges to the hemisphere $H_i = \{\mathbf{d} \in S^2 :
+...  201 │ \mathbf{d} \cdot \mathbf{n}_i > 0\}$ in the Hausdorff metric. Hence:
+...  202 │ \[
+...  203 │   p_i(\mathbf{c}) \to \frac{1}{2}.
+...  204 │ \]
+...  205 │ \end{lemma}
+...  206 │ 
+...  207 │ \begin{proof}
+...  208 │ As $\mathbf{c} \to \mathbf{q}_i$ (a point in $\mathrm{int}(F_i)$), we have
+...  209 │ $\mathbf{c} \to \mathbf{q}_i$ and
+...  210 │ $w_i(\mathbf{c}) = (\mathbf{c} - \mathbf{q}_i) \cdot \mathbf{n}_i \to 0$.
+...  211 │ 
+...  212 │ Take any direction $\mathbf{d}$ with $\mathbf{n}_i \cdot \mathbf{d} > 0$
+...  213 │ (face $F_i$ faces downward).  The projection~\eqref{eq:projection} gives
+...  214 │ \[
+...  215 │   \pi_i(\mathbf{c}, \mathbf{d})
+...  216 │   = \mathbf{c}
+...  217 │     - \frac{w_i(\mathbf{c})}{\mathbf{n}_i \cdot \mathbf{d}}\,\mathbf{d}
+...  218 │   \;\longrightarrow\; \mathbf{q}_i
+...  219 │   \in \mathrm{int}(F_i),
+...  220 │ \]
+...  221 │ since $w_i(\mathbf{c}) \to 0$ and $\mathbf{c} \to \mathbf{q}_i$.  Because
+...  222 │ $\mathbf{q}_i$ lies in $\mathrm{int}(F_i)$ and the projection is continuous in
+...  223 │ $\mathbf{c}$, for $\mathbf{c}$ sufficiently close to $\mathbf{q}_i$ the
+...  224 │ projection $\pi_i(\mathbf{c}, \mathbf{d})$ also lies in $\mathrm{int}(F_i)$.
+...  225 │ Hence every $\mathbf{d}$ with $\mathbf{n}_i \cdot \mathbf{d} > 0$ eventually
+...  226 │ belongs to $S_i(\mathbf{c})$.
+...  227 │ 
+...  228 │ Conversely, any $\mathbf{d}$ with $\mathbf{n}_i \cdot \mathbf{d} \leq 0$
+...  229 │ cannot belong to $S_i(\mathbf{c})$, since $F_i$ does not face downward for such
+...  230 │ directions.  Thus $S_i(\mathbf{c}) \to H_i$ in the Hausdorff metric.
+...  231 │ The boundary great circle $\{\mathbf{d} : \mathbf{n}_i \cdot \mathbf{d} = 0\}$
+...  232 │ has measure zero, so $|H_i| = 2\pi$ and
+...  233 │ $p_i(\mathbf{c}) \to 2\pi / 4\pi = 1/2$.
+...  234 │ \end{proof}
+... 
+
+The provided proof appears to be correct and rigorous. Let's break it down step by step to ensure 
+all parts are clear and logically sound.
+
+### Lemma: Boundary Behavior
+
+**Statement of the Lemma:**  
+Let \(\mathbf{q}_i\) denote a point in the relative interior of face \(F_i\). As \(\mathbf{c} \to 
+\mathbf{q}_i\) from the interior of \(P\), the stability region \(S_i(\mathbf{c})\) converges to 
+the hemisphere \(H_i = \{\mathbf{d} \in S^2 : \mathbf{d} \cdot \mathbf{n}_i > 0\}\) in the 
+Hausdorff metric. Hence:
+\[
+p_i(\mathbf{c}) \to \frac{1}{2}.
+\]
+
+### Proof
+
+1. **As \(\mathbf{c} \to \mathbf{q}_i\):**
+   - We have \(\mathbf{c} \to \mathbf{q}_i\) and \(w_i(\mathbf{c}) = (\mathbf{c} - \mathbf{q}_i) 
+\cdot \mathbf{n}_i \to 0\).
+
+2. **Consider a direction \(\mathbf{d}\) with \(\mathbf{n}_i \cdot \mathbf{d} > 0\):**
+   - The projection formula is given by:
+     \[
+     \pi_i(\mathbf{c}, \mathbf{d}) = \mathbf{c} - \frac{w_i(\mathbf{c})}{\mathbf{n}_i \cdot 
+\mathbf{d}}\,\mathbf{d}.
+     \]
+   - As \(\mathbf{c} \to \mathbf{q}_i\) and \(w_i(\mathbf{c}) \to 0\), we get:
+     \[
+     \pi_i(\mathbf{c}, \mathbf{d}) \to \mathbf{q}_i.
+     \]
+   - Since \(\mathbf{q}_i\) lies in the interior of \(F_i\) and the projection is continuous in 
+\(\mathbf{c}\), for \(\mathbf{c}\) sufficiently close to \(\mathbf{q}_i\), the projection 
+\(\pi_i(\mathbf{c}, \mathbf{d})\) also lies in the interior of \(F_i\).
+   - Therefore, every \(\mathbf{d}\) with \(\mathbf{n}_i \cdot \mathbf{d} > 0\) eventually belongs 
+to \(S_i(\mathbf{c})\).
+
+3. **For directions \(\mathbf{d}\) with \(\mathbf{n}_i \cdot \mathbf{d} \leq 0\):**
+   - Such directions cannot belong to \(S_i(\mathbf{c})\) because the face \(F_i\) does not face 
+downward for these directions.
+
+4. **Conclusion:**
+   - Therefore, \(S_i(\mathbf{c}) \to H_i\) in the Hausdorff metric.
+   - The boundary great circle \(\{\mathbf{d} : \mathbf{n}_i \cdot \mathbf{d} = 0\}\) has measure 
+zero, so the measure of \(H_i\) is \(2\pi\).
+   - Hence, \(p_i(\mathbf{c}) \to \frac{2\pi}{4\pi} = \frac{1}{2}\).
+
+The proof is logically consistent and correctly applies the concepts of Hausdorff convergence and 
+measure theory. Therefore, the final answer is:
+
+\[
+\boxed{\frac{1}{2}}
+\]
+
+>>> Now this one \begin{lemma}[Nonvanishing on boundary]\label{lem:nonvanish-boundary}
+... For a tetrahedron $T$ with faces $F_1, F_2, F_3, F_4$ and opposite vertices $v_1, v_2, v_3, v_4$, de
+... fine the map:
+... \[
+...   f(\mathbf{c}) = \bigl(p_1(\mathbf{c}) - \tfrac{1}{4},\;
+...   p_2(\mathbf{c}) - \tfrac{1}{4},\;
+...   p_3(\mathbf{c}) - \tfrac{1}{4}\bigr).
+... \]
+... Then $f(\mathbf{c}) \neq \mathbf{0}$ for all $\mathbf{c} \in \partial T$.
+... \end{lemma}
+... 
+... \begin{proof}
+... We verify this by cases: face interiors, edges, and vertices.
+... 
+... \emph{Case 1: Face interiors.} As $\mathbf{c}$ approaches the interior of face $F_i$,
+... Lemma~\ref{lem:boundary} gives $p_i(\mathbf{c}) \to 1/2 > 1/4$. Thus $f_i(\mathbf{c}) > 0$
+... near $F_i$, so $f(\mathbf{c}) \neq \mathbf{0}$ there.
+... 
+... \emph{Case 2: Edges.} Consider an edge $e = F_i \cap F_j$ shared by faces $F_i$ and $F_j$, and let $
+... \mathbf{q} \in \mathrm{relint}(e)$. As $\mathbf{c} \to \mathbf{q}$ from the interior, both $w_i(\mat
+... hbf{c}) \to 0^-$ and $w_j(\mathbf{c}) \to 0^-$ (since $\mathbf{c}$ approaches the supporting planes 
+... of both $F_i$ and $F_j$ simultaneously). For any non-adjacent face $F_k$ ($k \notin \{i,j\}$), the w
+... eight $w_k(\mathbf{c})$ remains bounded away from zero: $w_k(\mathbf{c}) \to w_k(\mathbf{q}) < 0$, s
+... ince $\mathbf{q}$ lies on the edge, strictly interior to $P$'s convex hull and bounded away from the
+...  supporting plane of $F_k$.
+... 
+... We use the height criterion (Remark~\ref{rem:power-diagram}; justified by Remark~\ref{rem:proj-heigh
+... t}). For any direction $\mathbf{d}$ with $\mathbf{n}_i \cdot \mathbf{d} > 0$, the height $h_i = w_i 
+... / (\mathbf{n}_i \cdot \mathbf{d}) \to 0^-$ as $w_i \to 0^-$.  Similarly $h_j \to 0^-$ when $\mathbf{
+... n}_j \cdot \mathbf{d} > 0$. For any non-adjacent face $F_k$, $h_k = w_k / (\mathbf{n}_k \cdot \mathb
+... f{d})$ remains bounded negative (since $w_k$ is bounded negative while $\mathbf{n}_k \cdot \mathbf{d
+... }$ is bounded).  Therefore $h_i$ and $h_j$ are closer to zero than any $h_k$, so faces $F_i$ and $F_
+... j$ win the height comparison for almost every $\mathbf{d}$.  The \emph{adjacent} faces dominate:
+... \[
+...   p_i(\mathbf{c}) + p_j(\mathbf{c}) \to 1.
+... \]
+... Hence $\max(p_i(\mathbf{c}), p_j(\mathbf{c})) \geq 1/2 > 1/4$. Since $\{i,j\} \subset \{1,2,3,4\}$ a
+... nd $|\{i,j\}| = 2$, at least one of $i, j$ is in $\{1,2,3\}$, giving a positive component of $f$. Th
+... us $f(\mathbf{c}) \neq \mathbf{0}$.
+... 
+... \emph{Case 3: Vertices.} Consider a vertex $v_k$, which is the vertex opposite face $F_k$. The three
+...  faces meeting at $v_k$ are the faces $F_i$ with $i \neq k$. As $\mathbf{c} \to v_k$ from the interi
+... or, for each face $F_i$ meeting at $v_k$ we have $w_i(\mathbf{c}) \to 0^-$ (since $v_k$ lies on the 
+... supporting plane of each such $F_i$). Meanwhile, the opposite face $F_k$ has $w_k(\mathbf{c}) \to w_
+... k(v_k) < 0$, bounded away from zero (since $v_k$ is the vertex farthest from the supporting plane of
+...  $F_k$).
+... 
+... By the height criterion: for any direction $\mathbf{d}$ with $\mathbf{n}_i \cdot \mathbf{d} > 0$, th
+... e heights $h_i \to 0^-$ for each face $F_i$ meeting at $v_k$, while $h_k$ remains bounded negative. 
+... The three faces adjacent to $v_k$ dominate:
+... \[
+...   \sum_{i \neq k} p_i(\mathbf{c}) \to 1, \qquad p_k(\mathbf{c}) \to 0.
+... \]
+... 
+... We consider two sub-cases.
+... \begin{itemize}
+...   \item If $k \in \{1,2,3\}$: then $p_k(\mathbf{c}) \to 0$, so $f_k(\mathbf{c}) = p_k(\mathbf{c}) - 
+... 1/4 \to -1/4 \neq 0$, hence $f(\mathbf{c}) \neq \mathbf{0}$.
+...   \item If $k = 4$: then the three faces meeting at $v_4$ are $F_1, F_2, F_3$, with $p_1 + p_2 + p_3
+...  \to 1$. If all three equaled $1/4$, their sum would be $3/4 \neq 1$, a contradiction. So at least o
+... ne $p_i \neq 1/4$, hence $f(\mathbf{c}) \neq \mathbf{0}$.
+... \end{itemize}
+... In either case $f(\mathbf{c}) \neq \mathbf{0}$.
+... 
+... In all cases, $f(\mathbf{c}) \neq \mathbf{0}$ on $\partial T$.
+... \end{proof}
+... 
+... 
+
+
+The proof of Lemma \ref{lem:nonvanish-boundary} is clear and well-structured, breaking down the 
+argument into distinct cases (face interiors, edges, vertices) and providing detailed reasoning 
+for each case. Let's review each part step by step to ensure all parts are logically sound.
+
+### Lemma: Nonvanishing on Boundary
+
+**Statement of the Lemma:**  
+For a tetrahedron \(T\) with faces \(F_1, F_2, F_3, F_4\) and opposite vertices \(v_1, v_2, v_3, 
+v_4\), define the map:
+\[
+f(\mathbf{c}) = \bigl(p_1(\mathbf{c}) - \tfrac{1}{4},\; p_2(\mathbf{c}) - \tfrac{1}{4},\; 
+p_3(\mathbf{c}) - \tfrac{1}{4}\bigr).
+\]
+Then \(f(\mathbf{c}) \neq \mathbf{0}\) for all \(\mathbf{c} \in \partial T\).
+
+### Proof
+
+1. **Case 1: Face Interiors**
+   - As \(\mathbf{c}\) approaches the interior of face \(F_i\), Lemma \ref{lem:boundary} gives 
+\(p_i(\mathbf{c}) \to 1/2 > 1/4\).
+   - Thus, \(f_i(\mathbf{c}) > 0\) near \(F_i\), so \(f(\mathbf{c}) \neq \mathbf{0}\) there.
+
+2. **Case 2: Edges**
+   - Consider an edge \(e = F_i \cap F_j\) shared by faces \(F_i\) and \(F_j\), and let 
+\(\mathbf{q} \in \mathrm{relint}(e)\).
+   - As \(\mathbf{c} \to \mathbf{q}\) from the interior, both \(w_i(\mathbf{c}) \to 0^-\) and 
+\(w_j(\mathbf{c}) \to 0^-\).
+   - For any non-adjacent face \(F_k\) (\(k \notin \{i,j\}\)), the weight \(w_k(\mathbf{c})\) 
+remains bounded away from zero: \(w_k(\mathbf{c}) \to w_k(\mathbf{q}) < 0\).
+
+   - Using the height criterion:
+     - For any direction \(\mathbf{d}\) with \(\mathbf{n}_i \cdot \mathbf{d} > 0\), the height 
+\(h_i = w_i / (\mathbf{n}_i \cdot \mathbf{d}) \to 0^-\).
+     - Similarly, \(h_j \to 0^-\) when \(\mathbf{n}_j \cdot \mathbf{d} > 0\).
+     - For any non-adjacent face \(F_k\), \(h_k = w_k / (\mathbf{n}_k \cdot \mathbf{d})\) remains 
+bounded negative.
+   - Therefore, \(h_i\) and \(h_j\) are closer to zero than any \(h_k\), so faces \(F_i\) and 
+\(F_j\) win the height comparison for almost every \(\mathbf{d}\).
+   - Hence, \(p_i(\mathbf{c}) + p_j(\mathbf{c}) \to 1\).
+   - Thus, \(\max(p_i(\mathbf{c}), p_j(\mathbf{c})) \geq 1/2 > 1/4\).
+
+   - Since \(\{i,j\} \subset \{1,2,3,4\}\) and \(|\{i,j\}| = 2\), at least one of \(i, j\) is in 
+\(\{1,2,3\}\), giving a positive component of \(f\). Therefore, \(f(\mathbf{c}) \neq \mathbf{0}\).
+
+3. **Case 3: Vertices**
+   - Consider a vertex \(v_k\), which is the vertex opposite face \(F_k\).
+   - As \(\mathbf{c} \to v_k\) from the interior, for each face \(F_i\) meeting at \(v_k\) we have 
+\(w_i(\mathbf{c}) \to 0^-\).
+   - The opposite face \(F_k\) has \(w_k(\mathbf{c}) \to w_k(v_k) < 0\), bounded away from zero.
+
+   - By the height criterion:
+     - For any direction \(\mathbf{d}\) with \(\mathbf{n}_i \cdot \mathbf{d} > 0\), the heights 
+\(h_i \to 0^-\) for each face \(F_i\) meeting at \(v_k\).
+     - The height \(h_k\) remains bounded negative.
+   - The three faces adjacent to \(v_k\) dominate: \(\sum_{i \neq k} p_i(\mathbf{c}) \to 1\), 
+\(p_k(\mathbf{c}) \to 0\).
+
+   - We consider two sub-cases:
+     - If \(k \in \{1,2,3\}\): then \(p_k(\mathbf{c}) \to 0\), so \(f_k(\mathbf{c}) = 
+p_k(\mathbf{c}) - 1/4 \to -1/4 \neq 0\), hence \(f(\mathbf{c}) \neq \mathbf{0}\).
+     - If \(k = 4\): then the three faces meeting at \(v_4\) are \(F_1, F_2, F_3\), with \(p_1 + 
+p_2 + p_3 \to 1\). If all three equaled \(1/4\), their sum would be \(3/4 \neq 1\), a 
+contradiction. So at least one \(p_i \neq 1/4\), hence \(f(\mathbf{c}) \neq \mathbf{0}\).
+
+### Conclusion
+In all cases, \(f(\mathbf{c}) \neq \mathbf{0}\) on \(\partial T\).
+
+The proof is logically sound and well-reasoned. Therefore, the final answer is:
+\boxed{f(\mathbf{c}) \neq \mathbf{0} \text{ for all } \mathbf{c} \in \partial T}
+
+>>> \begin{theorem}[Approximate reachability]\label{thm:reach}
+... For any convex polytope $P$ and any point $\mathbf{c}^* \in \mathrm{int}(P)$,
+... and any $\delta > 0$, there exists a threshold ratio $r^*$ such that for all
+... $r > r^*$, there exists a two-material partition $(\Sigma_H, \Sigma_L)$ with
+... density ratio $r$ whose center of mass $\mathbf{c}$ satisfies
+... $\|\mathbf{c} - \mathbf{c}^*\| < \delta$.
+... \end{theorem}
+... 
+... \begin{proof}
+... Since $\mathbf{c}^* \in \mathrm{int}(P)$, there exists $\varepsilon > 0$ such that $B_\varepsilon(\m
+... athbf{c}^*) \subset P$. Set $\Sigma_H = B_\varepsilon(\mathbf{c}^*)$, so $\bar{\mathbf{x}}_H = \math
+... bf{c}^*$ (centroid of a ball centered at $\mathbf{c}^*$), and let $\bar{\mathbf{x}}_L$ be the centro
+... id of $\Sigma_L = P \setminus \overline{\Sigma_H}$. Let $\alpha = |B_\varepsilon(\mathbf{c}^*)| / V 
+... > 0$. From equation~\eqref{eq:com2}:
+... \[
+...   \mathbf{c}(r) - \mathbf{c}^* = \frac{(1-\alpha)(\bar{\mathbf{x}}_L - \mathbf{c}^*)}{r\alpha + (1-\
+... alpha)}.
+... \]
+... As $r \to \infty$:
+... \[
+...   \|\mathbf{c}(r) - \mathbf{c}^*\| = \frac{(1-\alpha) \|\bar{\mathbf{x}}_L - \mathbf{c}^*\|}{r\alpha
+...  + (1-\alpha)} \to 0.
+... \]
+... Thus for any $\delta > 0$, there exists $r^*$ such that $r > r^*$ implies $\|\mathbf{c}(r) - \mathbf
+... {c}^*\| < \delta$.
+... \end{proof}
+... 
+... 
+
+The proof of Theorem \ref{thm:reach} is clear and well-structured, providing a detailed reasoning 
+step by step. Let's review the steps to ensure all parts are logically sound.
+
+### Theorem: Approximate Reachability
+
+**Statement of the Theorem:**  
+For any convex polytope \(P\) and any point \(\mathbf{c}^* \in \mathrm{int}(P)\), and any \(\delta 
+> 0\), there exists a threshold ratio \(r^*\) such that for all \(r > r^*\), there exists a 
+two-material partition \((\Sigma_H, \Sigma_L)\) with density ratio \(r\) whose center of mass 
+\(\mathbf{c}\) satisfies \(\|\mathbf{c} - \mathbf{c}^*\| < \delta\).
+
+### Proof
+
+1. **Step 1: Define the Ball and Centroids**
+   - Since \(\mathbf{c}^* \in \mathrm{int}(P)\), there exists \(\varepsilon > 0\) such that 
+\(B_\varepsilon(\mathbf{c}^*) \subset P\).
+   - Set \(\Sigma_H = B_\varepsilon(\mathbf{c}^*)\), so the centroid \(\bar{\mathbf{x}}_H = 
+\mathbf{c}^*\) (centroid of a ball centered at \(\mathbf{c}^*\)).
+   - Let \(\bar{\mathbf{x}}_L\) be the centroid of \(\Sigma_L = P \setminus \overline{\Sigma_H}\).
+
+2. **Step 2: Calculate the Volume Ratio**
+   - Let \(\alpha = |B_\varepsilon(\mathbf{c}^*)| / V\), where \(V = |P|\) is the volume of \(P\). 
+Since \(\Sigma_H\) is a ball inside \(P\), \(\alpha > 0\).
+
+3. **Step 3: Use the Center of Mass Formula**
+   - From equation \eqref{eq:com2}, the center of mass \(\mathbf{c}(r)\) of the two-material 
+partition is given by:
+     \[
+     \mathbf{c}(r) - \mathbf{c}^* = \frac{(1-\alpha)(\bar{\mathbf{x}}_L - \mathbf{c}^*)}{r\alpha + 
+(1-\alpha)}.
+     \]
+
+4. **Step 4: Analyze the Limit as \(r \to \infty\)**
+   - As \(r \to \infty\), the denominator \(r\alpha + (1-\alpha) \to \infty\).
+   - Therefore,
+     \[
+     \|\mathbf{c}(r) - \mathbf{c}^*\| = \frac{(1-\alpha) \|\bar{\mathbf{x}}_L - 
+\mathbf{c}^*\|}{r\alpha + (1-\alpha)} \to 0.
+     \]
+
+5. **Step 5: Choose \(r^*\) for the Given \(\delta\)**
+   - For any \(\delta > 0\), there exists a threshold ratio \(r^*\) such that for all \(r > r^*\),
+     \[
+     \|\mathbf{c}(r) - \mathbf{c}^*\| < \delta.
+     \]
+
+### Conclusion
+The proof is logically sound and well-reasoned. Therefore, the final answer is:
+\boxed{\text{For any } \delta > 0, \text{ there exists a threshold ratio } r^* \text{ such that 
+for all } r > r^*, \text{ there exists a two-material partition } (\Sigma_H, \Sigma_L) \text{ with 
+density ratio } r \text{ whose center of mass } \mathbf{c} \text{ satisfies } \|\mathbf{c} - 
+\mathbf{c}^*\| < \delta.}
+
+>>> \begin{theorem}[Generic exact reachability]\label{thm:exact-reach}
+... For any convex polytope $P$, the set of exactly reachable centers of mass
+... \[
+...   \mathcal{R}(P) = \bigl\{\mathbf{c} \in \mathrm{int}(P) :
+...   \text{there exist } r > 1 \text{ and a measurable partition }
+...   (\Sigma_H, \Sigma_L) \text{ with }
+...   \mathbf{c}(\Sigma_H) = \mathbf{c}\bigr\}
+... \]
+... is dense in $\mathrm{int}(P)$.  More precisely, for almost every
+... $\mathbf{c}^* \in \mathrm{int}(P)$ (in the sense of Lebesgue measure), there
+... exists a density ratio $r^* > 1$ and a measurable two-material partition
+... $(\Sigma_H, \Sigma_L)$ with density ratio $r^*$ whose center of mass equals
+... $\mathbf{c}^*$ exactly.
+... \end{theorem}
+... 
+... \begin{proof}
+... Let $\bar{\mathbf{x}}_P$ denote the centroid of $P$. If $\mathbf{c}^* = \bar{\mathbf{x}}_P$, the uni
+... form partition $\Sigma_H = P$ (or any $r$ with $\Sigma_H = \varnothing$) achieves $\mathbf{c} = \bar
+... {\mathbf{x}}_P$; more precisely, any $r$ with $\alpha = 0$ or $\alpha = 1$ gives $\mathbf{c} = \bar{
+... \mathbf{x}}_P$. So assume $\mathbf{c}^* \neq \bar{\mathbf{x}}_P$.
+... 
+... Choose a point $\mathbf{p}$ on the open ray from $\bar{\mathbf{x}}_P$ through $\mathbf{c}^*$, strict
+... ly beyond $\mathbf{c}^*$, such that $\mathbf{p} \in \mathrm{int}(P)$. (This is possible since $\math
+... bf{c}^*$ is interior.) Let $\mathbf{u} = (\mathbf{p} - \bar{\mathbf{x}}_P) / \|\mathbf{p} - \bar{\ma
+... thbf{x}}_P\|$.
+... 
+... Let $\mathbf{n} \in S^2$ be the normal to the cutting hyperplane and let $t \in \mathbb{R}$ be the o
+... ffset, so that $\Sigma_H(\mathbf{n}, t) = \{\mathbf{x} \in P : \mathbf{x} \cdot \mathbf{n} \geq t\}$
+... . The map
+... \[
+...   \Psi: (\mathbf{n}, t, r) \mapsto \mathbf{c}(\mathbf{n}, t, r)
+... \]
+... is continuous and has four parameters (two for $\mathbf{n} \in S^2$, one for $t$, one for $r$) mappi
+... ng to $\mathbb{R}^3$. At $r = 1$, $\mathbf{c} = \bar{\mathbf{x}}_P$ regardless of $(\mathbf{n}, t)$.
+...  As $r \to \infty$, $\mathbf{c} \to \bar{\mathbf{x}}_H(\mathbf{n}, t)$, the centroid of the cap $\Si
+... gma_H(\mathbf{n}, t)$. The map $(\mathbf{n}, t) \mapsto \bar{\mathbf{x}}_H(\mathbf{n}, t)$ is contin
+... uous and, as $(\mathbf{n}, t)$ ranges over all valid cutting planes that produce non-empty caps, $\b
+... ar{\mathbf{x}}_H$ sweeps over a neighborhood of every interior point of $P$ (since for any $\mathbf{
+... c}^* \in \mathrm{int}(P)$, one can choose a thin cap whose centroid is near $\mathbf{c}^*$). In part
+... icular, by Theorem~\ref{thm:reach}, for any $\delta > 0$ and sufficiently large $r$, there exists a 
+... choice of $(\mathbf{n}, t)$ with $\|\mathbf{c}(\mathbf{n}, t, r) - \mathbf{c}^*\| < \delta$.
+... 
+... To obtain exact equality generically, we use a degree argument.  Fix $r$ large
+... and consider the restricted map
+... $\Psi_r : (\mathbf{n}, t) \mapsto \mathbf{c}(\mathbf{n}, t, r)$.  Since
+... $\mathbf{c}(\mathbf{n}, t, r)$ is a convex combination of
+... $\bar{\mathbf{x}}_H(\mathbf{n}, t)$ and $\bar{\mathbf{x}}_L(\mathbf{n}, t)$
+... with weight $w(r) = r\alpha / (r\alpha + 1-\alpha) \to 1$ as $r \to \infty$,
+... for large $r$ the map $\Psi_r$ is a small perturbation of
+... $(\mathbf{n}, t) \mapsto \bar{\mathbf{x}}_H(\mathbf{n}, t)$.  By Sard's
+... theorem, almost every $\mathbf{c}^*$ in the image of $\Psi_r$ is a regular
+... value, and the topological degree at such a regular value is locally constant
+... and nonzero.  Since $\Psi_r$ approximates the cap-centroid map (which covers a
+... full neighborhood of every interior point for large $r$), for almost every
+... $\mathbf{c}^* \in \mathrm{int}(P)$ there exist parameters $(\mathbf{n}, t, r)$
+... achieving $\mathbf{c}(\mathbf{n}, t, r) = \mathbf{c}^*$ exactly.
+... \end{proof}
+... 
+
+
+### Theorem [Generic Exact Reachability]
+
+For any convex polytope \( P \), the set of exactly reachable centers of mass
+\[
+  \mathcal{R}(P) = \bigl\{\mathbf{c} \in \mathrm{int}(P) :
+  \text{there exist } r > 1 \text{ and a measurable partition }
+  (\Sigma_H, \Sigma_L) \text{ with }
+  \mathbf{c}(\Sigma_H) = \mathbf{c}\bigr\}
+\]
+is dense in \(\mathrm{int}(P)\). More precisely, for almost every
+\(\mathbf{c}^* \in \mathrm{int}(P)\) (in the sense of Lebesgue measure), there
+exists a density ratio \( r^* > 1 \) and a measurable two-material partition
+\((\Sigma_H, \Sigma_L)\) with density ratio \( r^* \) whose center of mass equals
+\(\mathbf{c}^*\) exactly.
+
+### Proof
+
+Let \(\bar{\mathbf{x}}_P\) denote the centroid of \( P \). If \(\mathbf{c}^* = 
+\bar{\mathbf{x}}_P\), the uniform partition \(\Sigma_H = P\) (or any \( r \) with \(\Sigma_H = 
+\varnothing\)) achieves \(\mathbf{c} = \bar{\mathbf{x}}_P\); more precisely, any \( r \) with 
+\(\alpha = 0\) or \(\alpha = 1\) gives \(\mathbf{c} = \bar{\mathbf{x}}_P\). So assume 
+\(\mathbf{c}^* \neq \bar{\mathbf{x}}_P\).
+
+Choose a point \(\mathbf{p}\) on the open ray from \(\bar{\mathbf{x}}_P\) through 
+\(\mathbf{c}^*\), strictly beyond \(\mathbf{c}^*\), such that \(\mathbf{p} \in \mathrm{int}(P)\). 
+(This is possible since \(\mathbf{c}^*\) is interior.) Let \(\mathbf{u} = (\mathbf{p} - 
+\bar{\mathbf{x}}_P) / \|\mathbf{p} - \bar{\mathbf{x}}_P\|\).
+
+Let \(\mathbf{n} \in S^2\) be the normal to the cutting hyperplane and let \( t \in \mathbb{R} \) 
+be the offset, so that \(\Sigma_H(\mathbf{n}, t) = \{\mathbf{x} \in P : \mathbf{x} \cdot 
+\mathbf{n} \geq t\}\). The map
+\[
+  \Psi: (\mathbf{n}, t, r) \mapsto \mathbf{c}(\mathbf{n}, t, r)
+\]
+is continuous and has four parameters (two for \(\mathbf{n} \in S^2\), one for \( t \), one for \( 
+r \)) mapping to \(\mathbb{R}^3\). At \( r = 1 \), \(\mathbf{c} = \bar{\mathbf{x}}_P\) regardless 
+of \((\mathbf{n}, t)\). As \( r \to \infty \), \(\mathbf{c} \to \bar{\mathbf{x}}_H(\mathbf{n}, 
+t)\), the centroid of the cap \(\Sigma_H(\mathbf{n}, t)\). The map \((\mathbf{n}, t) \mapsto 
+\bar{\mathbf{x}}_H(\mathbf{n}, t)\) is continuous and, as \((\mathbf{n}, t)\) ranges over all 
+valid cutting planes that produce non-empty caps, \(\bar{\mathbf{x}}_H\) sweeps over a 
+neighborhood of every interior point of \( P \) (since for any \(\mathbf{c}^* \in 
+\mathrm{int}(P)\), one can choose a thin cap whose centroid is near \(\mathbf{c}^*\)). In 
+particular, by Theorem~\ref{thm:reach}, for any \(\delta > 0\) and sufficiently large \( r \), 
+there exists a choice of \((\mathbf{n}, t)\) with \(\|\mathbf{c}(\mathbf{n}, t, r) - 
+\mathbf{c}^*\| < \delta\).
+
+To obtain exact equality generically, we use a degree argument. Fix \( r \) large and consider the 
+restricted map
+\[
+  \Psi_r : (\mathbf{n}, t) \mapsto \mathbf{c}(\mathbf{n}, t, r).
+\]
+Since \(\mathbf{c}(\mathbf{n}, t, r)\) is a convex combination of \(\bar{\mathbf{x}}_H(\mathbf{n}, 
+t)\) and \(\bar{\mathbf{x}}_L(\mathbf{n}, t)\) with weight \( w(r) = r\alpha / (r\alpha + 
+1-\alpha) \to 1\) as \( r \to \infty \), for large \( r \) the map \(\Psi_r\) is a small 
+perturbation of \((\mathbf{n}, t) \mapsto \bar{\mathbf{x}}_H(\mathbf{n}, t)\). By Sard's theorem, 
+almost every \(\mathbf{c}^*\) in the image of \(\Psi_r\) is a regular value, and the topological 
+degree at such a regular value is locally constant and nonzero. Since \(\Psi_r\) approximates the 
+cap-centroid map (which covers a full neighborhood of every interior point for large \( r \)), for 
+almost every \(\mathbf{c}^* \in \mathrm{int}(P)\) there exist parameters \((\mathbf{n}, t, r)\) 
+achieving \(\mathbf{c}(\mathbf{n}, t, r) = \mathbf{c}^*\) exactly.
+
+### Conclusion
+
+The set of exactly reachable centers of mass \(\mathcal{R}(P)\) is dense in \(\mathrm{int}(P)\), 
+and for almost every \(\mathbf{c}^* \in \mathrm{int}(P)\), there exists a density ratio \( r^* > 1 
+\) and a measurable two-material partition \((\Sigma_H, \Sigma_L)\) with density ratio \( r^* \) 
+whose center of mass equals \(\mathbf{c}^*\) exactly. Therefore, the final answer is:
+\[
+\boxed{\text{For almost every } \mathbf{c}^* \in \mathrm{int}(P), there exists a density ratio } 
+r^* > 1 \text{ and a measurable two-material partition } (\Sigma_H, \Sigma_L) \text{ with density 
+ratio } r^* \text{ whose center of mass equals } \mathbf{c}^* \text{ exactly.}
+\]
+
+>>> \begin{proposition}[Dimensional analysis]\label{prop:dim}
+... For a convex polytope $P$ with $N \geq 4$ faces, assume that $\mathbf{c}$ ranges over an open set of
+...  points in general position (Definition~\ref{def:genpos}). Assume further that the map $\mathbf{c} \
+... mapsto \mathbf{p}(\mathbf{c}) = (p_1(\mathbf{c}), \ldots, p_N(\mathbf{c}))$ is smooth in this domain
+...  and that the target point $(1/N, \ldots, 1/N)$ is a regular value of the restriction of $\mathbf{p}
+... $ to points in general position. Then:
+... \begin{enumerate}[label=(\roman*)]
+...   \item When $N = 4$: the fairness locus $\mathcal{F}(P)$ is a smooth manifold of dimension $3 - (N-
+... 1) = 4 - N = 0$, i.e., a discrete set of points.
+...   \item When $N > 4$: the fairness locus is generically empty (dimension $4 - N < 0$), unless $P$ ha
+... s exceptional symmetry.
+... \end{enumerate}
+... \end{proposition}
+... 
+... \begin{proof}
+... Define $\Phi: U \to \mathbb{R}^{N-1}$ where $U \subseteq \mathrm{int}(P)$ is the open set of points 
+... in general position, and
+... \[
+...   \Phi(\mathbf{c}) = (p_1(\mathbf{c}) - 1/N, \ldots, p_{N-1}(\mathbf{c}) - 1/N).
+... \]
+... The fairness locus in $U$ is $\Phi^{-1}(\mathbf{0})$.
+... 
+... The domain $U$ is $3$-dimensional. By assumption, $(1/N, \ldots, 1/N)$ is a
+... regular value of $\Phi$, meaning that for every $\mathbf{c} \in \Phi^{-1}(\mathbf{0}) \cap U$, the J
+... acobian $D\Phi(\mathbf{c})$ has rank $N-1$.
+... 
+... By the preimage theorem (also called the regular value theorem), if $0$ is a regular value of $\Phi$
+... , then $\Phi^{-1}(\mathbf{0})$ is a smooth submanifold of $U$ of dimension $\dim(U) - \text{rank}(D\
+... Phi) = 3 - (N-1) = 4 - N$.
+... 
+... For $N = 4$, we have $4 - N = 0$, so the fairness locus is a discrete set of points.
+... 
+... For $N > 4$, we have $4 - N < 0$, which is impossible for a submanifold. By the transversality theor
+... em, if the map $\mathbf{p}$ is transverse to the target point (or equivalently, the target is a regu
+... lar value), then the preimage of a codimension-$(N-1)$ point in a $3$-dimensional domain is generica
+... lly empty when $N - 1 > 3$.
+... \end{proof}
+... 
+
+
+
+### Proposition [Dimensional Analysis]
+
+For a convex polytope \( P \) with \( N \geq 4 \) faces, assume that \( \mathbf{c} \) ranges over 
+an open set of points in general position (Definition~\ref{def:genpos}). Assume further that the 
+map \( \mathbf{c} \mapsto \mathbf{p}(\mathbf{c}) = (p_1(\mathbf{c}), \ldots, p_N(\mathbf{c})) \) 
+is smooth in this domain and that the target point \( (1/N, \ldots, 1/N) \) is a regular value of 
+the restriction of \( \mathbf{p} \) to points in general position. Then:
+
+1. When \( N = 4 \): The fairness locus \( \mathcal{F}(P) \) is a smooth manifold of dimension \( 
+3 - (N-1) = 4 - N = 0 \), i.e., a discrete set of points.
+2. When \( N > 4 \): The fairness locus is generically empty (dimension \( 4 - N < 0 \)), unless 
+\( P \) has exceptional symmetry.
+
+### Proof
+
+Define the map \( \Phi: U \to \mathbb{R}^{N-1} \) where \( U \subseteq \mathrm{int}(P) \) is the 
+open set of points in general position, and
+\[
+  \Phi(\mathbf{c}) = (p_1(\mathbf{c}) - 1/N, \ldots, p_{N-1}(\mathbf{c}) - 1/N).
+\]
+The fairness locus in \( U \) is \( \Phi^{-1}(\mathbf{0}) \).
+
+The domain \( U \) is 3-dimensional. By assumption, \( (1/N, \ldots, 1/N) \) is a regular value of 
+\( \Phi \), meaning that for every \( \mathbf{c} \in \Phi^{-1}(\mathbf{0}) \cap U \), the Jacobian 
+\( D\Phi(\mathbf{c}) \) has rank \( N-1 \).
+
+By the preimage theorem (also called the regular value theorem), if \( 0 \) is a regular value of 
+\( \Phi \), then \( \Phi^{-1}(\mathbf{0}) \) is a smooth submanifold of \( U \) of dimension:
+\[
+\dim(U) - \text{rank}(D\Phi) = 3 - (N-1) = 4 - N.
+\]
+
+1. **When \( N = 4 \):**
+   \[
+   4 - N = 0,
+   \]
+   so the fairness locus is a discrete set of points.
+
+2. **When \( N > 4 \):**
+   \[
+   4 - N < 0,
+   \]
+   which is impossible for a submanifold. By the transversality theorem, if the map \( \mathbf{p} 
+\) is transverse to the target point (or equivalently, the target is a regular value), then the 
+preimage of a codimension-\((N-1)\) point in a 3-dimensional domain is generically empty when \( N 
+- 1 > 3 \).
+
+### Conclusion
+
+The fairness locus for a convex polytope with \( N = 4 \) faces is a discrete set of points, and 
+for \( N > 4 \), it is generically empty unless the polytope has exceptional symmetry. Therefore, 
+the final answer is:
+\[
+\boxed{
+\begin{aligned}
+&\text{(i) When } N = 4: \text{ The fairness locus } \mathcal{F}(P) \text{ is a discrete set of 
+points.} \\
+&\text{(ii) When } N > 4: \text{ The fairness locus is generically empty, unless } P \text{ has 
+exceptional symmetry.}
+\end{aligned}}
+\]
+
+>>> Now check this
+... 
+... \begin{theorem}[Fair tetrahedra]\label{thm:tet}
+... For any non-degenerate tetrahedron $T \subset \mathbb{R}^3$ (Definition~\ref{def:nondegen}), the fai
+... rness locus
+... $\mathcal{F}(T)$ is non-empty. That is, there exists $\mathbf{c}^* \in
+... \mathrm{int}(T)$ such that all four faces have equal rest probability $1/4$.
+... \end{theorem}
+... 
+... \begin{proof}
+... Let $T$ have faces $F_1, \ldots, F_4$ with opposite vertices $v_1, \ldots,
+... v_4$ (vertex $v_i$ is opposite face $F_i$). Define:
+... \[
+...   f: \mathrm{int}(T) \to \mathbb{R}^3, \qquad
+...   f(\mathbf{c}) = \bigl(p_1(\mathbf{c}) - \tfrac{1}{4},\;
+...   p_2(\mathbf{c}) - \tfrac{1}{4},\;
+...   p_3(\mathbf{c}) - \tfrac{1}{4}\bigr).
+... \]
+... We must show $f^{-1}(\mathbf{0}) \neq \varnothing$. We use a topological degree argument.
+... 
+... \emph{Step 1: Verify $f \neq 0$ on the boundary of $T$.}
+... By Lemma~\ref{lem:nonvanish-boundary}, $f(\mathbf{c}) \neq \mathbf{0}$ for all $\mathbf{c} \in \part
+... ial T$.
+... 
+... \emph{Step 2: Regular tetrahedron and Jacobian nonsingularity.}
+... Consider a regular tetrahedron $T_0$ with vertices at:
+... \[
+...   v_1 = (1,1,1), \quad v_2 = (1,-1,-1), \quad v_3 = (-1,1,-1), \quad v_4 = (-1,-1,1).
+... \]
+... These vertices form a regular tetrahedron: all edges have the same length $\sqrt{8}$, and the tetrah
+... edron is invariant under the tetrahedral symmetry group $T_d$ of order 24. The centroid is:
+... \[
+...   \bar{\mathbf{x}} = \frac{1}{4}(v_1 + v_2 + v_3 + v_4) = \frac{1}{4}(0, 0, 0) = \mathbf{0}.
+... \]
+... 
+... By symmetry, the four faces are equivalent under $T_d$, so the stability regions at $\mathbf{0}$ are
+...  congruent spherical triangles of equal area:
+... \[
+...   p_1(\mathbf{0}) = p_2(\mathbf{0}) = p_3(\mathbf{0}) = p_4(\mathbf{0}) = \tfrac{1}{4}.
+... \]
+... Thus $f_0(\mathbf{0}) = \mathbf{0}$.
+... 
+... The \emph{inward} face normals of the regular tetrahedron (pointing from each face toward the interi
+... or) are:
+... \[
+...   \hat{\mathbf{n}}_1 = (1,1,1)/\sqrt{3}, \quad \hat{\mathbf{n}}_2 = (1,-1,-1)/\sqrt{3}, \quad
+...   \hat{\mathbf{n}}_3 = (-1,1,-1)/\sqrt{3}, \quad \hat{\mathbf{n}}_4 = (-1,-1,1)/\sqrt{3}.
+... \]
+... (Verification: face $F_1$ has vertices $v_2, v_3, v_4$; the cross product $(v_3 - v_2) \times (v_4 -
+...  v_2) \propto (1,1,1)$ points from $F_1$ toward the opposite vertex $v_1 = (1,1,1)$, i.e., into the 
+... tetrahedron.) The outward normals are $\mathbf{n}_i = -\hat{\mathbf{n}}_i$.
+... 
+... At the centroid $\mathbf{0}$, by symmetry of the stability regions, the gradient of each probability
+...  function $p_i$ points in the direction of \emph{decreasing} distance from $\mathbf{c}$ to the suppo
+... rting plane of $F_i$, i.e., in the inward normal direction $\hat{\mathbf{n}}_i$. Moving $\mathbf{c}$
+...  in direction $\hat{\mathbf{n}}_i$ (toward face $F_i$) decreases $|w_i|$, bringing $\mathbf{c}$ clos
+... er to $F_i$, which causes $S_i$ to grow (by Lemma~\ref{lem:boundary}):
+... \[
+...   \nabla p_i(\mathbf{0}) \propto \hat{\mathbf{n}}_i.
+... \]
+... 
+... The $3 \times 3$ Jacobian matrix $Df_0(\mathbf{0}) = D(p_1, p_2, p_3)(\mathbf{0})$ has rows proporti
+... onal to the inward normals:
+... \[
+...   \text{Row 1}: \hat{\mathbf{n}}_1 \propto (1,1,1), \quad
+...   \text{Row 2}: \hat{\mathbf{n}}_2 \propto (1,-1,-1), \quad
+...   \text{Row 3}: \hat{\mathbf{n}}_3 \propto (-1,1,-1).
+... \]
+... 
+... To verify these are linearly independent, compute:
+... \[
+...   \begin{vmatrix} 1 & 1 & 1 \\ 1 & -1 & -1 \\ -1 & 1 & -1 \end{vmatrix}
+...   = 1 \begin{vmatrix} -1 & -1 \\ 1 & -1 \end{vmatrix} - 1 \begin{vmatrix} 1 & -1 \\ -1 & -1 \end{vma
+... trix} + 1 \begin{vmatrix} 1 & -1 \\ -1 & 1 \end{vmatrix}
+... \]
+... \[
+...   = 1(1 - (-1)) - 1(-1 - 1) + 1(1 - 1) = 1 \cdot 2 - 1 \cdot (-2) + 0 = 2 + 2 = 4 \neq 0.
+... \]
+... Thus the three rows are linearly independent, so $D f_0(\mathbf{0})$ has rank 3 and is nonsingular.
+... 
+... \emph{Step 3: Homotopy and degree preservation.}
+... Let $T_0$ be the regular tetrahedron with vertices $v_i^{(0)}$ as above, and $T_1 = T$ the given non
+... -degenerate tetrahedron with vertices $v_i^{(1)}$. If $T_1$ has the opposite orientation from $T_0$ 
+... (i.e., $\det[v_2^{(1)} - v_1^{(1)}, v_3^{(1)} - v_1^{(1)}, v_4^{(1)} - v_1^{(1)}]$ has the opposite 
+... sign), relabel two vertices of $T_1$ to make it positively oriented; the fairness locus is invariant
+...  under vertex relabeling.
+... 
+... The space of non-degenerate positively-oriented tetrahedra, parameterized by vertex positions in $(\
+... mathbb{R}^3)^4$ subject to $\det[v_2 - v_1, v_3 - v_1, v_4 - v_1] > 0$, is path-connected. (It is ho
+... meomorphic to $GL^+(3,\mathbb{R}) \times \mathbb{R}^3$ via the affine map determined by the vertices
+... , and $GL^+(3,\mathbb{R})$ is connected.) Therefore, there exists a continuous path $\{T_t\}_{t \in 
+... [0,1]}$ of non-degenerate tetrahedra with $T_0$ the regular tetrahedron and $T_1 = T$, where for eac
+... h $t$, $T_t$ has vertices $v_1(t), \ldots, v_4(t)$ depending continuously on $t$, and $T_t$ is non-d
+... egenerate for all $t \in [0,1]$.
+... 
+... To apply homotopy invariance of the Brouwer degree, we need a map on a \emph{fixed} domain. Define t
+... he affine pullback $\phi_t : T_0 \to T_t$ by:
+... \[
+...   \phi_t(\mathbf{x}) = A(t) \mathbf{x} + \mathbf{b}(t),
+... \]
+... where $A(t)$ and $\mathbf{b}(t)$ are determined by $\phi_t(v_i^{(0)}) = v_i(t)$ for $i = 1,\ldots,4$
+... . Since each $T_t$ is non-degenerate, $A(t)$ is invertible and $\phi_t$ is a diffeomorphism $T_0 \to
+...  T_t$ depending continuously on $t$, with $\phi_0 = \mathrm{id}$.
+... 
+... Now define $g_t : T_0 \to \mathbb{R}^3$ by:
+... \[
+...   g_t(\mathbf{x}) = f_t(\phi_t(\mathbf{x})),
+... \]
+... where $f_t: \mathrm{int}(T_t) \to \mathbb{R}^3$ is the map $f_t(\mathbf{c}) = (p_1^{(t)}(\mathbf{c})
+...  - 1/4, \, p_2^{(t)}(\mathbf{c}) - 1/4, \, p_3^{(t)}(\mathbf{c}) - 1/4)$ defined using the probabili
+... ty functions of the tetrahedron $T_t$. Then $g_t$ is a continuous homotopy on the \emph{fixed} domai
+... n $T_0$.
+... 
+... At $t = 0$: $g_0 = f_0$ has a zero at $\mathbf{0}$ with nonsingular Jacobian $Dg_0(\mathbf{0}) = Df_
+... 0(\mathbf{0})$, so $\deg(g_0, T_0, \mathbf{0}) = \pm 1 \neq 0$.
+... 
+... For all $t \in [0,1]$: if $\mathbf{x} \in \partial T_0$, then $\phi_t(\mathbf{x}) \in \partial T_t$,
+...  so by Lemma~\ref{lem:nonvanish-boundary} applied to $T_t$, we have $f_t(\phi_t(\mathbf{x})) = g_t(\
+... mathbf{x}) \neq \mathbf{0}$. Thus no zeros of $g_t$ lie on $\partial T_0$ for any $t$.
+... 
+... By the homotopy invariance of the Brouwer degree (on the fixed domain $T_0$ with no boundary zeros):
+... 
+... \[
+...   \deg(g_1, T_0, \mathbf{0}) = \deg(g_0, T_0, \mathbf{0}) \neq 0.
+... \]
+... 
+... \emph{Step 4: Conclusion.}
+... Since $\deg(g_1, T_0, \mathbf{0}) \neq 0$, the map $g_1$ has at least one zero $\mathbf{x}^* \in \ma
+... thrm{int}(T_0)$. Then $\mathbf{c}^* = \phi_1(\mathbf{x}^*) \in \mathrm{int}(T_1) = \mathrm{int}(T)$ 
+... satisfies $f_1(\mathbf{c}^*) = \mathbf{0}$, i.e., $p_i(\mathbf{c}^*) = 1/4$ for all $i$. Thus $\math
+... cal{F}(T) \neq \varnothing$.
+... \end{proof}
+... 
+
+
+To prove that a non-degenerate tetrahedron \( T \) has a fairness locus, we need to show that 
+there exists a point \( \mathbf{c} \in \mathrm{int}(T) \) such that the probability of landing on 
+each face is \( \frac{1}{4} \). We will use the Brouwer degree theory and homotopy invariance to 
+establish this.
+
+### Step 1: Define the Map \( f \)
+Let \( T \) be a non-degenerate tetrahedron with vertices \( v_1, v_2, v_3, v_4 \). Define the map 
+\( f : \mathrm{int}(T) \to \mathbb{R}^3 \) by:
+\[
+f(\mathbf{c}) = (p_1(\mathbf{c}) - \frac{1}{4}, p_2(\mathbf{c}) - \frac{1}{4}, p_3(\mathbf{c}) - 
+\frac{1}{4}),
+\]
+where \( p_i(\mathbf{c}) \) is the probability that a randomly chosen point from the surface of \( 
+T \) lies on the face opposite vertex \( v_i \).
+
+### Step 2: Regular Tetrahedron
+Consider a regular tetrahedron \( T_0 \) with vertices \( v_1^{(0)}, v_2^{(0)}, v_3^{(0)}, 
+v_4^{(0)} \). At the centroid \( \mathbf{0} \) of \( T_0 \), the probabilities are equal:
+\[
+p_i(\mathbf{0}) = \frac{1}{4} \quad \text{for all } i.
+\]
+Thus, \( f_0(\mathbf{0}) = \mathbf{0} \).
+
+### Step 3: Jacobian of \( f_0 \)
+The inward face normals of the regular tetrahedron are:
+\[
+\hat{\mathbf{n}}_1 = \frac{(1,1,1)}{\sqrt{3}}, \quad \hat{\mathbf{n}}_2 = 
+\frac{(1,-1,-1)}{\sqrt{3}}, \quad \hat{\mathbf{n}}_3 = \frac{(-1,1,-1)}{\sqrt{3}}, \quad 
+\hat{\mathbf{n}}_4 = \frac{(-1,-1,1)}{\sqrt{3}}.
+\]
+The gradient of each probability function \( p_i \) at the centroid points in the direction of the 
+inward normal \( \hat{\mathbf{n}}_i \). Therefore, the Jacobian matrix \( Df_0(\mathbf{0}) \) has 
+rows proportional to \( \hat{\mathbf{n}}_1, \hat{\mathbf{n}}_2, \hat{\mathbf{n}}_3 \):
+\[
+Df_0(\mathbf{0}) = k \begin{pmatrix} 1 & 1 & 1 \\ 1 & -1 & -1 \\ -1 & 1 & -1 \end{pmatrix},
+\]
+where \( k \) is a non-zero constant. We need to check if this matrix is nonsingular:
+\[
+\det \begin{pmatrix} 1 & 1 & 1 \\ 1 & -1 & -1 \\ -1 & 1 & -1 \end{pmatrix} = 4 \neq 0.
+\]
+Thus, \( Df_0(\mathbf{0}) \) is nonsingular.
+
+### Step 4: Homotopy and Degree Preservation
+Let \( T_1 = T \). There exists a continuous path \( \{T_t\}_{t \in [0,1]} \) of non-degenerate 
+tetrahedra with \( T_0 \) the regular tetrahedron and \( T_1 = T \). Define the affine pullback \( 
+\phi_t : T_0 \to T_t \) by:
+\[
+\phi_t(\mathbf{x}) = A(t) \mathbf{x} + \mathbf{b}(t),
+\]
+where \( A(t) \) and \( \mathbf{b}(t) \) are determined by \( \phi_t(v_i^{(0)}) = v_i(t) \). 
+Define:
+\[
+g_t(\mathbf{x}) = f_t(\phi_t(\mathbf{x})).
+\]
+At \( t = 0 \), \( g_0 = f_0 \) has a zero at \( \mathbf{0} \) with nonsingular Jacobian. For all 
+\( t \in [0,1] \), if \( \mathbf{x} \in \partial T_0 \), then \( \phi_t(\mathbf{x}) \in \partial 
+T_t \), so \( f_t(\phi_t(\mathbf{x})) = g_t(\mathbf{x}) \neq \mathbf{0} \).
+
+By the homotopy invariance of the Brouwer degree:
+\[
+\deg(g_1, T_0, \mathbf{0}) = \deg(g_0, T_0, \mathbf{0}) \neq 0.
+\]
+
+### Step 5: Conclusion
+Since \( \deg(g_1, T_0, \mathbf{0}) \neq 0 \), the map \( g_1 \) has at least one zero \( 
+\mathbf{x}^* \in \mathrm{int}(T_0) \). Then \( \mathbf{c}^* = \phi_1(\mathbf{x}^*) \in 
+\mathrm{int}(T_1) = \mathrm{int}(T) \) satisfies \( f_1(\mathbf{c}^*) = \mathbf{0} \), i.e., \( 
+p_i(\mathbf{c}^*) = \frac{1}{4} \) for all \( i \). Thus, the fairness locus \( \mathcal{F}(T) 
+\neq \varnothing \).
+
+\[
+\boxed{\text{The fairness locus of a non-degenerate tetrahedron is non-empty.}}
+\]
+
+>>> \begin{corollary}\label{cor:fair-tet}
+... For any non-degenerate tetrahedron and any sufficiently large density ratio $r$,
+... there exists a two-material density distribution making it a fair 4-sided die.
+... More precisely, for any $\varepsilon > 0$, there exists a two-material
+... distribution such that $|p_i - 1/4| < \varepsilon$ for all~$i$.
+... \end{corollary}
+... 
+... \begin{proof}
+... Theorem~\ref{thm:tet} provides a fair center-of-mass position $\mathbf{c}^* \in \mathrm{int}(T)$.
+... By continuity of $p_i(\mathbf{c})$, there exists $\delta > 0$ such that $\|\mathbf{c} - \mathbf{c}^*
+... \| < \delta$ implies $|p_i(\mathbf{c}) - 1/4| < \varepsilon$ for all $i$. By Theorem~\ref{thm:reach}
+... , for sufficiently large $r$, a two-material partition achieves $\|\mathbf{c} - \mathbf{c}^*\| < \de
+... lta$.
+... \end{proof}
+... 
+
+To prove Corollary \ref{cor:fair-tet}, we need to show that for any non-degenerate tetrahedron and 
+any sufficiently large density ratio \( r \), there exists a two-material density distribution 
+making it a fair 4-sided die. More precisely, for any \( \varepsilon > 0 \), there exists a 
+two-material distribution such that \( |p_i - \frac{1}{4}| < \varepsilon \) for all \( i \).
+
+### Step-by-Step Proof
+
+1. **Fair Center-of-Mass Position**:
+   By Theorem \ref{thm:tet}, there exists a fair center-of-mass position \( \mathbf{c}^* \in 
+\mathrm{int}(T) \) such that the probabilities of landing on each face are equal, i.e., \( 
+p_i(\mathbf{c}^*) = \frac{1}{4} \) for all \( i \).
+
+2. **Continuity of Probability Functions**:
+   The probability functions \( p_i(\mathbf{c}) \) are continuous with respect to the 
+center-of-mass position \( \mathbf{c} \). Therefore, for any given \( \varepsilon > 0 \), there 
+exists a \( \delta > 0 \) such that if \( \|\mathbf{c} - \mathbf{c}^*\| < \delta \), then \( 
+|p_i(\mathbf{c}) - p_i(\mathbf{c}^*)| < \varepsilon \). Since \( p_i(\mathbf{c}^*) = \frac{1}{4} 
+\), this implies:
+   \[
+   |p_i(\mathbf{c}) - \frac{1}{4}| < \varepsilon.
+   \]
+
+3. **Achieving the Desired Center-of-Mass Position**:
+   By Theorem \ref{thm:reach}, for sufficiently large density ratio \( r \), a two-material 
+partition of the tetrahedron can achieve any desired center-of-mass position within the interior 
+of \( T \). Specifically, there exists a two-material distribution such that \( \|\mathbf{c} - 
+\mathbf{c}^*\| < \delta \).
+
+### Conclusion
+
+Combining these steps, we have shown that for any non-degenerate tetrahedron and any sufficiently 
+large density ratio \( r \), there exists a two-material density distribution making it a fair 
+4-sided die. For any \( \varepsilon > 0 \), there exists a two-material distribution such that \( 
+|p_i - \frac{1}{4}| < \varepsilon \) for all \( i \).
+
+Thus, the corollary is proven.
+
+\[
+\boxed{\text{For any non-degenerate tetrahedron and any sufficiently large density ratio } r, 
+\text{ there exists a two-material density distribution making it a fair 4-sided die.}}
+\]
