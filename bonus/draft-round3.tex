@@ -1,0 +1,520 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{times}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\cfoot{SIGBOVIK 2026 \textbullet\ Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\title{\Large\bfseries Queer Dice: Searching for Fair Polyhedra\\
+with Odd Numbers of Sides via Brute-Force\\
+Optimization and Questionable Physics}
+\author{Dann\\
+\small Independent Researcher \& Dice Enthusiast\\
+\small \texttt{dann@todaq.net}}
+\date{}
+
+\begin{document}
+\twocolumn[
+  \maketitle
+  \begin{center}
+  \textbf{ABSTRACT}
+  \end{center}
+  \begin{quote}
+  \small\itshape
+  A fair die requires each face to land with equal probability. Classical
+  mathematics shows that isohedrality is sufficient for fairness, excluding most odd
+  face counts from the guaranteed-fair club. We present a computational search for fair dice with 5, 7, and
+  9 sides, using a simplified rolling simulator and brute-force search over
+  random convex polytopes. We evaluate 10,000 candidate shapes per target,
+  selecting those whose simulated roll distributions most closely approximate
+  uniformity. Our best d7 candidate achieves a KL divergence of 0.006 from
+  uniform---a 93\% improvement over the naive heptagonal prism (KL=0.087).
+  We validate our simulator against four of the five Platonic solids, confirm the
+  known bias of odd-sided prisms, and document the sensitivity of results to
+  physics model choice. We propose a taxonomy of unconventional dice designs
+  and advocate for 3D-printing the most alarming specimens.
+  \end{quote}
+  \vspace{0.5em}
+  \hrule
+  \vspace{1em}
+]
+
+\section{Introduction}
+
+A die is fair if each face has equal probability of landing face-up.
+The classical guarantee of fairness is \emph{isohedrality}: the symmetry
+group of the polyhedron acts transitively on its faces, ensuring no face
+has a geometric advantage~\cite{diaconis1989}. The Platonic solids (d4, d6, d8, d12, d20)
+are the most familiar isohedral dice. Together with bipyramids,
+trapezohedra, and Catalan solids, the isohedral polyhedra provide fair
+dice with 4, 6, 8, 10, 12, 14, 20, 24, 30, 48, 60, 120 faces, plus all
+even numbers via trapezohedra~\cite{grimes2017,grunbaum1982}.
+
+Conspicuously absent from this list are most odd numbers. There is no
+isohedral d5, d7, d9, or d11. Prism-based designs have been proposed---a
+pentagonal prism for d5, a heptagonal prism for d7---but they are not
+isohedral, and empirical testing confirms they are biased. Grimes~\cite{grimes2008}
+found a d7 prism produced face frequencies ranging from 39 to 113 in 500
+rolls (expected: 71 each).
+
+We take a different approach. Rather than requiring geometric symmetry,
+we ask: \emph{what shapes, when actually rolled, land on each face with
+equal probability?} Fairness-by-symmetry is sufficient but not
+necessary. We search computationally for convex bodies that are
+empirically fair under simulation, even if they lack any symmetry at all.
+
+\section{Related Work}
+
+\subsection{Isohedral Polyhedra}
+
+Diaconis and Keller~\cite{diaconis1989} showed that isohedrality is sufficient
+for fairness under reasonable physical assumptions---a convex isohedral die
+thrown with random initial orientation will land on each face with equal
+probability. They did \emph{not} prove a biconditional; the question of whether
+non-isohedral fair dice exist remains open. Our thesis is precisely that
+fairness-by-symmetry is sufficient but not necessary, and that computational
+search may find shapes in the gap. There are 30 classes of isohedral polyhedra~\cite{grunbaum1982},
+including five Platonic solids, thirteen Catalan solids, and the infinite
+families of bipyramids and trapezohedra. Ling~\cite{ling2004} surveys the
+mathematical connections between dice theory and recreational gaming.
+
+\subsection{The Odd-Sided Problem}
+
+A prism with $n$-gonal cross-section has $n+2$ faces ($n$ rectangles plus 2
+caps). For $n=5$, the pentagonal prism gives a d7, not a d5. To make a
+true d5, one needs the caps to be landing-unlikely (via extreme aspect
+ratio) or to be counted as valid faces. Neither approach is isohedral;
+both produce measurable bias in practice~\cite{grimes2008}. The fundamental difficulty
+is that cap faces and side faces have different geometric relationships
+to the center of mass.
+
+\subsection{Pass the Pigs}
+
+The game \emph{Pass the Pigs}~\cite{moffatt1977} uses pig figurines as dice, with
+empirically measured probabilities: 34.9\% (side/dot-down), 30.2\%
+(side/dot-up), 22.4\% (back), 8.8\% (feet), 3.0\% (snout), and 0.7\%
+(jowler) from 6,000 rolls~\cite{kern2006}. This demonstrates that arbitrary shapes
+produce well-defined probability distributions, and that the mapping
+from shape to distribution is rich and non-obvious.
+
+\subsection{Sicherman Dice and Non-Transitive Dice}
+
+Sicherman dice---two dice numbered \{1,3,4,5,6,8\} and \{1,2,2,3,3,4\}---produce
+sum distributions identical to standard 2d6, exploiting the prime
+factorization of generating polynomials. Non-transitive dice sets exhibit
+cyclic dominance: die A beats B, B beats C, C beats A. Both demonstrate
+that ``fairness'' is contextual and that interesting probability
+distributions need not arise from symmetric geometry.
+
+\subsection{Virtual Dice Fairness}
+
+The problem of generating fair random outcomes computationally has practical
+relevance in virtual tabletop gaming. Owlbear Rodeo~\cite{owlbear2023}
+documented their approach to verifiable dice fairness in browser-based
+environments, where ``physics simulation'' means something very different
+from our convex-hull-and-prayer approach.
+
+\section{Method}
+
+\subsection{Shape Representation}
+
+We represent each die as a set of $N$ vertices in $\mathbb{R}^3$, from
+which we compute the convex hull via scipy. Each triangular simplex of the
+hull is treated as a separate face---we do \emph{not} merge coplanar triangles
+into logical faces, so a ``7-faced'' shape in our system has exactly 7
+triangular hull simplices.\footnote{This means that what we call ``faces'' are
+always triangles. For shapes where multiple coplanar triangles should form a
+single logical face, our face count overstates the true geometric face count.
+In practice, the random polytopes we generate rarely have exact coplanarity,
+so the distinction is minor---but we flag it for honesty.}
+Face normals,
+areas, and centers are computed from the hull geometry.
+
+The center of mass is computed as the arithmetic mean of the vertices
+(i.e., the vertex centroid), not the volumetric centroid of the solid
+polyhedron. For roughly spherical shapes these are close, but for
+elongated or asymmetric shapes the approximation introduces error. We
+consider this acceptable for a first-pass search and flag it as a
+source of systematic bias.
+
+\subsection{Rolling Simulation}
+
+We implement four physics models, all deliberately simplified.
+The paper describes three of them; the fourth---and the one actually
+used as the default throughout the search and optimization---is described last.
+
+\textbf{Normal-based (DiceRoller).} Generate a random initial orientation via
+Rodrigues' rotation formula: sample a random axis from $\mathcal{N}(0,1)$
+(normalized) and a uniform angle in $[0, 2\pi)$. This is \emph{not} Haar-uniform
+on SO(3)---the angle-axis parameterization oversamples rotations near the
+identity and the poles.\footnote{A Haar-uniform rotation can be obtained via QR
+decomposition of a random Gaussian matrix, or by sampling a unit quaternion
+uniformly on $S^3$. We do neither. The Rodrigues parameterization concentrates
+probability mass near small-angle rotations, which could bias results toward
+the initial orientation. That the Platonic solids still validate as fair is a
+consequence of their symmetry masking the non-uniformity, not evidence that
+the sampling is correct.} After the initial rotation, the simulator
+applies 100 additional small random perturbations (tiny Rodrigues rotations
+with angles uniform in $[0, 0.01]$ radians), simulating a crude ``settling''
+process. The face whose outward normal is most aligned with the downward
+direction after all perturbations is the resting face.
+
+\textbf{Energy-based (EnergyBasedRoller).} Same initial rotation and perturbation
+procedure, but the resting face is
+the one whose centroid has the lowest $z$-coordinate after rotation. This
+approximates gravitational potential energy minimization.
+
+\textbf{Area-weighted (FancyPhysicsRoller with uniform weights).} Normal-based
+resting-face selection, but each face's alignment score
+is multiplied by its area (via the \texttt{face\_weights} parameter). Larger faces are more likely to land,
+reflecting the intuition that bigger faces subtend larger solid angles.
+
+\textbf{Stability-weighted (FancyPhysicsRoller).} This is the \emph{actual default}
+used throughout the search and optimization code, though we buried the lede.
+It extends the normal-based model by multiplying each face's gravity-alignment
+score by a per-face ``weight'' (defaulting to 1.0), clipping negative alignments
+to zero, and adding small Gaussian noise ($\sigma = 0.01$) to break ties.
+When all weights are equal, this is functionally similar to the normal-based model
+with a noise floor. The optimizer and \texttt{quick\_fairness\_test} both
+use this model.
+
+None of these models simulates bouncing, friction, or air resistance. We consider
+this a feature: shapes robust to our crude physics may be robust to
+the equally crude physics of a real table. Each evaluation uses
+10,000 simulated rolls.
+
+\subsection{Search Strategy}
+
+For each target face count (5, 7, 9), we generate 10,000 random convex
+polytopes by sampling 4--8 vertices from $\mathcal{N}(0,1)$ and applying random
+axis scaling (uniform in $[0.3, 3.0]$ per axis). We compute the convex hull
+and retain only shapes with exactly the target
+number of hull simplices (triangular faces). For retained shapes, we simulate 1,000 rolls,
+compute the KL divergence from uniform, and keep the best. The best
+candidate is then re-evaluated with 10,000 rolls for the final statistics.
+
+This brute-force approach is embarrassingly parallel, requires no
+gradient computation, and completes in under 10 seconds per target on
+commodity hardware. We also implemented differential evolution~\cite{storn1997} via
+scipy, but found the brute-force search faster for our purposes.
+
+\subsection{Statistical Measures}
+
+We report KL divergence from uniform and standard chi-squared
+goodness-of-fit statistics. The chi-squared values in all tables are
+computed as $\chi^2 = \sum_i (O_i - E_i)^2 / E_i$, where $O_i$ are
+observed counts and $E_i = N/n$ are expected counts under uniformity
+($N = 10{,}000$ rolls, $n$ faces). The $p$-values are computed from
+the $\chi^2$ distribution with $n-1$ degrees of freedom.\footnote{The
+underlying search code (\texttt{quick\_fairness\_test}) computes a
+proportion-based variant internally, but the values reported in all
+tables have been converted to standard count-based form. We mention
+this only so that anyone reading the source code does not wonder why
+the numbers look different.}
+
+\section{Results}
+
+\subsection{Simulator Validation}
+
+We first validate our stability-weighted simulator against the Platonic solids.
+Table~\ref{tab:platonic} shows the chi-squared test results for 10,000 rolls of each shape.
+All four solids pass the fairness test ($p > 0.05$), with KL divergences
+on the order of $10^{-4}$. The simulator correctly identifies
+known fair dice as fair.
+
+We validate against four of the five Platonic solids (d4, d6, d8, d20);
+the dodecahedron (d12) is omitted because our shape library does not
+include a vertex-coordinate constructor for it.\footnote{This is mildly
+embarrassing. The dodecahedron has 20 vertices at
+$(\pm 1, \pm 1, \pm 1)$ and $(0, \pm 1/\varphi, \pm \varphi)$ plus
+cyclic permutations, where $\varphi$ is the golden ratio. We simply
+didn't implement it. The d12 is presumably also fair under our
+simulator, since its symmetry group acts transitively on faces, but
+intellectual honesty compels us to say ``four of five'' rather than
+quietly pretend the dodecahedron doesn't exist.}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Simulator validation on Platonic solids (10,000 rolls each, stability-weighted model).}
+\label{tab:platonic}
+\begin{tabular}{lccccc}
+\toprule
+Die & Faces & KL Div.\ & $\chi^2$ & $p$-value & Fair? \\
+\midrule
+Tetrahedron  & 4  & 0.00022 & 4.3  & 0.231 & Yes \\
+Cube         & 6  & 0.00001 & 1.7  & 0.889 & Yes \\
+Octahedron   & 8  & 0.00008 & 4.9  & 0.672 & Yes \\
+Icosahedron  & 20 & 0.00018 & 10.4 & 0.942 & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Prism Baseline}
+
+Table~\ref{tab:prism} shows results for odd-sided prisms at their optimal height-to-width
+ratios (selected by sweeping $h/w$ from 0.5 to 4.0). All prisms fail the
+fairness test catastrophically. The prism's fundamental problem is
+structural: cap faces (top/bottom) have qualitatively different geometry
+than side faces. In the 7-sided prism (9 faces), one face absorbs 30.1\%
+of rolls (expected: $1/9 \approx 11.1\%$). No amount of height tuning fixes
+this---we swept 15 ratios and the KL divergence remained above 0.06 at every point.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Odd-sided prisms at optimal height ratios. Faces $= n+2$ (the $n$ side rectangles plus 2 caps). Max Bias $= \max |p_i - 1/n_{\text{faces}}|$. All fail chi-squared test.}
+\label{tab:prism}
+\begin{tabular}{lccccc}
+\toprule
+Prism & $h/w$ & Faces & KL Div.\ & $\chi^2$ & Max Bias \\
+\midrule
+5-sided & 3.00 & 7  & 0.0597 & 1657 & 0.152 \\
+7-sided & 1.75 & 9  & 0.0873 & 2840 & 0.176 \\
+9-sided & 0.75 & 11 & 0.1131 & 4282 & 0.196 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Brute-Force Search Results}
+
+Table~\ref{tab:brute} presents our main result: optimized shapes for d5, d7, and d9
+found by brute-force search. The d7 candidate achieves KL $= 0.006$, a
+93\% reduction from the 7-sided prism's KL of 0.087. The d5 improves by
+93\% and the d9 by 86\%. While none of the candidates pass the chi-squared
+test at $p > 0.05$ (10,000 rolls provide enough statistical power to
+detect even small deviations), the \emph{magnitude} of the remaining bias
+is dramatically reduced.
+
+An important caveat: these improvement percentages compare shapes with
+\emph{different face counts}. Our d5 candidate has 5 triangular faces;
+the 5-sided prism used as baseline has 7 faces (5 rectangles + 2 caps).
+Similarly, our d7 has 7 faces versus the 7-sided prism's 9, and our d9
+has 9 versus 11. We are not comparing like with like---we are comparing
+``the best shape we found with $N$ triangular faces'' against ``the
+conventional prism-based approach to approximating a d$N$.'' The prism
+comparison is motivated by the practical question (``how do I get an
+approximately fair odd-sided die?'') rather than by mathematical rigor.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Brute-force search results. ``Search Hits'' $=$ shapes with exactly the target face count out of 10,000 random polytopes. Improvement is vs.\ the prism with $n$ sides (which has $n+2$ faces---see caveat in text).}
+\label{tab:brute}
+\begin{tabular}{lccccl}
+\toprule
+Target & Faces & KL Div.\ & $\chi^2$ & Impr.\ & Search Hits \\
+\midrule
+d5 & 5 & 0.0042 &  82.8 & 93\% & 288 / 10,000 \\
+d7 & 7 & 0.0064 & 132.5 & 93\% & 388 / 10,000 \\
+d9 & 9 & 0.0163 & 305.8 & 86\% & 533 / 10,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The best d7 has face probabilities $[0.130, 0.136, 0.172, 0.123, 0.139,
+0.137, 0.163]$, with a max single-face deviation of 0.029 from the ideal
+$1/7 = 0.143$. The largest and smallest faces differ by only 4.9 percentage
+points. The shape itself is a 6-vertex convex polytope with no discernible
+symmetry---it looks, frankly, like a rock.
+
+\subsection{Physics Model Sensitivity}
+
+A critical finding: our physics models produce substantially
+different distributions for the \emph{same shape}. Table~\ref{tab:physics} shows the
+best d7 candidate evaluated under each model. The stability-weighted model
+gives KL $= 0.005$; the energy-based model gives KL $= 0.474$; and the
+area-weighted model gives KL $= 0.859$. This is not a subtle difference.
+A shape optimized for one physics model may be catastrophically unfair
+under another.
+
+Note that the KL divergence of 0.005 in Table~\ref{tab:physics} differs from
+the 0.0064 reported in Table~\ref{tab:brute} for the same d7. This is
+sampling variation: both are Monte Carlo estimates from 10,000 rolls with
+different random seeds. The true KL divergence is somewhere in that
+neighborhood, and the disagreement is itself a useful reminder that our
+fourth significant digit is noise.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Same d7 shape, different physics models. Results vary by two orders of magnitude. The stability-weighted model (default) is shown first.}
+\label{tab:physics}
+\begin{tabular}{lcccc}
+\toprule
+Model & KL Div.\ & $\chi^2$ & Max Prob.\ & Min Prob.\ \\
+\midrule
+Stability-weighted & 0.005 &    103 & 0.169 & 0.124 \\
+Energy-based       & 0.474 &  7,519 & 0.281 & 0.015 \\
+Area-weighted      & 0.859 & 13,607 & 0.393 & 0.006 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This sensitivity is both a warning and an opportunity. It warns that
+simulation-derived fairness claims are only as good as the physics model.
+But it also suggests that \emph{jointly optimizing shape and physics model
+selection} could yield dice that are robust to model uncertainty---a
+form of adversarial fairness.
+
+\subsection{The Fairness Landscape}
+
+How fair are random shapes? We sampled 20 random polytopes at each vertex
+count and measured their KL divergence from uniform. Unsurprisingly,
+fairness decreases with face count: 4-vertex polytopes (mostly tetrahedra)
+have mean KL $= 0.004$, while 20-vertex polytopes (${\sim}34$ faces) have mean
+KL $= 0.125$. More faces means more opportunities for imbalance. This
+baseline contextualizes our results: our best d7 (KL $= 0.006$) approaches
+the fairness of a random tetrahedron, despite having nearly twice the
+faces.
+
+\section{A Taxonomy of Queer Dice}
+\label{sec:taxonomy}
+
+Our framework suggests several categories of unconventional dice:
+
+\textbf{Organic dice.} Shapes resembling rocks or biological growths that
+are approximately fair. Our d7 candidate, with its 6 asymmetric vertices,
+is the first specimen. The visual punchline: a shape that \emph{cannot
+possibly} be fair, but (approximately) is.
+
+\textbf{Lagrange dice.} Dice where different faces have different areas
+but uniform probability. Some faces may be split into disconnected
+surface regions labeled with the same number---``the little bits.''
+
+\textbf{Weighted fair dice.} Non-homogeneous density (e.g., a tungsten
+insert above a small face) that \emph{compensates} for geometric
+asymmetry. Like noise-canceling headphones for probability.
+
+\textbf{Hollow dice.} You look \emph{through} the die to read the bottom
+face. Different physics (lower moment of inertia), novel reading
+convention.
+
+\textbf{Nested dice.} Inner and outer shells rotate independently via a
+constrained joint. Gyroscopic settling behavior. Mechanically challenging,
+aesthetically spectacular.
+
+\section{Discussion}
+
+\subsection{On the Quality of Our Physics}
+
+Let us be frank about what our simulator actually does. The default model
+(stability-weighted) generates a random orientation via Rodrigues' rotation
+with a random axis and uniform angle---a parameterization that is \emph{not}
+uniform on SO(3). It then applies 100 tiny random perturbations. It then
+picks the most downward-pointing face, weighted by per-face weights
+(all 1.0 by default), with small additive noise. This is a zero-bounce,
+zero-friction, zero-everything model. It does not model rolling at all.
+
+The fact that it validates correctly on Platonic solids is a consequence
+of symmetry, not of physical realism: an isohedral die is fair under
+\emph{any} model that treats orientations with sufficient symmetry.
+The non-uniformity of our rotation sampling is laundered by the
+transitive symmetry group---every face sees the same aggregate probability
+mass regardless of how that mass is distributed over SO(3).
+
+The sensitivity analysis (Table~\ref{tab:physics}) makes this concrete. Our d7 is fair
+under the stability-weighted model because its face normals subtend roughly
+equal solid angles (as seen by our particular non-uniform rotation distribution).
+Under the area-weighted model, where large faces
+dominate, it becomes spectacularly unfair. A real die rolling on a real
+table involves some mixture of these effects, and we do not know which
+mixture.
+
+We argue this is acceptable for two reasons. First, the brute-force
+search is fast enough that we can repeat it under different physics
+models and look for shapes that perform well across all of them. Second,
+3D printing is cheap enough that empirical validation is feasible. The
+simulation's role is to narrow the search space, not to provide the
+final verdict.
+
+\subsection{The Porcine Precedent}
+
+Pass the Pigs~\cite{moffatt1977} established that non-polyhedral, non-isohedral,
+profoundly asymmetric objects produce well-defined probability
+distributions. If a pig can be a die, so can a lumpy convex polytope.
+The deeper insight from pig dice research is that the mapping from shape
+to distribution is a rich, high-dimensional function---one that we
+have barely begun to explore computationally. Our 10,000-sample search
+scratches the surface.
+
+\section{Future Work}
+
+\textbf{Better physics.} PyBullet or MuJoCo would provide bouncing,
+friction, and realistic settling. Differentiable physics engines (e.g.,
+DiffTaichi) could enable gradient-based optimization. Most urgently,
+the rotation sampling should be replaced with a Haar-uniform distribution
+on SO(3).
+
+\textbf{3D printing.} Print the best candidates, roll each 1,000+ times,
+compare to simulation. The gap between simulated and empirical fairness
+is the most important open question.
+
+\textbf{Non-convex shapes.} Concavities, hollows, and internal structures
+would vastly expand the design space. Segerman's d141~\cite{segerman} proves
+exotic geometries are realizable.
+
+\textbf{Joint shape-density optimization.} Optimizing shape and mass
+distribution simultaneously could produce the ``weighted fair dice''
+described in Section~\ref{sec:taxonomy}.
+
+\textbf{Coplanar face merging.} A proper implementation would merge
+coplanar hull simplices into logical faces, giving a more meaningful
+face count for shapes with non-triangular faces. Our current code does
+not do this.
+
+\textbf{Volumetric center of mass.} Replacing the vertex centroid with
+the true volumetric centroid would improve the energy-based model and
+any future stability analysis.
+
+\textbf{Adversarial robustness.} Optimize for fairness under the
+\emph{worst-case} physics model, producing dice that are robust to
+model uncertainty.
+
+\section{Conclusion}
+
+We have shown that brute-force search over random convex polytopes finds
+shapes dramatically fairer than naive prisms for odd face counts (d5, d7,
+d9), with KL divergence reductions of 86--93\%. Our best d7 achieves
+face probabilities within 3 percentage points of uniform, using a shape
+with no symmetry whatsoever. The shapes are ugly, asymmetric, and---in
+the sense of our admittedly crude physics---approximately fair.
+
+Whether these shapes are fair on a real table remains unknown. We intend
+to find out with 3D printers and patience. In the tradition of SIGBOVIK,
+we offer both serious methodology and delightful absurdity: a rigorous
+statistical framework applied to the problem of making weird dice---implemented
+with a rotation sampler that isn't even uniform, a center of mass that's
+just the average of the corners, and a physics engine whose most sophisticated
+feature is adding Gaussian noise to break ties. We regret nothing.
+
+\section{Acknowledgments}
+
+The author thanks the inventors of Pass the Pigs for demonstrating that
+a pig is a valid die; Henry Segerman and Robert Fathauer for proving that
+beautiful mathematics can be held in your hand; the SIGBOVIK program
+committee for maintaining a venue where this is celebrated; and the
+\texttt{numpy.random} module for generating 10,000 polytopes without complaint.
+
+\begin{thebibliography}{10}
+\bibitem{diaconis1989} P.~Diaconis and J.~B.~Keller. ``Fair Dice.'' \emph{The American Mathematical Monthly}, 96(4):337--339, 1989.
+\bibitem{grimes2017} G.~Grimes. ``The Geometry of Weird-Shaped Dice.'' \emph{Skulls in the Stars}, 2017.
+\bibitem{grimes2008} G.~Grimes. ``Very Odd Odds: Unusual Dice.'' \emph{Skulls in the Stars}, 2008.
+\bibitem{grunbaum1982} B.~Gr\"unbaum and G.~C.~Shephard. ``Isohedral polyhedra.'' In \emph{Convexity and Related Combinatorial Geometry}, 1982.
+\bibitem{moffatt1977} D.~Moffatt. \emph{Pass the Pigs}. Milton Bradley / Hasbro, 1977.
+\bibitem{kern2006} J.~A.~Kern. ``Using Pass the Pigs to teach Bayesian statistics.'' \emph{Journal of Statistics Education}, 14(3), 2006.
+\bibitem{owlbear2023} Owlbear Rodeo. ``Are Owlbear Rodeo's Dice Fair?'' Blog post, 2023.
+\bibitem{storn1997} R.~Storn and K.~Price. ``Differential Evolution.'' \emph{J.\ Global Optimization}, 11(4):341--359, 1997.
+\bibitem{segerman} H.~Segerman and R.~Fathauer. \emph{The Dice Lab}. mathartfun.com/DiceLabDice.html
+\bibitem{ling2004} J.~K.~Ling. ``Dungeons, Dragons and Dice.'' \emph{The Mathematical Gazette}, 2004.
+\end{thebibliography}
+
+\end{document}

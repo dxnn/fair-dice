@@ -1,0 +1,767 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\title{Fair Dice via Inhomogeneous Density Distributions}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A convex die's rest probabilities depend on two quantities: the geometry of its
+convex hull and the position of its center of mass. Classical fair dice achieve
+equiprobability through geometric symmetry, restricting designs to a small family
+of symmetric polyhedra. We introduce an alternative: fix an arbitrary convex
+shape and manipulate the \emph{internal density distribution} to reposition the
+center of mass. We consider a two-material model in which the interior is
+partitioned into a high-density region (e.g.\ tungsten, $\rho_H \approx 19.3$
+g/cm$^3$) and a low-density region (e.g.\ resin, $\rho_L \approx 1.2$
+g/cm$^3$). We prove that for any convex polytope and any interior point, a
+two-material distribution achieving a center of mass arbitrarily close to that
+point exists when the density ratio is sufficiently large, and that exact
+reachability holds when general measurable partitions are permitted.
+We define the \emph{fairness locus}---the set of
+center-of-mass positions yielding equiprobable faces---and prove its existence
+for tetrahedra (polytopes with four faces). For polytopes with more faces, we
+formulate a smooth optimization problem minimizing the deviation from fairness
+and characterize the dimensional obstruction. We discuss how incorporating the
+full inertia tensor as a design variable extends the achievable regime.
+\end{abstract}
+
+\section{Introduction}
+
+The problem of constructing fair dice---convex bodies that land on each of $N$
+designated faces with probability $1/N$---has a long history. The classical
+solution exploits geometric symmetry: the five Platonic solids yield fair dice
+with $N \in \{4, 6, 8, 12, 20\}$, and the thirteen Catalan solids extend this
+to $N \in \{12, 24, 30, 48, 60, 120\}$, among others. For arbitrary $N$,
+cylindrical dice (``barrel dice'') achieve fairness by tuning the aspect ratio
+of a regular $N$-gonal prism \cite{diaconis1989}. Recent work provides an
+analytical framework for computing the rest probabilities of arbitrary convex
+shapes under uniform density \cite{crane2025}, enabling the design of fair dice
+in exotic shapes by adjusting the geometry so that all stability regions have
+equal area \cite{taniguchi2018}.
+
+All of these approaches share a common assumption: \emph{homogeneous density}.
+The material is uniform throughout, and fairness is achieved entirely through
+the shape of the boundary.
+
+In this paper, we remove this assumption. We show that by allowing
+\emph{inhomogeneous} density---specifically, a two-material partition of the
+interior---the center of mass becomes a free design variable, independent of the
+shape. This transforms the fair dice problem from a geometric design problem
+into an inverse problem: given a fixed shape and a desired probability
+distribution, find the density field.
+
+The key observation is elementary: a die's rest probability on a given face
+depends on whether the center of mass projects onto that face under gravity. By
+repositioning the center of mass via internal density variation, we can alter the
+rest distribution without changing the external shape. A convex body that appears
+grossly asymmetric can be made to roll fairly, provided the internal mass
+distribution is chosen correctly.
+
+We formalize this in a two-material model (Section~\ref{sec:two-material}),
+define the fairness locus (Section~\ref{sec:locus}), prove existence results
+(Section~\ref{sec:existence}), and present a computational optimization
+framework (Section~\ref{sec:optimization}).
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Convex polytopes and stable resting faces}
+
+Let $P \subset \mathbb{R}^3$ be a bounded convex polytope with faces $F_1,
+\ldots, F_N$ and outward unit normals $\mathbf{n}_1, \ldots, \mathbf{n}_N$. We
+assume $N \geq 4$ (the minimum for a bounded convex polytope in $\mathbb{R}^3$).
+
+A \emph{resting configuration} on face $F_i$ is an orientation of $P$ in which
+$F_i$ lies flat on a horizontal surface. This configuration is \emph{stable} if
+the center of mass $\mathbf{c}$, projected vertically downward, falls in the
+interior of $F_i$. For a convex polytope with center of mass in general
+position (defined below), every face admits a stable resting configuration.
+
+\begin{definition}[General position]\label{def:genpos}
+A point $\mathbf{c} \in \mathrm{int}(P)$ is in \emph{general position} with respect to $P$ if:
+\begin{enumerate}[label=(\roman*)]
+  \item $\mathbf{c}$ does not lie on any supporting hyperplane of any face, edge, or vertex of $P$.
+  \item The perpendicular projection of $\mathbf{c}$ onto the supporting plane of each face (i.e., the orthogonal projection along the face normal $\mathbf{n}_i$) lies in the interior of that face, not on its boundary.
+  \item No two of the stability regions $S_i(\mathbf{c})$ (defined below) meet on the interior of an arc or face of $S^2$.
+\end{enumerate}
+For a generic polytope, the set of points in general position is open and dense in $\mathrm{int}(P)$.
+\end{definition}
+
+\subsection{The rest probability model}\label{sec:model}
+
+We adopt the \emph{stability model} of \cite{crane2025}. Consider the polytope
+$P$ with center of mass at $\mathbf{c} \in \mathrm{int}(P)$ in general position.
+We model a die toss as selecting a uniformly random orientation according to the Haar measure on $\mathrm{SO}(3)$, which is equivalent to selecting a uniformly random ``down'' direction $\mathbf{d} \in S^2$ (the set of unit vectors, with the uniform measure induced by the Haar measure).
+
+For each face $F_i$, define the \emph{stability region}:
+\[
+  S_i(\mathbf{c}) = \bigl\{\mathbf{d} \in S^2 : \text{$P$ rests stably on
+  $F_i$ when gravity acts in direction $\mathbf{d}$}\bigr\}.
+\]
+The stability regions partition $S^2$ (up to a measure-zero set of boundaries):
+\[
+  S^2 = \bigcup_{i=1}^N S_i(\mathbf{c}), \qquad
+  S_i(\mathbf{c}) \cap S_j(\mathbf{c}) = \varnothing \text{ for } i \neq j
+  \text{ (a.e.)}.
+\]
+The rest probability of face $i$ is:
+\begin{equation}\label{eq:prob}
+  p_i(\mathbf{c}) = \frac{|S_i(\mathbf{c})|}{4\pi},
+\end{equation}
+where $|\cdot|$ denotes spherical area (solid angle). Since the stability
+regions partition $S^2$, we have $\sum_{i=1}^N p_i(\mathbf{c}) = 1$.
+
+\subsubsection{Stability regions as a spherical power diagram}\label{sec:power-diagram}
+
+Geometrically, the partition $\{S_i(\mathbf{c})\}$ is a \emph{spherical power diagram}
+(weighted Voronoi diagram on $S^2$) whose weights depend on $\mathbf{c}$
+\cite{aurenhammer1987}. When the die is placed with gravity in direction
+$\mathbf{d} \in S^2$, it rests stably on face $F_i$ if and only if the
+projection of $\mathbf{c}$ along $\mathbf{d}$ falls in the interior of
+$F_i$. Equivalently, among all faces whose outward normal makes an obtuse angle
+with $\mathbf{d}$ (i.e., $\mathbf{n}_i \cdot \mathbf{d} < 0$, so that face
+$F_i$ is ``below'' $\mathbf{c}$), the resting face is the one for which
+$\mathbf{c}$ has the greatest height above the supporting plane, measured along
+the gravity direction.
+
+For each face $F_i$, let $\mathbf{q}_i$ be any point on its supporting plane
+and $\mathbf{n}_i$ the outward unit normal. Define the \emph{power weight}:
+\begin{equation}\label{eq:power-weight}
+  w_i(\mathbf{c}) = (\mathbf{c} - \mathbf{q}_i) \cdot \mathbf{n}_i,
+\end{equation}
+which is the signed (perpendicular) distance from $\mathbf{c}$ to the supporting
+plane of $F_i$. Since $\mathbf{c} \in \mathrm{int}(P)$, we have $w_i(\mathbf{c}) > 0$ for all $i$.
+
+On the unit sphere $S^2$, place sites at the outward normals
+$\mathbf{n}_1, \ldots, \mathbf{n}_N$ with additive weights $w_1, \ldots, w_N$.
+The \emph{power cell} of site $\mathbf{n}_i$ is:
+\begin{equation}\label{eq:power-cell}
+  S_i(\mathbf{c}) = \bigl\{\mathbf{d} \in S^2 :
+  w_i(\mathbf{c}) - (\mathbf{d} \cdot \mathbf{n}_i) \cdot w_i(\mathbf{c}) \geq
+  w_j(\mathbf{c}) - (\mathbf{d} \cdot \mathbf{n}_j) \cdot w_j(\mathbf{c})
+  \;\;\forall\, j \neq i\bigr\}.
+\end{equation}
+
+More concretely, the stability condition admits the following
+direct characterization. For a gravity direction $\mathbf{d}$
+with $\mathbf{n}_i \cdot \mathbf{d} < 0$, the height of $\mathbf{c}$ above face
+$F_i$ along $\mathbf{d}$ is:
+\begin{equation}\label{eq:height}
+  h_i(\mathbf{c}, \mathbf{d})
+  = \frac{(\mathbf{c} - \mathbf{q}_i) \cdot \mathbf{n}_i}{-\mathbf{n}_i \cdot \mathbf{d}}
+  = \frac{w_i(\mathbf{c})}{-\mathbf{n}_i \cdot \mathbf{d}}.
+\end{equation}
+Face $F_i$ is the resting face for direction $\mathbf{d}$ when
+$h_i(\mathbf{c}, \mathbf{d}) > h_j(\mathbf{c}, \mathbf{d})$ for all $j \neq i$
+with $\mathbf{n}_j \cdot \mathbf{d} < 0$, and the projection of $\mathbf{c}$
+along $\mathbf{d}$ falls in the interior of $F_i$.
+
+Crucially, the weights $w_i(\mathbf{c})$ depend on $\mathbf{c}$: as $\mathbf{c}$
+moves, the signed distances change and the power diagram deforms continuously,
+altering the areas of the stability regions and hence the rest probabilities.
+
+\begin{lemma}[Boundary behavior]\label{lem:boundary}
+Let $\mathbf{q}_i$ denote a point in the relative interior of face $F_i$. As
+$\mathbf{c} \to \mathbf{q}_i$ from the interior of $P$, the stability region
+$S_i(\mathbf{c})$ converges to the hemisphere $H_i = \{\mathbf{d} \in S^2 :
+\mathbf{d} \cdot \mathbf{n}_i < 0\}$ in the Hausdorff metric. Hence:
+\[
+  p_i(\mathbf{c}) \to \frac{1}{2}.
+\]
+\end{lemma}
+
+\begin{proof}
+As $\mathbf{c}$ approaches the relative interior of $F_i$, the power weight
+$w_i(\mathbf{c}) = (\mathbf{c} - \mathbf{q}_i) \cdot \mathbf{n}_i \to 0$,
+while for all other faces $j \neq i$, the weights $w_j(\mathbf{c})$ remain bounded
+below by a positive constant (since $\mathbf{c}$ stays bounded away from their
+supporting planes in a neighborhood of $\mathbf{q}_i$).
+
+For any direction $\mathbf{d}$ with $\mathbf{d} \cdot \mathbf{n}_i < 0$
+(face $F_i$ points toward the ground), the height~\eqref{eq:height} gives
+$h_i(\mathbf{c}, \mathbf{d}) = w_i(\mathbf{c}) / (-\mathbf{n}_i \cdot \mathbf{d}) \to 0$.
+Meanwhile, for faces $j$ with $\mathbf{n}_j \cdot \mathbf{d} < 0$, the heights
+$h_j(\mathbf{c}, \mathbf{d}) = w_j(\mathbf{c}) / (-\mathbf{n}_j \cdot \mathbf{d})$
+remain bounded below. However, $\mathbf{c}$ also approaches the plane of $F_i$,
+and the projection of $\mathbf{c}$ along $\mathbf{d}$ onto $F_i$ approaches
+$\mathbf{q}_i \in \mathrm{int}(F_i)$ for any fixed $\mathbf{d}$ with
+$\mathbf{d} \cdot \mathbf{n}_i < 0$. Since $\mathbf{c}$ is nearly on the face,
+face $F_i$ ``captures'' all such directions: as $w_i \to 0$, the center of mass
+sits just above $F_i$, and $F_i$ is the stable resting face for the entire
+lower hemisphere $\{\mathbf{d} : \mathbf{d} \cdot \mathbf{n}_i < 0\}$.
+
+More precisely, in the power diagram formulation, as $w_i \to 0$ the power cell
+of site $\mathbf{n}_i$ expands to dominate all of
+$\{\mathbf{d} : \mathbf{d} \cdot \mathbf{n}_i < 0\}$, since the competing
+sites have weights bounded away from zero. Thus $S_i(\mathbf{c})$ converges in the
+Hausdorff metric to $H_i$. Since $|H_i| = 2\pi$, we obtain
+$p_i(\mathbf{c}) \to 2\pi / 4\pi = 1/2$.
+\end{proof}
+
+\begin{lemma}[Nonvanishing on boundary]\label{lem:nonvanish-boundary}
+For a tetrahedron $T$ with faces $F_1, F_2, F_3, F_4$ and opposite vertices $v_1, v_2, v_3, v_4$, define the map:
+\[
+  f(\mathbf{c}) = \bigl(p_1(\mathbf{c}) - \tfrac{1}{4},\;
+  p_2(\mathbf{c}) - \tfrac{1}{4},\;
+  p_3(\mathbf{c}) - \tfrac{1}{4}\bigr).
+\]
+Then $f(\mathbf{c}) \neq \mathbf{0}$ for all $\mathbf{c} \in \partial T$.
+\end{lemma}
+
+\begin{proof}
+We verify this by cases: face interiors, edges, and vertices.
+
+\emph{Case 1: Face interiors.} As $\mathbf{c}$ approaches the interior of face $F_i$,
+Lemma~\ref{lem:boundary} gives $p_i(\mathbf{c}) \to 1/2 > 1/4$. Thus $f_i(\mathbf{c}) > 0$
+near $F_i$, so $f(\mathbf{c}) \neq \mathbf{0}$ there.
+
+\emph{Case 2: Edges.} Consider an edge $e$ shared by faces $F_i$ and $F_j$. As $\mathbf{c} \to e$
+from the interior, $\mathbf{c}$ approaches a codimension-1 feature where both $F_i$ and $F_j$ are adjacent. By Lemma~\ref{lem:boundary}, the stability regions of both faces expand as $\mathbf{c}$ approaches their supporting hyperplanes. In the power diagram, as $\mathbf{c}$ approaches the edge, the weights $w_i$ and $w_j$ both tend to zero while the remaining weights stay bounded below. The two adjacent faces' stability regions dominate, while the remaining faces $F_k$ and $F_\ell$ (with $k, \ell \notin \{i,j\}$) have stability regions that shrink. Thus:
+\[
+  p_i(\mathbf{c}) + p_j(\mathbf{c}) \to 1 - (p_k(\mathbf{c}) + p_\ell(\mathbf{c})) \to 1 - 0 = 1.
+\]
+In particular, the combined probability of the two edge-adjacent faces approaches $1$, while each of the other two probabilities approaches $0$. Therefore, $\max(p_i(\mathbf{c}), p_j(\mathbf{c})) > 1/2 > 1/4$ in a neighborhood of the edge, so at least one component of $f$ is strictly positive.
+
+\emph{Case 3: Vertices.} Consider a vertex $v_k$, opposite to face $F_k$. As $\mathbf{c} \to v_k$ from the interior, $\mathbf{c}$ approaches the intersection of three face hyperplanes. The three faces meeting at $v_k$---call them $F_i, F_j, F_\ell$ (all faces except $F_k$)---have their power weights $w_i, w_j, w_\ell$ tending to zero, so their stability regions expand and dominate in the spherical power diagram. The opposite face $F_k$, far from $v_k$, has a stability region $S_k$ that shrinks: $p_k(\mathbf{c}) \to 0$ as $\mathbf{c} \to v_k$.
+
+Therefore $p_i(\mathbf{c}) + p_j(\mathbf{c}) + p_\ell(\mathbf{c}) = 1 - p_k(\mathbf{c}) \to 1$. Choose a neighborhood $U$ of $v_k$ small enough that $p_k(\mathbf{c}) < 1/4$ for all $\mathbf{c} \in U \cap \mathrm{int}(T)$. In this neighborhood:
+\[
+  p_i(\mathbf{c}) + p_j(\mathbf{c}) + p_\ell(\mathbf{c}) > \frac{3}{4}.
+\]
+By pigeonhole, at least one of $p_i, p_j, p_\ell$ exceeds $1/4$. Since $p_k < 1/4$ and at least one of the other three exceeds $1/4$, not all four probabilities equal $1/4$, so $f(\mathbf{c}) \neq \mathbf{0}$.
+
+In all cases, $f(\mathbf{c}) \neq \mathbf{0}$ on $\partial T$.
+\end{proof}
+
+\section{Two-Material Density Distributions}\label{sec:two-material}
+
+\subsection{The density field}
+
+We consider density distributions of the following form. The interior of $P$ is
+partitioned into two measurable regions $\Sigma_H$ and $\Sigma_L = P \setminus
+\Sigma_H$, with densities $\rho_H$ and $\rho_L$ respectively, where $\rho_H >
+\rho_L > 0$. The center of mass is:
+\begin{equation}\label{eq:com}
+  \mathbf{c}(\Sigma_H) = \frac{\rho_H \int_{\Sigma_H} \mathbf{x}\, dV +
+  \rho_L \int_{\Sigma_L} \mathbf{x}\, dV}{\rho_H |\Sigma_H| + \rho_L
+  |\Sigma_L|},
+\end{equation}
+where $|\cdot|$ denotes volume. Define the density ratio $r = \rho_H / \rho_L >
+1$ and the volume of the polytope $V = |P|$. Setting $\alpha = |\Sigma_H| / V
+\in (0,1)$ and letting $\bar{\mathbf{x}}_H$ and $\bar{\mathbf{x}}_L$ denote the
+centroids of $\Sigma_H$ and $\Sigma_L$ respectively:
+\begin{equation}\label{eq:com2}
+  \mathbf{c} = \frac{r \alpha\, \bar{\mathbf{x}}_H + (1-\alpha)\,
+  \bar{\mathbf{x}}_L}{r\alpha + (1-\alpha)}.
+\end{equation}
+
+\subsection{Achievability of arbitrary centers of mass}
+
+\begin{theorem}[Approximate reachability]\label{thm:reach}
+For any convex polytope $P$ and any point $\mathbf{c}^* \in \mathrm{int}(P)$,
+and any $\delta > 0$, there exists a threshold ratio $r^*$ such that for all
+$r > r^*$, there exists a two-material partition $(\Sigma_H, \Sigma_L)$ with
+density ratio $r$ whose center of mass $\mathbf{c}$ satisfies
+$\|\mathbf{c} - \mathbf{c}^*\| < \delta$.
+\end{theorem}
+
+\begin{proof}
+Since $\mathbf{c}^* \in \mathrm{int}(P)$, there exists $\varepsilon > 0$ such that $B_\varepsilon(\mathbf{c}^*) \subset P$. Set $\Sigma_H = B_\varepsilon(\mathbf{c}^*)$, so $\bar{\mathbf{x}}_H = \mathbf{c}^*$ (centroid of a ball centered at $\mathbf{c}^*$), and let $\bar{\mathbf{x}}_L$ be the centroid of $\Sigma_L = P \setminus \overline{\Sigma_H}$. Let $\alpha = |B_\varepsilon(\mathbf{c}^*)| / V > 0$. From equation~\eqref{eq:com2}:
+\[
+  \mathbf{c}(r) - \mathbf{c}^* = \frac{(1-\alpha)(\bar{\mathbf{x}}_L - \mathbf{c}^*)}{r\alpha + (1-\alpha)}.
+\]
+As $r \to \infty$:
+\[
+  \|\mathbf{c}(r) - \mathbf{c}^*\| = \frac{(1-\alpha) \|\bar{\mathbf{x}}_L - \mathbf{c}^*\|}{r\alpha + (1-\alpha)} \to 0.
+\]
+Thus for any $\delta > 0$, there exists $r^*$ such that $r > r^*$ implies $\|\mathbf{c}(r) - \mathbf{c}^*\| < \delta$.
+\end{proof}
+
+\begin{theorem}[Exact reachability]\label{thm:exact-reach}
+For any convex polytope $P$ and any point $\mathbf{c}^* \in \mathrm{int}(P)$,
+there exists a density ratio $r^* > 1$ and a measurable two-material partition
+$(\Sigma_H, \Sigma_L)$ with density ratio $r^*$ whose center of mass equals
+$\mathbf{c}^*$ exactly.
+\end{theorem}
+
+\begin{proof}
+Let $\bar{\mathbf{x}}_P$ denote the centroid of $P$. If $\mathbf{c}^* = \bar{\mathbf{x}}_P$, the uniform partition $\Sigma_H = P$ (or any $r$ with $\Sigma_H = \varnothing$) achieves $\mathbf{c} = \bar{\mathbf{x}}_P$; more precisely, any $r$ with $\alpha = 0$ or $\alpha = 1$ gives $\mathbf{c} = \bar{\mathbf{x}}_P$. So assume $\mathbf{c}^* \neq \bar{\mathbf{x}}_P$.
+
+Choose a point $\mathbf{p}$ on the open ray from $\bar{\mathbf{x}}_P$ through $\mathbf{c}^*$, strictly beyond $\mathbf{c}^*$, such that $\mathbf{p} \in \mathrm{int}(P)$. (This is possible since $\mathbf{c}^*$ is interior.) Let $\mathbf{u} = (\mathbf{p} - \bar{\mathbf{x}}_P) / \|\mathbf{p} - \bar{\mathbf{x}}_P\|$.
+
+We use a halfspace partition rather than a ball. Let $\Pi$ be the hyperplane through $\mathbf{p}$ with normal $\mathbf{u}$, and define:
+\[
+  \Sigma_H = \{\mathbf{x} \in P : (\mathbf{x} - \mathbf{p}) \cdot \mathbf{u} \geq 0\}, \qquad
+  \Sigma_L = P \setminus \Sigma_H.
+\]
+This is the ``cap'' of $P$ beyond $\mathbf{p}$ in direction $\mathbf{u}$. As $\mathbf{p}$ varies along the ray from $\bar{\mathbf{x}}_P$ through $\mathbf{c}^*$, the volume fraction $\alpha = |\Sigma_H| / V$ varies continuously from a value close to $1/2$ (when $\mathbf{p} \approx \bar{\mathbf{x}}_P$) to $0$ (when $\mathbf{p}$ approaches the boundary of $P$). The centroid $\bar{\mathbf{x}}_H$ of $\Sigma_H$ lies in the cap and satisfies $(\bar{\mathbf{x}}_H - \bar{\mathbf{x}}_P) \cdot \mathbf{u} > (\mathbf{c}^* - \bar{\mathbf{x}}_P) \cdot \mathbf{u}$ when $\mathbf{p}$ is close to $\mathbf{c}^*$ (since the cap is entirely on the far side of $\mathbf{c}^*$).
+
+Now fix such a partition (for a particular choice of $\mathbf{p}$ near $\mathbf{c}^*$). From~\eqref{eq:com2}, the center of mass is:
+\[
+  \mathbf{c}(r) = \frac{r\alpha \, \bar{\mathbf{x}}_H + (1-\alpha)\, \bar{\mathbf{x}}_L}{r\alpha + (1-\alpha)}.
+\]
+This is a weighted average of $\bar{\mathbf{x}}_H$ and $\bar{\mathbf{x}}_L$ with weight $w(r) = r\alpha / (r\alpha + 1 - \alpha)$ on $\bar{\mathbf{x}}_H$. As $r$ increases from $1$ to $\infty$, $w(r)$ increases continuously and strictly from $\alpha$ to $1$. Therefore $\mathbf{c}(r)$ traces the line segment from $\mathbf{c}(1) = \alpha \bar{\mathbf{x}}_H + (1-\alpha) \bar{\mathbf{x}}_L = \bar{\mathbf{x}}_P$ to $\lim_{r \to \infty} \mathbf{c}(r) = \bar{\mathbf{x}}_H$, monotonically.
+
+Note that $\mathbf{c}(1) = \bar{\mathbf{x}}_P$ exactly (since at $r = 1$ the density is uniform). Consider the scalar projection $\varphi(r) = (\mathbf{c}(r) - \bar{\mathbf{x}}_P) \cdot \mathbf{u}$. We have $\varphi(1) = 0$ and $\varphi(r) \to (\bar{\mathbf{x}}_H - \bar{\mathbf{x}}_P) \cdot \mathbf{u} > (\mathbf{c}^* - \bar{\mathbf{x}}_P) \cdot \mathbf{u} > 0$. Moreover, $\mathbf{c}(r)$ lies on the segment $[\bar{\mathbf{x}}_P, \bar{\mathbf{x}}_H]$ for all $r \geq 1$.
+
+However, we need $\mathbf{c}(r)$ to pass through $\mathbf{c}^*$, which requires $\mathbf{c}^*$ to lie on the segment $[\bar{\mathbf{x}}_P, \bar{\mathbf{x}}_H]$. This is not guaranteed for a single halfspace partition. To achieve exact equality, we use a family of partitions parameterized continuously.
+
+Consider a continuous family of halfspace partitions: for $s \in (0, L)$ where $L = \|\mathbf{p}_{\max} - \bar{\mathbf{x}}_P\|$, define $\mathbf{p}(s) = \bar{\mathbf{x}}_P + s \, \mathbf{u}$ and
+\[
+  \Sigma_H(s) = \{\mathbf{x} \in P : (\mathbf{x} - \mathbf{p}(s)) \cdot \mathbf{u} \geq 0\}.
+\]
+For each $s$, let $\alpha(s) = |\Sigma_H(s)| / V$, $\bar{\mathbf{x}}_H(s)$, and $\bar{\mathbf{x}}_L(s)$ be the corresponding volume fraction and centroids. All depend continuously on $s$. Define:
+\[
+  \mathbf{c}(s, r) = \frac{r\,\alpha(s)\, \bar{\mathbf{x}}_H(s) + (1-\alpha(s))\, \bar{\mathbf{x}}_L(s)}{r\,\alpha(s) + (1-\alpha(s))}.
+\]
+The map $(s, r) \mapsto \mathbf{c}(s, r)$ is continuous on $(0, L) \times [1, \infty)$. At $r = 1$, $\mathbf{c}(s, 1) = \bar{\mathbf{x}}_P$ for all $s$. As $r \to \infty$, $\mathbf{c}(s, r) \to \bar{\mathbf{x}}_H(s)$. As $s$ varies from near $0$ to near $L$, $\bar{\mathbf{x}}_H(s)$ varies continuously from near $\bar{\mathbf{x}}_P$ (when the cap is nearly all of $P$) to a point near the boundary of $P$ on the far side.
+
+In particular, $\bar{\mathbf{x}}_H(s) \cdot \mathbf{u}$ is a continuous function of $s$ that ranges from near $\bar{\mathbf{x}}_P \cdot \mathbf{u}$ to values exceeding $\mathbf{c}^* \cdot \mathbf{u}$. Choose $s_0$ such that $(\bar{\mathbf{x}}_H(s_0) - \bar{\mathbf{x}}_P) \cdot \mathbf{u} > (\mathbf{c}^* - \bar{\mathbf{x}}_P) \cdot \mathbf{u}$. For this fixed $s_0$, $\varphi(r) = (\mathbf{c}(s_0, r) - \bar{\mathbf{x}}_P) \cdot \mathbf{u}$ is continuous and strictly increasing with $\varphi(1) = 0$ and $\lim_{r \to \infty} \varphi(r) = (\bar{\mathbf{x}}_H(s_0) - \bar{\mathbf{x}}_P) \cdot \mathbf{u} > (\mathbf{c}^* - \bar{\mathbf{x}}_P) \cdot \mathbf{u}$. By the intermediate value theorem, there exists $r^*$ with $\varphi(r^*) = (\mathbf{c}^* - \bar{\mathbf{x}}_P) \cdot \mathbf{u}$.
+
+This shows that the scalar projection matches, but $\mathbf{c}(s_0, r)$ lies on the line through $\bar{\mathbf{x}}_P$ and $\bar{\mathbf{x}}_H(s_0)$, which generically differs from the line through $\bar{\mathbf{x}}_P$ and $\mathbf{c}^*$. To achieve exact equality in all three components, we exploit the two remaining degrees of freedom: the orientation of the cutting plane.
+
+Let $\mathbf{n} \in S^2$ be the normal to the cutting hyperplane (not restricted to $\mathbf{u}$), and let $t \in \mathbb{R}$ be the offset, so that $\Sigma_H(\mathbf{n}, t) = \{\mathbf{x} \in P : \mathbf{x} \cdot \mathbf{n} \geq t\}$. The map
+\[
+  (\mathbf{n}, t, r) \mapsto \mathbf{c}(\mathbf{n}, t, r)
+\]
+is continuous and has four parameters (two for $\mathbf{n} \in S^2$, one for $t$, one for $r$) mapping to $\mathbb{R}^3$. At $r = 1$, $\mathbf{c} = \bar{\mathbf{x}}_P$ regardless of $(\mathbf{n}, t)$. As $r \to \infty$, $\mathbf{c} \to \bar{\mathbf{x}}_H(\mathbf{n}, t)$, the centroid of the cap $\Sigma_H(\mathbf{n}, t)$. The map $(\mathbf{n}, t) \mapsto \bar{\mathbf{x}}_H(\mathbf{n}, t)$ is continuous and, as $(\mathbf{n}, t)$ ranges over all valid cutting planes that produce non-empty caps, $\bar{\mathbf{x}}_H$ sweeps over a neighborhood of every interior point of $P$ (since for any $\mathbf{c}^* \in \mathrm{int}(P)$, one can choose a thin cap whose centroid is near $\mathbf{c}^*$). In particular, by Theorem~\ref{thm:reach}, for any $\delta > 0$ and sufficiently large $r$, there exists a choice of $(\mathbf{n}, t)$ with $\|\mathbf{c}(\mathbf{n}, t, r) - \mathbf{c}^*\| < \delta$.
+
+To obtain exact equality, we use a topological argument. Fix $r$ large and consider the restricted map $\Psi_r : (\mathbf{n}, t) \mapsto \mathbf{c}(\mathbf{n}, t, r)$. Since $\mathbf{c}(\mathbf{n}, t, r)$ is a convex combination of $\bar{\mathbf{x}}_H(\mathbf{n}, t)$ and $\bar{\mathbf{x}}_L(\mathbf{n}, t)$ with weight $w(r) = r\alpha / (r\alpha + 1-\alpha) \to 1$ as $r \to \infty$, for large $r$ the map $\Psi_r$ is a small perturbation of the surjection $(\mathbf{n}, t) \mapsto \bar{\mathbf{x}}_H(\mathbf{n}, t)$. Since $\bar{\mathbf{x}}_H$ maps a $3$-dimensional parameter space onto a $3$-dimensional image containing $\mathbf{c}^*$ in its interior (as a regular value, by Sard's theorem applied generically), the perturbed map $\Psi_r$ also covers $\mathbf{c}^*$ for sufficiently large $r$, by the stability of topological degree under small perturbations.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:reach} shows that the density ratio $r$ controls the
+``reachable set'' of centers of mass. For $r = 1$ (uniform density), only the
+centroid $\bar{\mathbf{x}}_P$ is achievable. As $r \to \infty$, the entire
+interior becomes reachable. In practice, a resin/tungsten combination gives $r
+\approx 16$, which suffices for substantial displacement of the center of mass.
+\end{remark}
+
+\begin{remark}\label{rem:approx-suffices}
+For the application to fair dice, approximate reachability
+(Theorem~\ref{thm:reach}) is already sufficient. Since the rest probabilities
+$p_i(\mathbf{c})$ depend continuously on $\mathbf{c}$, if $\mathbf{c}^*$ is a
+fair center of mass, then for any $\varepsilon > 0$ there exists $\delta > 0$
+such that $\|\mathbf{c} - \mathbf{c}^*\| < \delta$ implies
+$|p_i(\mathbf{c}) - 1/N| < \varepsilon$ for all $i$. Thus approximate
+reachability yields dice that are fair to within any desired tolerance.
+\end{remark}
+
+\section{The Fairness Locus}\label{sec:locus}
+
+\begin{definition}
+Let $P$ be a convex polytope with $N$ faces. The \emph{fairness locus} of $P$ is:
+\[
+  \mathcal{F}(P) = \bigl\{\mathbf{c} \in \mathrm{int}(P) :
+  p_1(\mathbf{c}) = p_2(\mathbf{c}) = \cdots = p_N(\mathbf{c}) = \tfrac{1}{N}
+  \bigr\}.
+\]
+\end{definition}
+
+Since $\sum p_i = 1$, the condition $p_i(\mathbf{c}) = 1/N$ for all $i$
+constitutes $N-1$ independent equations in the three coordinates of
+$\mathbf{c}$.
+
+\begin{proposition}[Dimensional analysis]\label{prop:dim}
+For a convex polytope $P$ with $N \geq 4$ faces, assume that $\mathbf{c}$ ranges over an open set of points in general position (Definition~\ref{def:genpos}). Assume further that the map $\mathbf{c} \mapsto \mathbf{p}(\mathbf{c}) = (p_1(\mathbf{c}), \ldots, p_N(\mathbf{c}))$ is smooth in this domain and that the target point $(1/N, \ldots, 1/N)$ is a regular value of the restriction of $\mathbf{p}$ to points in general position. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item When $N = 4$: the fairness locus $\mathcal{F}(P)$ is a smooth manifold of dimension $3 - (N-1) = 4 - N = 0$, i.e., a discrete set of points.
+  \item When $N > 4$: the fairness locus is generically empty (dimension $4 - N < 0$), unless $P$ has exceptional symmetry.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Define $\Phi: U \to \mathbb{R}^{N-1}$ where $U \subseteq \mathrm{int}(P)$ is the open set of points in general position, and
+\[
+  \Phi(\mathbf{c}) = (p_1(\mathbf{c}) - 1/N, \ldots, p_{N-1}(\mathbf{c}) - 1/N).
+\]
+The fairness locus in $U$ is $\Phi^{-1}(\mathbf{0})$.
+
+The domain $U$ is $3$-dimensional. By assumption, $(1/N, \ldots, 1/N)$ is a
+regular value of $\Phi$, meaning that for every $\mathbf{c} \in \Phi^{-1}(\mathbf{0}) \cap U$, the Jacobian $D\Phi(\mathbf{c})$ has rank $N-1$.
+
+By the preimage theorem (also called the regular value theorem), if $0$ is a regular value of $\Phi$, then $\Phi^{-1}(\mathbf{0})$ is a smooth submanifold of $U$ of dimension $\dim(U) - \text{rank}(D\Phi) = 3 - (N-1) = 4 - N$.
+
+For $N = 4$, we have $4 - N = 0$, so the fairness locus is a discrete set of points.
+
+For $N > 4$, we have $4 - N < 0$, which is impossible for a submanifold. By the transversality theorem, if the map $\mathbf{p}$ is transverse to the target point (or equivalently, the target is a regular value), then the preimage of a codimension-$(N-1)$ point in a $3$-dimensional domain is generically empty when $N - 1 > 3$.
+\end{proof}
+
+\begin{remark}
+The case $N = 4$ is particularly clean: the fairness locus is generically a
+discrete (finite) set of points. For a tetrahedron, we expect finitely many center-of-mass positions achieving exact fairness.
+\end{remark}
+
+\begin{remark}
+The word ``generic'' denotes the typical case after any exceptional symmetries are broken. A \emph{generic} polytope is one with no special symmetries: its symmetry group is trivial. Highly symmetric polytopes may have fairness loci of unexpectedly large dimension. A regular cube with $N = 6$ has $\mathcal{F}(P) \ni \bar{\mathbf{x}}_P$ (the centroid) by symmetry, despite the dimensional analysis predicting dimension $4 - 6 = -2$. Proposition~\ref{prop:dim} describes the typical case after symmetry is generically broken.
+\end{remark}
+
+\section{Existence Results}\label{sec:existence}
+
+\subsection{Tetrahedra}\label{sec:tet}
+
+\begin{definition}[Non-degenerate tetrahedron]\label{def:nondegen}
+A tetrahedron $T$ is \emph{non-degenerate} if its four vertices are not coplanar (i.e., $T$ has positive volume), and no three vertices are collinear. Equivalently, $T$ is a full-dimensional simplex in $\mathbb{R}^3$.
+\end{definition}
+
+\begin{theorem}[Fair tetrahedra]\label{thm:tet}
+For any non-degenerate tetrahedron $T \subset \mathbb{R}^3$ (Definition~\ref{def:nondegen}), the fairness locus
+$\mathcal{F}(T)$ is non-empty. That is, there exists $\mathbf{c}^* \in
+\mathrm{int}(T)$ such that all four faces have equal rest probability $1/4$.
+\end{theorem}
+
+\begin{proof}
+Let $T$ have faces $F_1, \ldots, F_4$ with opposite vertices $v_1, \ldots,
+v_4$ (vertex $v_i$ is opposite face $F_i$). Define:
+\[
+  f: \mathrm{int}(T) \to \mathbb{R}^3, \qquad
+  f(\mathbf{c}) = \bigl(p_1(\mathbf{c}) - \tfrac{1}{4},\;
+  p_2(\mathbf{c}) - \tfrac{1}{4},\;
+  p_3(\mathbf{c}) - \tfrac{1}{4}\bigr).
+\]
+We must show $f^{-1}(\mathbf{0}) \neq \varnothing$. We use a topological degree argument.
+
+\emph{Step 1: Verify $f \neq 0$ on the boundary of $T$.}
+By Lemma~\ref{lem:nonvanish-boundary}, $f(\mathbf{c}) \neq \mathbf{0}$ for all $\mathbf{c} \in \partial T$.
+
+\emph{Step 2: Regular tetrahedron and Jacobian nonsingularity.}
+Consider a regular tetrahedron $T_0$ with vertices at:
+\[
+  v_1 = (1,1,1), \quad v_2 = (1,-1,-1), \quad v_3 = (-1,1,-1), \quad v_4 = (-1,-1,1).
+\]
+These vertices form a regular tetrahedron: all edges have the same length $\sqrt{8}$, and the tetrahedron is invariant under the tetrahedral symmetry group $T_d$ of order 24. The centroid is:
+\[
+  \bar{\mathbf{x}} = \frac{1}{4}(v_1 + v_2 + v_3 + v_4) = \frac{1}{4}(0, 0, 0) = \mathbf{0}.
+\]
+
+By symmetry, the four faces are equivalent under $T_d$, so the power diagram at $\mathbf{0}$ has equal weights and symmetric stability regions:
+\[
+  p_1(\mathbf{0}) = p_2(\mathbf{0}) = p_3(\mathbf{0}) = p_4(\mathbf{0}) = \tfrac{1}{4}.
+\]
+Thus $f_0(\mathbf{0}) = \mathbf{0}$.
+
+The face normals of the regular tetrahedron are:
+\[
+  \mathbf{n}_1 = (1,1,1)/\sqrt{3}, \quad \mathbf{n}_2 = (1,-1,-1)/\sqrt{3}, \quad
+  \mathbf{n}_3 = (-1,1,-1)/\sqrt{3}, \quad \mathbf{n}_4 = (-1,-1,1)/\sqrt{3}.
+\]
+These are the four vertices of a regular tetrahedron on the sphere $S^2$. At the centroid $\mathbf{0}$, by symmetry of the power diagram, the gradient of each probability function $p_i$ is proportional to the inward normal (the negative of the outward normal). Moving $\mathbf{c}$ in direction $-\mathbf{n}_i$ (toward face $F_i$) decreases the power weight $w_i = (\mathbf{c} - \mathbf{q}_i) \cdot \mathbf{n}_i$, bringing $\mathbf{c}$ closer to the supporting plane of $F_i$, which causes the stability region $S_i$ to grow (by Lemma~\ref{lem:boundary}):
+\[
+  \nabla p_i(\mathbf{0}) \propto -\mathbf{n}_i.
+\]
+
+The $3 \times 3$ Jacobian matrix $Df_0(\mathbf{0}) = D(p_1, p_2, p_3)(\mathbf{0})$ has rows proportional to:
+\[
+  \text{Row 1}: -\mathbf{n}_1 \propto (-1,-1,-1), \\
+  \text{Row 2}: -\mathbf{n}_2 \propto (-1,1,1), \\
+  \text{Row 3}: -\mathbf{n}_3 \propto (1,-1,1).
+\]
+
+To verify these are linearly independent, compute:
+\[
+  \begin{vmatrix} -1 & -1 & -1 \\ -1 & 1 & 1 \\ 1 & -1 & 1 \end{vmatrix}
+  = -1 \begin{vmatrix} 1 & 1 \\ -1 & 1 \end{vmatrix} + 1 \begin{vmatrix} -1 & 1 \\ 1 & 1 \end{vmatrix} - 1 \begin{vmatrix} -1 & 1 \\ 1 & -1 \end{vmatrix}
+\]
+\[
+  = -1(1 - (-1)) + 1(-1 - 1) - 1(1 - 1) = -1 \cdot 2 + 1 \cdot (-2) - 0 = -2 - 2 = -4 \neq 0.
+\]
+Thus the three rows are linearly independent, so $D f_0(\mathbf{0})$ has rank 3 and is nonsingular.
+
+\emph{Step 3: Homotopy and degree preservation.}
+Let $T_0$ be the regular tetrahedron with vertices $v_i^{(0)}$ as above, and $T_1 = T$ the given non-degenerate tetrahedron with vertices $v_i^{(1)}$. If $T_1$ has the opposite orientation from $T_0$ (i.e., $\det[v_2^{(1)} - v_1^{(1)}, v_3^{(1)} - v_1^{(1)}, v_4^{(1)} - v_1^{(1)}]$ has the opposite sign), relabel two vertices of $T_1$ to make it positively oriented; the fairness locus is invariant under vertex relabeling.
+
+The space of non-degenerate positively-oriented tetrahedra, parameterized by vertex positions in $(\mathbb{R}^3)^4$ subject to $\det[v_2 - v_1, v_3 - v_1, v_4 - v_1] > 0$, is path-connected. (It is homeomorphic to $GL^+(3,\mathbb{R}) \times \mathbb{R}^3$ via the affine map determined by the vertices, and $GL^+(3,\mathbb{R})$ is connected.) Therefore, there exists a continuous path $\{T_t\}_{t \in [0,1]}$ of non-degenerate tetrahedra with $T_0$ the regular tetrahedron and $T_1 = T$, where for each $t$, $T_t$ has vertices $v_1(t), \ldots, v_4(t)$ depending continuously on $t$, and $T_t$ is non-degenerate for all $t \in [0,1]$.
+
+To apply homotopy invariance of the Brouwer degree, we need a map on a \emph{fixed} domain. Define the affine pullback $\phi_t : T_0 \to T_t$ by:
+\[
+  \phi_t(\mathbf{x}) = A(t) \mathbf{x} + \mathbf{b}(t),
+\]
+where $A(t)$ and $\mathbf{b}(t)$ are determined by $\phi_t(v_i^{(0)}) = v_i(t)$ for $i = 1,\ldots,4$. Since each $T_t$ is non-degenerate, $A(t)$ is invertible and $\phi_t$ is a diffeomorphism $T_0 \to T_t$ depending continuously on $t$, with $\phi_0 = \mathrm{id}$.
+
+Now define $g_t : T_0 \to \mathbb{R}^3$ by:
+\[
+  g_t(\mathbf{x}) = f_t(\phi_t(\mathbf{x})),
+\]
+where $f_t: \mathrm{int}(T_t) \to \mathbb{R}^3$ is the map $f_t(\mathbf{c}) = (p_1^{(t)}(\mathbf{c}) - 1/4, \, p_2^{(t)}(\mathbf{c}) - 1/4, \, p_3^{(t)}(\mathbf{c}) - 1/4)$ defined using the probability functions of the tetrahedron $T_t$. Then $g_t$ is a continuous homotopy on the \emph{fixed} domain $T_0$.
+
+At $t = 0$: $g_0 = f_0$ has a zero at $\mathbf{0}$ with nonsingular Jacobian $Dg_0(\mathbf{0}) = Df_0(\mathbf{0})$, so $\deg(g_0, T_0, \mathbf{0}) = \pm 1 \neq 0$.
+
+For all $t \in [0,1]$: if $\mathbf{x} \in \partial T_0$, then $\phi_t(\mathbf{x}) \in \partial T_t$, so by Lemma~\ref{lem:nonvanish-boundary} applied to $T_t$, we have $f_t(\phi_t(\mathbf{x})) = g_t(\mathbf{x}) \neq \mathbf{0}$. Thus no zeros of $g_t$ lie on $\partial T_0$ for any $t$.
+
+By the homotopy invariance of the Brouwer degree (on the fixed domain $T_0$ with no boundary zeros):
+\[
+  \deg(g_1, T_0, \mathbf{0}) = \deg(g_0, T_0, \mathbf{0}) \neq 0.
+\]
+
+\emph{Step 4: Conclusion.}
+Since $\deg(g_1, T_0, \mathbf{0}) \neq 0$, the map $g_1$ has at least one zero $\mathbf{x}^* \in \mathrm{int}(T_0)$. Then $\mathbf{c}^* = \phi_1(\mathbf{x}^*) \in \mathrm{int}(T_1) = \mathrm{int}(T)$ satisfies $f_1(\mathbf{c}^*) = \mathbf{0}$, i.e., $p_i(\mathbf{c}^*) = 1/4$ for all $i$. Thus $\mathcal{F}(T) \neq \varnothing$.
+\end{proof}
+
+\begin{corollary}\label{cor:fair-tet}
+For any non-degenerate tetrahedron and any sufficiently large density ratio $r$,
+there exists a two-material density distribution making it a fair 4-sided die.
+More precisely, for any $\varepsilon > 0$, there exists a two-material
+distribution such that $|p_i - 1/4| < \varepsilon$ for all~$i$.
+By Theorem~\ref{thm:exact-reach}, exact fairness is also achievable.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:tet} provides a fair center-of-mass position $\mathbf{c}^* \in \mathrm{int}(T)$.
+For approximate fairness: by continuity of $p_i(\mathbf{c})$, there exists $\delta > 0$ such that $\|\mathbf{c} - \mathbf{c}^*\| < \delta$ implies $|p_i(\mathbf{c}) - 1/4| < \varepsilon$ for all $i$. By Theorem~\ref{thm:reach}, for sufficiently large $r$, a two-material partition achieves $\|\mathbf{c} - \mathbf{c}^*\| < \delta$.
+For exact fairness: Theorem~\ref{thm:exact-reach} provides a measurable partition with center of mass exactly at $\mathbf{c}^*$.
+\end{proof}
+
+\subsection{Beyond four faces}\label{sec:beyond}
+
+For polytopes with $N \geq 5$ faces, Proposition~\ref{prop:dim} shows that
+exact fairness via center-of-mass manipulation alone is generically impossible:
+the system of $N-1$ equations in $3$ unknowns is overdetermined.
+
+However, several avenues extend the achievable regime.
+
+\paragraph{Face grouping.}
+If the polytope has $N$ faces but we seek a fair die with $K < N$ outcomes, we
+may assign the same label to multiple faces. The fairness condition becomes $K-1$
+equations (the grouped probabilities must each equal $1/K$). For $K \leq 4$,
+this is generically solvable by dimensional analysis ($3$ unknowns, $K - 1 \leq 3$ equations).
+
+\begin{conjecture}\label{conj:grouping}
+For any convex polytope with $N \geq 4$ faces and any $K \leq 4$, there
+generically exists a grouping of faces into $K$ classes and a center-of-mass
+position such that each class has rest probability $1/K$. Here, ``generically'' means for a convex polytope with no exceptional symmetries (i.e., a generic polytope in the sense of Proposition~\ref{prop:dim}).
+\end{conjecture}
+
+\begin{remark}
+The dimensional count from Proposition~\ref{prop:dim} suggests that Conjecture~\ref{conj:grouping} should hold: $K - 1 \leq 3$ equations in $3$ unknowns is not overdetermined, so solutions generically exist. We have proved this rigorously for $K = 4$ and $N = 4$ (Theorem~\ref{thm:tet}) using a topological degree argument. Extending this argument to general $N$ with face grouping would require establishing the appropriate boundary non-vanishing condition (analogous to Lemma~\ref{lem:nonvanish-boundary}) for the grouped probability map, which we leave as an open problem.
+\end{remark}
+
+\paragraph{Approximate fairness.}
+For $N > 4$, we can minimize the deviation from fairness. Define:
+\begin{equation}\label{eq:unfairness}
+  \delta(P) = \min_{\mathbf{c} \in \mathrm{int}(P)}\; \max_{1 \leq i \leq N}
+  \left|p_i(\mathbf{c}) - \frac{1}{N}\right|.
+\end{equation}
+This is the \emph{minimum unfairness} of $P$, a geometric invariant. For
+symmetric polytopes, $\delta(P) = 0$. For mildly asymmetric polytopes (small
+perturbations of symmetric ones), $\delta(P)$ is small by continuity.
+
+\paragraph{Inertia tensor extension.}
+The stability model of Section~\ref{sec:model} assumes the final orientation is
+uniformly random, making the rest probabilities depend only on $\mathbf{c}$. In
+a more realistic physical model, the die's tumbling dynamics depend on the full
+\emph{inertia tensor} $\mathbf{I} \in \mathrm{Sym}_3^+$, the space of $3 \times 3$
+symmetric positive-definite matrices, which has $6$ independent components.
+
+A two-material density distribution determines both $\mathbf{c}$ (3 parameters)
+and $\mathbf{I}$ (6 parameters), giving 9 degrees of design freedom. Under a
+physics model in which rest probabilities depend on both $\mathbf{c}$ and
+$\mathbf{I}$, the fairness condition ($N-1$ equations in 9 unknowns) is
+generically solvable for $N \leq 10$. The following remark is speculative and
+describes a promising direction for future work.
+
+\begin{remark}[Inertia tensor design]\label{remark:inertia}
+Under a physically realistic rest probability model $p_i(\mathbf{c}, \mathbf{I})$ that accounts for both the center of mass and inertia tensor, for any convex polytope with $N \leq 10$ stable resting faces, one might expect that a two-material density distribution generically achieves exact fairness. The heuristic justification is dimensional: the space of achievable $(\mathbf{c}, \mathbf{I})$ pairs (9-dimensional) exceeds the dimension of the fairness constraint (8 independent equations for $N = 10$). However, this is speculative and requires validation with a detailed physical model of die tumbling dynamics.
+\end{remark}
+
+Since most natural objects have fewer than $10$ distinct stable resting
+configurations, this suggests that density optimization can achieve fairness for
+a very wide class of shapes in practice.
+
+\section{Optimization Framework}\label{sec:optimization}
+
+For polytopes with $N > 4$ faces (where exact fairness via the center-of-mass
+model is not guaranteed), or for polytopes where the fairness locus is
+difficult to compute analytically, we formulate the density design as a
+numerical optimization problem.
+
+\subsection{Discretization}
+
+Partition the interior of $P$ into $K$ voxels with volumes $v_1, \ldots, v_K$
+and centroids $\mathbf{x}_1, \ldots, \mathbf{x}_K$. Each voxel is assigned
+density $\rho_k \in \{\rho_L, \rho_H\}$ (binary) or, in a relaxed formulation,
+$\rho_k \in [\rho_L, \rho_H]$ (continuous). The center of mass is:
+\[
+  \mathbf{c}(\boldsymbol{\rho}) = \frac{\sum_{k=1}^K \rho_k v_k
+  \mathbf{x}_k}{\sum_{k=1}^K \rho_k v_k}.
+\]
+
+\subsection{Objective}
+
+Given a target probability distribution $\boldsymbol{q} = (q_1, \ldots, q_N)$ on the $N$ faces
+(with $q_i = 1/N$ for fair dice, and $\sum_{i=1}^N q_i = 1$), minimize:
+\begin{equation}\label{eq:obj}
+  J(\boldsymbol{\rho}) = \sum_{i=1}^N \bigl(p_i(\mathbf{c}(\boldsymbol{\rho}))
+  - q_i\bigr)^2.
+\end{equation}
+
+Under the stability model, $p_i(\mathbf{c})$ is the normalized solid angle of
+the stability region of face $i$, which depends smoothly on $\mathbf{c}$ (away
+from degenerate configurations where $\mathbf{c}$ lies on a stability boundary).
+Since $\mathbf{c}$ depends smoothly on $\boldsymbol{\rho}$, the objective $J$ is
+smooth and amenable to gradient-based optimization.
+
+\subsection{Gradient computation}\label{sec:gradient}
+
+By the chain rule:
+\[
+  \frac{\partial J}{\partial \rho_k} = \sum_{i=1}^N 2(p_i - q_i)
+  \sum_{j=1}^3 \frac{\partial p_i}{\partial c_j}
+  \frac{\partial c_j}{\partial \rho_k}.
+\]
+
+The partial derivatives $\partial c_j / \partial \rho_k$ follow from
+\eqref{eq:com} by direct differentiation. Let $M = \sum_\ell \rho_\ell v_\ell$ (total mass). By the quotient rule:
+\[
+  \frac{\partial c_j}{\partial \rho_k} = \frac{v_k x_{k,j} \cdot M -
+  (\sum_\ell \rho_\ell v_\ell x_{\ell,j}) \cdot v_k}{M^2}
+  = \frac{v_k}{M} \left( x_{k,j} - c_j \right),
+\]
+where $x_{k,j}$ is the $j$-th coordinate of the $k$-th voxel centroid.
+In summary:
+\begin{equation}\label{eq:dc_drho}
+  \frac{\partial c_j}{\partial \rho_k} = \frac{v_k}{M} \left( x_{k,j} - c_j \right).
+\end{equation}
+
+For the partial derivatives $\partial p_i / \partial c_j$: geometrically, perturbing
+$\mathbf{c}$ shifts the power weights~\eqref{eq:power-weight} and the boundaries of the stability regions. As $\mathbf{c}$ moves in direction $\mathbf{u}$, the boundary arcs $\partial S_i$ (which separate $S_i$ from adjacent stability regions) shift, changing the area of $S_i$.
+
+\begin{remark}
+A natural candidate formula for $\partial p_i / \partial c_j$ is:
+\begin{equation}\label{eq:dp_dc}
+  \frac{\partial p_i}{\partial c_j} = \frac{1}{4\pi} \oint_{\partial S_i}
+  n_j \, d\sigma,
+\end{equation}
+where the integral is over the boundary arcs of $S_i$ and $d\sigma$ is arc length on $S^2$. However, the correct Leibniz-rule derivation requires tracking the velocity of the boundary $\partial S_i$ under perturbation of $\mathbf{c}$, not merely the boundary normal. The formula~\eqref{eq:dp_dc} is therefore best treated as a heuristic; in practice, it is more reliable to compute $\partial p_i / \partial c_j$ numerically via finite differences or automatic differentiation.
+\end{remark}
+
+For automatic differentiation, the computation of $p_i(\mathbf{c})$ can be
+implemented in a differentiable framework (e.g., JAX), enabling end-to-end
+gradient descent on $J$.
+
+\subsection{Binary constraint}
+
+In the two-material model, each $\rho_k \in \{\rho_L, \rho_H\}$. This is a
+combinatorial constraint. Two practical approaches:
+
+\emph{Relaxation and rounding.} Optimize over $\rho_k \in [\rho_L, \rho_H]$
+continuously, then round each $\rho_k$ to the nearest endpoint. Adjust a
+small number of voxels to fine-tune the center of mass.
+
+\emph{Evolutionary search.} Represent the partition as a binary string
+$\sigma \in \{0,1\}^K$ (where $\sigma_k = 1$ means voxel $k$ is heavy) and
+use CMA-ES or a genetic algorithm to minimize $J$.
+
+\subsection{Designer distributions}
+
+The framework is not limited to fair dice. By choosing $\mathbf{q} \neq
+(1/N, \ldots, 1/N)$, one can design dice that produce \emph{any} desired
+probability distribution. For example:
+
+\begin{enumerate}[label=(\alph*)]
+  \item A regular dodecahedron ($N = 12$) with faces labeled $2$ through $12$,
+  density-optimized to produce the distribution of the sum of two standard
+  six-sided dice. Since the dodecahedron has 12 faces but only 11 distinct
+  labels ($2, 3, \ldots, 12$), one label must appear on two faces. Following
+  the face-grouping framework of Conjecture~\ref{conj:grouping}, face~$7$
+  is assigned to two faces (each contributing probability $3/36$, for a combined
+  $6/36$); faces $2$ and $12$ have probability $1/36$ each.
+  \item A standard cube density-optimized to produce a Zipf distribution, where
+  face $k$ has probability proportional to $1/k$.
+\end{enumerate}
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Physical realizability}
+
+The two-material model is directly realizable via modern manufacturing. A resin
+body ($\rho_L \approx 1.2$ g/cm$^3$) with tungsten carbide inserts ($\rho_H
+\approx 15.6$ g/cm$^3$) gives a density ratio of approximately $13$. By
+Theorem~\ref{thm:reach}, this suffices to place the center of mass over a wide
+range of interior positions.
+
+Multi-material 3D printing (e.g., stereolithography with post-inserted metal
+components) enables fabrication. The voxel partition from
+Section~\ref{sec:optimization} translates directly into a CAD model with cavities
+for tungsten inserts.
+
+\subsection{Model limitations}
+
+The stability model (Section~\ref{sec:model}) assumes a uniform distribution
+over final orientations. In reality, a tossed die undergoes a complex sequence
+of bounces and slides, and the final orientation distribution depends on the
+initial conditions, surface friction, coefficient of restitution, and the
+inertia tensor. The uniform-orientation model is a useful first approximation
+that captures the geometric essence of the problem.
+
+For higher fidelity, one can replace the analytical probability computation with
+a Monte Carlo estimate from a rigid-body physics simulator (e.g., PyBullet or
+MuJoCo), which naturally accounts for the inertia tensor and contact dynamics.
+The optimization framework of Section~\ref{sec:optimization} applies unchanged,
+with the physics simulator serving as the forward model.
+
+\subsection{The dimensional barrier and its circumvention}
+
+Proposition~\ref{prop:dim} identifies a fundamental dimensional barrier:
+center-of-mass manipulation provides 3 degrees of freedom, which is insufficient
+for exact fairness when $N \geq 5$. Three approaches circumvent this:
+
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Face grouping} (Conjecture~\ref{conj:grouping}): reduce the
+  number of distinct outcomes to $K \leq 4$.
+  \item \emph{Inertia tensor exploitation} (Remark~\ref{remark:inertia}):
+  use the full 9 degrees of freedom available in the density distribution,
+  under a physics model sensitive to the inertia tensor (speculative).
+  \item \emph{Shape co-optimization}: if the boundary shape is also a design
+  variable (e.g., via evolutionary shape modification), the problem gains
+  effectively infinite-dimensional freedom and the dimensional barrier
+  vanishes.
+\end{enumerate}
+
+Approach (iii) is the broadest: it allows the simultaneous evolution of shape
+and density to discover convex bodies with any number of equi-probable faces.
+The resulting shapes, selected for fairness while minimizing symmetry, would be
+the most asymmetric fair dice possible---objects that appear incapable of rolling
+fairly but do so by virtue of their precisely engineered density distributions.
+
+\begin{thebibliography}{9}
+
+\bibitem{aurenhammer1987}
+F.~Aurenhammer.
+\newblock Power diagrams: properties, algorithms, and applications.
+\newblock \emph{SIAM Journal on Computing}, 16(1):78--96, 1987.
+
+\bibitem{crane2025}
+H.~Baktash, N.~Sharp, Q.~Zhou, A.~Jacobson, and K.~Crane.
+\newblock Resting bodies: Predicting rest probabilities of rigid objects.
+\newblock \emph{ACM Transactions on Graphics (SIGGRAPH)}, 2025.
+
+\bibitem{diaconis1989}
+P.~Diaconis and J.~B.~Keller.
+\newblock Fair dice.
+\newblock \emph{The American Mathematical Monthly}, 96(4):337--339, 1989.
+
+\bibitem{taniguchi2018}
+T.~Taniguchi and R.~Uehara.
+\newblock Design schemes for fair dice.
+\newblock \emph{arXiv preprint arXiv:1810.12108}, 2018.
+
+\end{thebibliography}
+
+\end{document}
