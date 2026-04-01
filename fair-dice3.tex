@@ -28,14 +28,14 @@
 \begin{abstract}
 What shapes can be fair dice?  Classical fair dice exploit geometric
 symmetry---the Platonic and Catalan solids---restricting designs to a small
-family of symmetric polyhedra.  We show that \emph{any} convex shape can be
+family of symmetric polyhedra.  We propose that \emph{any} convex shape can be
 made into a fair die by combining two mechanisms: vertex displacement
 (``toothpicks at the corners'') and an embedded dense sphere (``a steel ball
 inside'').  For simplicial polytopes with $N$ triangular faces, this
 construction provides a parameter surplus of $N/2 + 4$ over the $N-1$
-fairness constraints, breaking the dimensional barrier for all~$N$.  We
-demonstrate the approach numerically with a fair five-sided die---a shape for
-which no classical solution exists.
+fairness constraints.  We demonstrate the approach numerically with a fair
+five-sided die---a shape for which no classical solution exists---and prove
+rigorously that every tetrahedron admits a fair center of mass.
 
 The mathematical foundations follow: we formalize a stability model for rest
 probabilities, introduce a two-material density field to reposition the center
@@ -66,7 +66,8 @@ symmetry, this is generically impossible: the $N-1$ fairness constraints
 cannot be satisfied by the $3$ degrees of freedom available from repositioning
 the center of mass alone (Proposition~\ref{prop:dim}, below).
 
-In this paper, we break this dimensional barrier.  The key idea is physical:
+In this paper, we describe a construction that overcomes this dimensional
+barrier.  The key idea is physical:
 take any simplicial polytope (all faces triangular), insert rigid rods---toothpicks---at the
 corners to adjust the vertex positions, and embed a dense sphere---a steel ball---inside
 to shift the center of mass.  The vertex displacements change the \emph{shape}
