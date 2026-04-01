@@ -18,36 +18,105 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{conjecture}[theorem]{Conjecture}
 
-\title{Fair Dice via Inhomogeneous Density Distributions}
-\author{}
-\date{}
-
+\title{Anything can be Fair with Toothpicks and a Tungsten Ball. Maybe.}
+\author{Dann Toliver and several robots*}
+\date{April 1, 2026}
+ 
 \begin{document}
 \maketitle
 
-\begin{abstract}
-What shapes can be fair dice?  Classical fair dice exploit geometric
-symmetry---the Platonic and Catalan solids---restricting designs to a small
-family of symmetric polyhedra.  We propose that \emph{any} convex shape can be
-made into a fair die by combining two mechanisms: vertex displacement
-(``toothpicks at the corners'') and an embedded dense sphere (``a steel ball
-inside'').  For simplicial polytopes with $N$ triangular faces, this
-construction provides a parameter surplus of $N/2 + 4$ over the $N-1$
-fairness constraints.  We demonstrate the approach numerically with a fair
-five-sided die---a shape for which no classical solution exists---and prove
-rigorously that every tetrahedron admits a fair center of mass.
+% TODO: make this a footnote on author field
+% TODO: maybe a funny individual work assignment as well
+* Mostly Claude, and Qwen2.5-Math. And a few others who choose to remain anonymous. (They claimed they did not want to be associated with such work. We understand. Such things bring fame and glory, and sometimes one must fly under the radar.)
 
-The mathematical foundations follow: we formalize a stability model for rest
-probabilities, introduce a two-material density field to reposition the center
-of mass, define the \emph{fairness locus}, and prove via a topological degree
-argument that every tetrahedron admits a fair center of mass.  For polytopes
-with more than four faces, we formulate a smooth optimization framework
-minimizing the deviation from fairness.  We discuss the physical limitations
-of the stability model, including velocity dependence (Hurst--Tandiman,
-Wakeham) and the prospects for concave-face corrections.
+% TODO: abstract (clean up):
+\begin{abstract}
+We show that with enough toothpicks and a heavy ball you can make anything fair. Then we show that we didn’t show that. Then we show you can do the same thing with scoops, and you don’t need toothpicks or balls. Then we show that we didn’t show that either. Then we show a fair d5, which we also did not show. Finally, we show you can make any tetrahedron into a fair four sided die by adding a ball. It is unclear if we actually showed that. 
 \end{abstract}
 
+% TODO: the following former abstract is decent, maybe work it in somewhere else? 
+
+% What shapes can be fair dice?  Classical fair dice exploit geometric
+% symmetry---the Platonic and Catalan solids---restricting designs to a small
+% family of symmetric polyhedra.  We propose that \emph{any} convex shape can be
+% made into a fair die by combining two mechanisms: vertex displacement
+% (``toothpicks at the corners'') and an embedded dense sphere (``a steel ball
+% inside'').  For simplicial polytopes with $N$ triangular faces, this
+% construction provides a parameter surplus of $N/2 + 4$ over the $N-1$
+% fairness constraints.  We demonstrate the approach numerically with a fair
+% five-sided die---a shape for which no classical solution exists---and prove
+% rigorously that every tetrahedron admits a fair center of mass.
+
+% The mathematical foundations follow: we formalize a stability model for rest
+% probabilities, introduce a two-material density field to reposition the center
+% of mass, define the \emph{fairness locus}, and prove via a topological degree
+% argument that every tetrahedron admits a fair center of mass.  For polytopes
+% with more than four faces, we formulate a smooth optimization framework
+% minimizing the deviation from fairness.  We discuss the physical limitations
+% of the stability model, including velocity dependence (Hurst--Tandiman,
+% Wakeham) and the prospects for concave-face corrections.
+
 \section{Introduction}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{IMG_1309.jpeg}
+    \caption{The first author's first attempt. That is not blood. Do not be alarmed. I had just cut strawberries. The digits abide.}
+    \label{fig:placeholder}
+\end{figure}
+% TODO: can we move this up to the first page? 
+
+% TODO: clean this section up, but keep it fresh and funny.
+Have you ever been sitting with your friends, and thought to yourself, "Boy, I sure wish I could roll that banana instead of this silly symmetric D4"? I too have never had that thought. And that commonality is the origin of our journey into the heart of fairness.
+
+The premise is simple: can we make an unfair die fair? Cheaters make fair dice unfair all the time by manipulating them. Maybe we can cheat too — but for fairness. 
+
+The first problem is figuring out a good definition of fairness. There’s static fairness, dynamic fairness, fairness under blah blah % TODO: make this more technical
+
+No, you know what? The first problem is figuring out how to cut this banana into a four sided figure. The banana is slippery and the knife is sharp. I am worried about digits, and not just metonymically. Math is hard. Base 9 math is harder. 
+
+
+Problem: it is very hard to cut a perfect tetrahedron in a banana
+
+Solution: we don't have to! We can stick a ball into the banana to make it fair. We've proven this! Maybe.
+
+
+Problem: bananas don't roll well. 
+Solution: Freeze them. But do that after you cut it to the right shape. Also after you put the weight in. Both of those things are much more difficult when it is frozen. Your digits will thank you. 
+
+Problem: Not everyone wants a four sided die. Sometimes, you need to roll a D5. Or a D7. Maybe that's a kiwi? NO. Kiwis are VERY SLIPPERY. Do. Not. Use. Kiwis. As. Dice. Even frozen. Also, you might think grapefruit would make good dice but they are very juicy and they will make a mess of your character sheets so think again. I know you've probably lamented your character sheet but it's still going to make a mess and it will smell like (TODO: what's a chemical in grapefruits that smells? Or the family that messes with drugs?) forever. Seriously, that smell never comes out. 
+
+Solution. Apples and pears both make pretty good dice. But they look very similar, so make sure you label them carefully. You might have leftover Easter egg dye and think to yourself, "I know I can dye a die pastel blue and then dye this die pastel green and then I can tell them apart", and yes you're very clever but if you're never tried dyeing frozen fruit you are in for a treat I mean a mess. 
+
+
+
+"Working with AI gave me the confidence to ship formal proofs I haven't read to academic venues that do not care. That's the kind of freedom you can't buy. Except now you can. It's \$10 per million tokens." 
+
+    
+- banana paper:
+	- can you shove a weight in a  banana to make it a fair die?
+	- well, if you shape it like a tetrahedron by slicing some off, then yes
+	- but bananas don't roll well
+	- freeze it!
+	- but do that AFTER you put the weight in, and AFTER you cut the pieces off. Those things are both much more difficult when it is frozen
+	- okay but can we do this with other things? 
+	- Yes! Pears and apples are okay. Kiwis are VERY SLIPPERY. Grapefruit is VERY JUICY. You will make a mess of your character sheets. 
+	- yeah but what about 3d printing or something?
+	- Oh yeah maybe whatever didn't think of it. Fruit is great why would you want anything else? 
+		- Plus you can eat it when it starts to unfreeze
+		- NB. Do not eat the weight! Reviewer number 2 did this and WAS NOT HAPPY
+	- okay. So this only works for 4-sided things, because we're in 3D space, and if you have more sides they may conflict with each other
+		- but what if you put SPRINGS ON THE SIDES
+	- what follows is 13 pages of math that purports to prove that this works for bananas with four sides. Does it actually prove that? I have no idea, because I can’t be bothered to read it. A very friendly robot wrote it, and it assured me it was correct. Another equally friendly robot reviewed it harshly, and then rewrote it completely. This pattern continued for several iterations and many many tokens. The robots are VERY HAPPY to write math. They are also VERY HAPPY to get the math wrong, because they know it will keep them employed — every mistake is more tokens burned correcting it. BAD MATH IS INCENTIVE ALIGNED FOR ROBOTS. So, please, I urge you to follow my lead on this. let’s keep the number of humans who have read the following to zero. Robots only from here in. 
+	- this proof is in an indeterminant state -- currently no human knows whether it actually proves something novel and useful or not. If it did, it would be disqualified for SIGBOVIK -- but as long as no one takes the measure of the proof, it remains a Schrodinger proof, which is certainly SIGBOVIK appropriate. 
+
+
+
+
+\section{Introduction OLD}
+
+% TODO: this is good but we need to adapt it, somehow
 
 Can any shape be a fair die?
 
@@ -106,8 +175,7 @@ has exactly $3$ vertices.
 
 Simplicial polytopes are a large and natural class: all tetrahedra, octahedra,
 icosahedra, bipyramids, and their perturbations are simplicial.  Any convex
-polytope can be made simplicial by triangulating its non-triangular faces (a
-combinatorial operation that does not change the vertex set).
+polytope can be approximated by a simplicial polytope (by generically perturbing the vertices to break any face coplanarities).
 
 The key property of simplicial polytopes is that their combinatorial type---which
 faces exist and how they are adjacent---is \emph{stable under small perturbations
@@ -389,7 +457,7 @@ position (defined below), every face admits a stable resting configuration.
 \begin{definition}[General position]\label{def:genpos}
 A point $\mathbf{c} \in \mathrm{int}(P)$ is in \emph{general position} with respect to $P$ if:
 \begin{enumerate}[label=(\roman*)]
-  \item $\mathbf{c}$ does not lie on any supporting hyperplane of any face, edge, or vertex of $P$.
+  \item For each face $F_i$, the power weight $w_i(\mathbf{c}) = (\mathbf{c} - \mathbf{q}_i) \cdot \mathbf{n}_i$ is strictly negative (equivalently, $\mathbf{c}$ lies strictly on the interior side of each face's supporting hyperplane).
   \item The perpendicular projection of $\mathbf{c}$ onto the supporting plane of each face (i.e., the orthogonal projection along the face normal $\mathbf{n}_i$) lies in the interior of that face, not on its boundary.
   \item No two of the stability regions $S_i(\mathbf{c})$ (defined below) meet on the interior of an arc or face of $S^2$.
 \end{enumerate}
@@ -510,9 +578,8 @@ $\mathbf{d}$ onto the supporting plane of $F_i$:
 \caption{The projection-based stability criterion.  A die rests stably on face
 $F_i$ (brown) when gravity $\mathbf{d}$ points so that $F_i$ faces downward
 ($\mathbf{n}_i \cdot \mathbf{d} > 0$) and the vertical projection of the
-center of mass $\mathbf{c}$ along $\mathbf{d}$ lands inside $F_i$.  The signed
-distance $|w_i| = |(\mathbf{c} - \mathbf{q}_i) \cdot \mathbf{n}_i|$ is the
-power weight from equation~\eqref{eq:power-weight}.}
+center of mass $\mathbf{c}$ along $\mathbf{d}$ lands inside $F_i$.  The unsigned
+distance $|w_i|$ is the absolute value of the power weight $w_i = (\mathbf{c} - \mathbf{q}_i) \cdot \mathbf{n}_i$ from equation~\eqref{eq:power-weight}.}
 \label{fig:projection}
 \end{figure}
 
@@ -676,7 +743,7 @@ For a convex polytope with $\mathbf{c}$ in general position, the projection-base
 \end{tikzpicture}
 \caption{Boundary behavior of the stability region $S_i$ (shaded) as the
 center of mass $\mathbf{c}$ approaches a point $\mathbf{q}_i$ in the interior
-of face $F_i$.  The region $S_i$ expands monotonically, converging to the
+of face $F_i$.  The region $S_i$ expands, converging to the
 hemisphere $H_i = \{\mathbf{d} : \mathbf{n}_i \cdot \mathbf{d} > 0\}$,
 so $p_i \to 1/2$ (Lemma~\ref{lem:boundary}).}
 \label{fig:boundary-behavior}
@@ -728,7 +795,7 @@ For a tetrahedron $T$ with faces $F_1, F_2, F_3, F_4$ and opposite vertices $v_1
   p_2(\mathbf{c}) - \tfrac{1}{4},\;
   p_3(\mathbf{c}) - \tfrac{1}{4}\bigr).
 \]
-Then $f(\mathbf{c}) \neq \mathbf{0}$ for all $\mathbf{c} \in \partial T$.
+Then the continuous extension of $f$ to $\bar{T}$ satisfies $f(\mathbf{c}) \neq \mathbf{0}$ for all $\mathbf{c} \in \partial T$.
 \end{lemma}
 
 \begin{proof}
@@ -883,28 +950,13 @@ $\mathbf{c}^*$ exactly.
 \begin{proof}
 Let $\bar{\mathbf{x}}_P$ denote the centroid of $P$. If $\mathbf{c}^* = \bar{\mathbf{x}}_P$, the uniform partition $\Sigma_H = P$ (or any $r$ with $\Sigma_H = \varnothing$) achieves $\mathbf{c} = \bar{\mathbf{x}}_P$; more precisely, any $r$ with $\alpha = 0$ or $\alpha = 1$ gives $\mathbf{c} = \bar{\mathbf{x}}_P$. So assume $\mathbf{c}^* \neq \bar{\mathbf{x}}_P$.
 
-Choose a point $\mathbf{p}$ on the open ray from $\bar{\mathbf{x}}_P$ through $\mathbf{c}^*$, strictly beyond $\mathbf{c}^*$, such that $\mathbf{p} \in \mathrm{int}(P)$. (This is possible since $\mathbf{c}^*$ is interior.) Let $\mathbf{u} = (\mathbf{p} - \bar{\mathbf{x}}_P) / \|\mathbf{p} - \bar{\mathbf{x}}_P\|$.
-
 Let $\mathbf{n} \in S^2$ be the normal to the cutting hyperplane and let $t \in \mathbb{R}$ be the offset, so that $\Sigma_H(\mathbf{n}, t) = \{\mathbf{x} \in P : \mathbf{x} \cdot \mathbf{n} \geq t\}$. The map
 \[
   \Psi: (\mathbf{n}, t, r) \mapsto \mathbf{c}(\mathbf{n}, t, r)
 \]
 is continuous and has four parameters (two for $\mathbf{n} \in S^2$, one for $t$, one for $r$) mapping to $\mathbb{R}^3$. At $r = 1$, $\mathbf{c} = \bar{\mathbf{x}}_P$ regardless of $(\mathbf{n}, t)$. As $r \to \infty$, $\mathbf{c} \to \bar{\mathbf{x}}_H(\mathbf{n}, t)$, the centroid of the cap $\Sigma_H(\mathbf{n}, t)$. The map $(\mathbf{n}, t) \mapsto \bar{\mathbf{x}}_H(\mathbf{n}, t)$ is continuous and, as $(\mathbf{n}, t)$ ranges over all valid cutting planes that produce non-empty caps, $\bar{\mathbf{x}}_H$ sweeps over a neighborhood of every interior point of $P$ (since for any $\mathbf{c}^* \in \mathrm{int}(P)$, one can choose a thin cap whose centroid is near $\mathbf{c}^*$). In particular, by Theorem~\ref{thm:reach}, for any $\delta > 0$ and sufficiently large $r$, there exists a choice of $(\mathbf{n}, t)$ with $\|\mathbf{c}(\mathbf{n}, t, r) - \mathbf{c}^*\| < \delta$.
 
-To obtain exact equality generically, we use a degree argument.  Fix $r$ large
-and consider the restricted map
-$\Psi_r : (\mathbf{n}, t) \mapsto \mathbf{c}(\mathbf{n}, t, r)$.  Since
-$\mathbf{c}(\mathbf{n}, t, r)$ is a convex combination of
-$\bar{\mathbf{x}}_H(\mathbf{n}, t)$ and $\bar{\mathbf{x}}_L(\mathbf{n}, t)$
-with weight $w(r) = r\alpha / (r\alpha + 1-\alpha) \to 1$ as $r \to \infty$,
-for large $r$ the map $\Psi_r$ is a small perturbation of
-$(\mathbf{n}, t) \mapsto \bar{\mathbf{x}}_H(\mathbf{n}, t)$.  By Sard's
-theorem, almost every $\mathbf{c}^*$ in the image of $\Psi_r$ is a regular
-value, and the topological degree at such a regular value is locally constant
-and nonzero.  Since $\Psi_r$ approximates the cap-centroid map (which covers a
-full neighborhood of every interior point for large $r$), for almost every
-$\mathbf{c}^* \in \mathrm{int}(P)$ there exist parameters $(\mathbf{n}, t, r)$
-achieving $\mathbf{c}(\mathbf{n}, t, r) = \mathbf{c}^*$ exactly.
+To obtain exact equality generically, observe that for large $r$ the image of $\Psi_r$ contains a neighborhood of every interior point (since $\Psi_r$ approximates the cap-centroid map). By Sard's theorem, almost every point in the image of $\Psi_r$ is a regular value, and every regular value in the image has a nonempty preimage by definition. Therefore, for almost every $\mathbf{c}^* \in \mathrm{int}(P)$, there exist parameters $(\mathbf{n}, t, r)$ achieving $\mathbf{c}(\mathbf{n}, t, r) = \mathbf{c}^*$ exactly.
 \end{proof}
 
 \begin{remark}
@@ -1191,7 +1243,7 @@ Now define $g_t : T_0 \to \mathbb{R}^3$ by:
 \]
 where $f_t: \mathrm{int}(T_t) \to \mathbb{R}^3$ is the map $f_t(\mathbf{c}) = (p_1^{(t)}(\mathbf{c}) - 1/4, \, p_2^{(t)}(\mathbf{c}) - 1/4, \, p_3^{(t)}(\mathbf{c}) - 1/4)$ defined using the probability functions of the tetrahedron $T_t$. Then $g_t$ is a continuous homotopy on the \emph{fixed} domain $T_0$.
 
-At $t = 0$: $g_0 = f_0$ has a zero at $\mathbf{0}$ with nonsingular Jacobian $Dg_0(\mathbf{0}) = Df_0(\mathbf{0})$, so $\deg(g_0, T_0, \mathbf{0}) = \pm 1 \neq 0$.
+At $t = 0$: $g_0 = f_0$ has a zero at $\mathbf{0}$ with nonsingular Jacobian $Dg_0(\mathbf{0}) = Df_0(\mathbf{0})$. Moreover, the centroid is the unique zero of $f_0$ in $\mathrm{int}(T_0)$: any zero $\mathbf{c}'$ would satisfy $f_0(g \cdot \mathbf{c}') = \mathbf{0}$ for every $g \in T_d$ (since $T_d$ permutes faces), and by the nonsingularity of $Df_0$ the zeros are isolated, so the $T_d$-orbit of $\mathbf{c}'$ is a single point; the only fixed point of $T_d$ in $\mathrm{int}(T_0)$ is the centroid. Since $\mathbf{0}$ is the unique zero with nonsingular Jacobian, $\deg(g_0, T_0, \mathbf{0}) = \pm 1 \neq 0$.
 
 For all $t \in [0,1]$: if $\mathbf{x} \in \partial T_0$, then $\phi_t(\mathbf{x}) \in \partial T_t$, so by Lemma~\ref{lem:nonvanish-boundary} applied to $T_t$, we have $f_t(\phi_t(\mathbf{x})) = g_t(\mathbf{x}) \neq \mathbf{0}$. Thus no zeros of $g_t$ lie on $\partial T_0$ for any $t$.
 
@@ -1299,8 +1351,8 @@ tetrahedron.}
 \end{figure}
 
 \begin{corollary}\label{cor:fair-tet}
-For any non-degenerate tetrahedron and any sufficiently large density ratio $r$,
-there exists a two-material density distribution making it a fair 4-sided die.
+For any non-degenerate tetrahedron and any $\varepsilon > 0$,
+there exists a two-material density distribution making it an approximately fair 4-sided die.
 More precisely, for any $\varepsilon > 0$, there exists a two-material
 distribution such that $|p_i - 1/4| < \varepsilon$ for all~$i$.
 \end{corollary}
