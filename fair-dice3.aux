@@ -81,16 +81,17 @@
 \newlabel{prop:comb-stable}{{26}{14}{Combinatorial stability}{theorem.26}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.2}The toothpick construction}{14}{subsection.6.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Breaking the dimensional barrier}{15}{subsection.6.3}\protected@file@percent }
-\newlabel{thm:vertex-fair}{{27}{15}{Vertex displacement fairness}{theorem.27}{}}
-\newlabel{eq:surplus}{{14}{15}{Vertex displacement fairness}{equation.14}{}}
+\newlabel{thm:vertex-fair}{{27}{15}{Parameter surplus}{theorem.27}{}}
+\newlabel{eq:surplus}{{14}{15}{Parameter surplus}{equation.14}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Computational example: a fair five-sided die}{15}{subsection.6.4}\protected@file@percent }
 \newlabel{sec:d5}{{6.4}{15}{Computational example: a fair five-sided die}{subsection.6.4}{}}
+\citation{patent2021}
 \@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Parameter count for vertex displacement fairness (Theorem~\ref {thm:vertex-fair}). Left: an octahedron ($N = 8$ faces, $V = 6$ vertices, all faces triangular) with two vertices displaced by toothpicks (orange arrows). Right: $3V + 3$ raw parameters minus $6$ for rigid motions gives $3V - 3$ effective degrees of freedom, exceeding the $N - 1$ fairness constraints by $N/2 + 4$ (Euler's formula: $V = 2 + N/2$).}}{16}{figure.6}\protected@file@percent }
 \newlabel{fig:parameter-count}{{6}{16}{Parameter count for vertex displacement fairness (Theorem~\ref {thm:vertex-fair}). Left: an octahedron ($N = 8$ faces, $V = 6$ vertices, all faces triangular) with two vertices displaced by toothpicks (orange arrows). Right: $3V + 3$ raw parameters minus $6$ for rigid motions gives $3V - 3$ effective degrees of freedom, exceeding the $N - 1$ fairness constraints by $N/2 + 4$ (Euler's formula: $V = 2 + N/2$)}{figure.6}{}}
 \@writefile{toc}{\contentsline {paragraph}{Symmetric case: the right aspect ratio.}{16}{section*.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Asymmetric case: toothpicks and a steel ball.}{16}{section*.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Optimization Framework}{16}{section.7}\protected@file@percent }
-\newlabel{sec:optimization}{{7}{16}{Optimization Framework}{section.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Optimization Framework}{17}{section.7}\protected@file@percent }
+\newlabel{sec:optimization}{{7}{17}{Optimization Framework}{section.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Discretization}{17}{subsection.7.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Objective}{17}{subsection.7.2}\protected@file@percent }
 \newlabel{eq:obj}{{15}{17}{Objective}{equation.15}{}}
@@ -98,17 +99,30 @@
 \newlabel{sec:gradient}{{7.3}{17}{Gradient computation}{subsection.7.3}{}}
 \newlabel{eq:dc_drho}{{16}{17}{Gradient computation}{equation.16}{}}
 \newlabel{eq:dp_dc}{{17}{17}{}{equation.17}{}}
+\citation{hurst2020}
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Binary constraint}{18}{subsection.7.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Designer distributions}{18}{subsection.7.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {8}Discussion}{18}{section.8}\protected@file@percent }
 \newlabel{sec:discussion}{{8}{18}{Discussion}{section.8}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Physical realizability}{18}{subsection.8.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Model limitations}{18}{subsection.8.2}\protected@file@percent }
+\newlabel{sec:model-limits}{{8.2}{18}{Model limitations}{subsection.8.2}{}}
+\citation{wakeham2020}
+\citation{wakeham2020}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Toward velocity-independent fairness}{19}{subsection.8.3}\protected@file@percent }
+\newlabel{sec:dynamic}{{8.3}{19}{Toward velocity-independent fairness}{subsection.8.3}{}}
+\newlabel{conj:dynamic-d5}{{32}{19}{Velocity-independent fair $d5$}{theorem.32}{}}
+\@writefile{toc}{\contentsline {paragraph}{Concave faces as passive velocity correction.}{19}{section*.6}\protected@file@percent }
+\citation{wakeham2020}
 \bibcite{aurenhammer1987}{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}The dimensional barrier and its circumvention}{19}{subsection.8.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces The dimensional barrier and its resolution. The sphere-only model (blue, $3$~DOF) meets the $N-1$ constraints (red) at $N = 4$; for $N > 4$ the system is overdetermined. Vertex displacement combined with sphere embedding (green region) provides $3V - 3$ effective parameters, which by Euler's formula always exceeds $N - 1$ by at least $N/2 + 4 \geq 6$, resolving the barrier for all~$N$.}}{19}{figure.7}\protected@file@percent }
-\newlabel{fig:dim-barrier}{{7}{19}{The dimensional barrier and its resolution. The sphere-only model (blue, $3$~DOF) meets the $N-1$ constraints (red) at $N = 4$; for $N > 4$ the system is overdetermined. Vertex displacement combined with sphere embedding (green region) provides $3V - 3$ effective parameters, which by Euler's formula always exceeds $N - 1$ by at least $N/2 + 4 \geq 6$, resolving the barrier for all~$N$}{figure.7}{}}
 \bibcite{crane2025}{2}
 \bibcite{diaconis1989}{3}
-\bibcite{taniguchi2018}{4}
-\gdef \@abspage@last{20}
+\bibcite{hurst2020}{4}
+\bibcite{patent2021}{5}
+\newlabel{conj:concave-d5}{{33}{20}{Fair $d5$ via concavity}{theorem.33}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}The dimensional barrier and its circumvention}{20}{subsection.8.4}\protected@file@percent }
+\bibcite{taniguchi2018}{6}
+\bibcite{wakeham2020}{7}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces The dimensional barrier and its resolution. The sphere-only model (blue, $3$~DOF) meets the $N-1$ constraints (red) at $N = 4$; for $N > 4$ the system is overdetermined. Vertex displacement combined with sphere embedding (green region) provides $3V - 3$ effective parameters, which by Euler's formula always exceeds $N - 1$ by at least $N/2 + 4 \geq 6$, resolving the barrier for all~$N$.}}{21}{figure.7}\protected@file@percent }
+\newlabel{fig:dim-barrier}{{7}{21}{The dimensional barrier and its resolution. The sphere-only model (blue, $3$~DOF) meets the $N-1$ constraints (red) at $N = 4$; for $N > 4$ the system is overdetermined. Vertex displacement combined with sphere embedding (green region) provides $3V - 3$ effective parameters, which by Euler's formula always exceeds $N - 1$ by at least $N/2 + 4 \geq 6$, resolving the barrier for all~$N$}{figure.7}{}}
+\gdef \@abspage@last{21}

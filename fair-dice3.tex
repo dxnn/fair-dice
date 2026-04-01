@@ -1483,20 +1483,105 @@ components) enables fabrication. The voxel partition from
 Section~\ref{sec:optimization} translates directly into a CAD model with cavities
 for tungsten inserts.
 
-\subsection{Model limitations}
+\subsection{Model limitations}\label{sec:model-limits}
 
 The stability model (Section~\ref{sec:model}) assumes a uniform distribution
 over final orientations. In reality, a tossed die undergoes a complex sequence
 of bounces and slides, and the final orientation distribution depends on the
 initial conditions, surface friction, coefficient of restitution, and the
-inertia tensor. The uniform-orientation model is a useful first approximation
-that captures the geometric essence of the problem.
+inertia tensor.
 
-For higher fidelity, one can replace the analytical probability computation with
-a Monte Carlo estimate from a rigid-body physics simulator (e.g., PyBullet or
-MuJoCo), which naturally accounts for the inertia tensor and contact dynamics.
-The optimization framework of Section~\ref{sec:optimization} applies unchanged,
-with the physics simulator serving as the forward model.
+The discrepancy is quantitatively large.  Hurst and Tandiman~\cite{hurst2020}
+rolled square prisms over 60,000 times and found that the stability model
+(equivalent to the solid angle model) mispredicts landing probabilities by up to
+$30$ percentage points, systematically underestimating the tendency of flat faces
+to dominate.  Their empirically calibrated model, $p_i \propto
+|S_i|/h_i^{\,p}$ with $p \approx 2.4$ (where $h_i$ is the centroid height of
+face~$i$), fits the data well but introduces a surface-dependent exponent.
+
+Wakeham~\cite{wakeham2020} proved in two dimensions that non-regular polygonal
+dice can always be ``dynamically loaded''---biased by varying the rolling
+speed---because the gravitational potential barriers between adjacent faces are
+generically unequal.  The 3D generalization remains conjectural but is widely
+expected to hold: a non-isohedral die that is fair under one set of physical
+conditions will generally be unfair under others.
+
+All results in Sections~\ref{sec:two-material}--\ref{sec:vertex} are
+therefore statements about the stability model, not unconditional claims about
+physical dice.  The optimization framework of
+Section~\ref{sec:optimization} applies to \emph{any} differentiable forward
+model, including physics simulators (PyBullet, MuJoCo) that account for
+bouncing and dissipation; only the forward model changes, not the design
+methodology.
+
+\subsection{Toward velocity-independent fairness}\label{sec:dynamic}
+
+The model dependence raises a natural question: can a die be made fair
+\emph{regardless} of throwing conditions?  For isohedra (face-transitive
+polyhedra), symmetry guarantees this unconditionally.  For non-isohedra, the
+asymmetric energy landscape couples fairness to throw speed
+\cite{wakeham2020}.
+
+One speculative avenue is \emph{velocity-sensitive materials}.  If the
+mechanical response at each face (coefficient of restitution, surface
+stiffness) can be tuned as a function of impact velocity---for instance via
+viscoelastic or shear-thickening coatings---then the energy dissipation at
+each face becomes a design variable.  For a die with $E$ edges, a
+velocity-dependent damping function $f_e(v)$ per edge provides $E$ functional
+degrees of freedom against $N - 1$ fairness constraints (one per velocity).
+By Euler's formula the surplus is $V - 1 \geq 3$, matching the static
+analysis.
+
+Whether passive materials can realize the required velocity-response functions
+is an open question.  For the symmetric $d5$ (Section~\ref{sec:d5}), the
+$C_{4v}$ symmetry reduces the problem to matching a single scalar function
+$B(v) = p_{\mathrm{base}}(v) - 1/5$, which a standard linear viscoelastic
+response (one time constant) may suffice to cancel.  We leave this as a
+conjecture:
+
+\begin{conjecture}[Velocity-independent fair $d5$]\label{conj:dynamic-d5}
+There exists a square pyramid with an embedded sphere and a face-dependent
+viscoelastic coating (at most two material parameters per face class) such
+that $|p_i(v) - 1/5| < \varepsilon$ for all faces~$i$ and all throw speeds
+$v$ in a physically reasonable range.
+\end{conjecture}
+
+If true, this would eliminate the need for vertex displacement (toothpicks):
+a non-Newtonian or viscoelastic filament, available on standard multi-material
+3D printers, could replace shape modification with material modification,
+achieving fairness for arbitrary convex shapes without altering the geometry.
+
+\paragraph{Concave faces as passive velocity correction.}
+An alternative route to velocity-independent fairness uses geometry rather
+than materials.  If we allow \emph{concave} faces---scooping out material
+from a face to create a shallow concavity bounded by a rim---the contact
+mechanics change qualitatively.  A die landing gently on a scooped face
+settles into the concavity, cradled by the rim; a die arriving at high speed
+strikes the rim asymmetrically and is more likely to tip to an adjacent face.
+The scoop profile (depth, curvature) parameterizes this velocity-dependent
+response---a design variable with no analog in convex dice.
+
+Crucially, scooping a face also displaces the center of mass (material is
+removed), providing the same static correction that an embedded sphere
+gives---without needing a separate dense insert.  A sufficiently deep scoop
+on the base of a square pyramid raises the center of mass, changing the
+solid-angle balance; the rim geometry simultaneously provides the
+velocity-dependent correction.  In principle, \emph{scoops alone may
+replace both toothpicks and balls}.
+
+The obstruction proved by Wakeham~\cite{wakeham2020} for 2D convex
+dice---that non-regular shapes have inherently asymmetric flip
+barriers---does not apply to concave shapes, because the flip barrier over a
+rim depends on the scoop geometry, not merely on the edge length and CoM
+distance.  Whether concavity provides enough freedom to achieve
+velocity-independent fairness is open; no model of rest probabilities for
+concave polytopes currently exists in the literature.
+
+\begin{conjecture}[Fair $d5$ via concavity]\label{conj:concave-d5}
+There exists a square pyramid with a single concave face (scooped base) and
+homogeneous density such that $|p_i(v) - 1/5| < \varepsilon$ for all
+faces~$i$ and all throw speeds $v$ in a physically reasonable range.
+\end{conjecture}
 
 \subsection{The dimensional barrier and its circumvention}
 
@@ -1521,11 +1606,13 @@ for exact fairness when $N \geq 5$. Four approaches circumvent this:
   infinite-dimensional freedom and the dimensional barrier vanishes.
 \end{enumerate}
 
-Approach (ii) is the most concrete: it resolves the dimensional obstruction
-using a physically realizable construction (insert rods at corners, embed a ball
-bearing) without modifying the stability model.  Approach~(iv) subsumes~(ii) but
-is less constructive; approach~(ii) shows that a finite, minimal modification
-suffices.
+Approach~(ii) is the most concrete: a physically realizable construction (insert
+rods at corners, embed a ball bearing) that operates within the standard
+stability model.  The parameter surplus (Theorem~\ref{thm:vertex-fair}) is a
+necessary condition for solvability; the numerical $d5$ example
+(Section~\ref{sec:d5}) provides evidence that the surplus translates to actual
+solutions, but a rigorous existence proof for general $N > 4$ remains open.
+Approach~(iv) subsumes~(ii) but is less constructive.
 
 \begin{figure}[ht]
 \centering
@@ -1611,10 +1698,25 @@ P.~Diaconis and J.~B.~Keller.
 \newblock Fair dice.
 \newblock \emph{The American Mathematical Monthly}, 96(4):337--339, 1989.
 
+\bibitem{hurst2020}
+G.~Hurst and T.~Tandiman.
+\newblock Dice probabilities: A new model for non-cuboid dice.
+\newblock \emph{Preprint}, 2020.
+
+\bibitem{patent2021}
+Methods and systems for designing and manufacturing mathematically fair
+$N$-sided dice.
+\newblock US Patent \#11,033,806, June 2021.
+
 \bibitem{taniguchi2018}
 T.~Taniguchi and R.~Uehara.
 \newblock Design schemes for fair dice.
 \newblock \emph{arXiv preprint arXiv:1810.12108}, 2018.
+
+\bibitem{wakeham2020}
+D.~Wakeham.
+\newblock Asymmetric dice are unfair.
+\newblock \emph{Preprint}, 2020.
 
 \end{thebibliography}
 
