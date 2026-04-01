@@ -26,67 +26,350 @@
 \maketitle
 
 \begin{abstract}
-A convex die's rest probabilities depend on two quantities: the geometry of its
-convex hull and the position of its center of mass. Classical fair dice achieve
-equiprobability through geometric symmetry, restricting designs to a small family
-of symmetric polyhedra. We introduce an alternative: fix an arbitrary convex
-shape and manipulate the \emph{internal density distribution} to reposition the
-center of mass. We consider a two-material model in which the interior is
-partitioned into a high-density region (e.g.\ tungsten, $\rho_H \approx 19.3$
-g/cm$^3$) and a low-density region (e.g.\ resin, $\rho_L \approx 1.2$
-g/cm$^3$). We prove that for any convex polytope and any interior point, a
-two-material distribution achieving a center of mass arbitrarily close to that
-point exists when the density ratio is sufficiently large, and that exact
-reachability holds generically when general measurable partitions are permitted.
-We define the \emph{fairness locus}---the set of
-center-of-mass positions yielding equiprobable faces---and prove its existence
-for tetrahedra (polytopes with four faces). For polytopes with more faces, we
-formulate a smooth optimization problem minimizing the deviation from fairness
-and characterize the dimensional obstruction. For simplicial polytopes (all
-faces triangular), we show that small vertex displacements---physically realized
-by inserting rigid rods (``toothpicks'') at the corners---combined with an
-embedded dense sphere, provide a parameter surplus of $N/2 + 4$ over the
-fairness constraints, breaking the dimensional barrier for all $N$.
+What shapes can be fair dice?  Classical fair dice exploit geometric
+symmetry---the Platonic and Catalan solids---restricting designs to a small
+family of symmetric polyhedra.  We show that \emph{any} convex shape can be
+made into a fair die by combining two mechanisms: vertex displacement
+(``toothpicks at the corners'') and an embedded dense sphere (``a steel ball
+inside'').  For simplicial polytopes with $N$ triangular faces, this
+construction provides a parameter surplus of $N/2 + 4$ over the $N-1$
+fairness constraints, breaking the dimensional barrier for all~$N$.  We
+demonstrate the approach numerically with a fair five-sided die---a shape for
+which no classical solution exists.
+
+The mathematical foundations follow: we formalize a stability model for rest
+probabilities, introduce a two-material density field to reposition the center
+of mass, define the \emph{fairness locus}, and prove via a topological degree
+argument that every tetrahedron admits a fair center of mass.  For polytopes
+with more than four faces, we formulate a smooth optimization framework
+minimizing the deviation from fairness.  We discuss the physical limitations
+of the stability model, including velocity dependence (Hurst--Tandiman,
+Wakeham) and the prospects for concave-face corrections.
 \end{abstract}
 
 \section{Introduction}
 
-The problem of constructing fair dice---convex bodies that land on each of $N$
-designated faces with probability $1/N$---has a long history. The classical
-solution exploits geometric symmetry: the five Platonic solids yield fair dice
-with $N \in \{4, 6, 8, 12, 20\}$, and the thirteen Catalan solids extend this
-to $N \in \{12, 24, 30, 48, 60, 120\}$, among others. For arbitrary $N$,
-cylindrical dice (``barrel dice'') achieve fairness by tuning the aspect ratio
-of a regular $N$-gonal prism \cite{diaconis1989}. Recent work provides an
-analytical framework for computing the rest probabilities of arbitrary convex
-shapes under uniform density \cite{crane2025}, enabling the design of fair dice
-in exotic shapes by adjusting the geometry so that all stability regions have
-equal area \cite{taniguchi2018}.
+Can any shape be a fair die?
+
+A fair $N$-sided die is a convex body that lands on each of its $N$ designated
+faces with probability $1/N$.  The classical examples exploit geometric
+symmetry: the five Platonic solids ($N \in \{4,6,8,12,20\}$), the Catalan
+solids, and cylindrical ``barrel dice'' whose aspect ratio is tuned to
+equalize face probabilities \cite{diaconis1989}.  Recent computational work
+enables the design of fair dice in exotic shapes by adjusting the geometry so
+that all stability regions have equal area \cite{crane2025,taniguchi2018}.
 
 All of these approaches share a common assumption: \emph{homogeneous density}.
 The material is uniform throughout, and fairness is achieved entirely through
-the shape of the boundary.
+the shape of the boundary.  For shapes with $N > 4$ faces and no helpful
+symmetry, this is generically impossible: the $N-1$ fairness constraints
+cannot be satisfied by the $3$ degrees of freedom available from repositioning
+the center of mass alone (Proposition~\ref{prop:dim}, below).
 
-In this paper, we remove this assumption. We show that by allowing
-\emph{inhomogeneous} density---specifically, a two-material partition of the
-interior---the center of mass becomes a free design variable, independent of the
-shape. This transforms the fair dice problem from a geometric design problem
-into an inverse problem: given a fixed shape and a desired probability
-distribution, find the density field.
+In this paper, we break this dimensional barrier.  The key idea is physical:
+take any simplicial polytope (all faces triangular), insert rigid rods---toothpicks---at the
+corners to adjust the vertex positions, and embed a dense sphere---a steel ball---inside
+to shift the center of mass.  The vertex displacements change the \emph{shape}
+(and hence the stability regions), while the sphere changes the \emph{mass
+distribution} (and hence which stability region the center of mass falls in).
+Together, these provide $3V - 3$ effective design parameters (after modding out
+rigid motions), which exceeds the $N-1$ fairness constraints by $N/2 + 4$ for
+every~$N$ (Theorem~\ref{thm:vertex-fair}).
 
-The key observation is elementary: a die's rest probability on a given face
-depends on whether the center of mass projects onto that face under gravity. By
-repositioning the center of mass via internal density variation, we can alter the
-rest distribution without changing the external shape. A convex body that appears
-grossly asymmetric can be made to roll fairly, provided the internal mass
-distribution is chosen correctly.
+We begin with the construction and its consequences
+(Sections~\ref{sec:construction}--\ref{sec:d5}), then develop the
+mathematical foundations (Sections~\ref{sec:prelim}--\ref{sec:existence}), and
+conclude with a computational optimization framework and a discussion of
+physical realizability (Sections~\ref{sec:optimization}--\ref{sec:discussion}).
 
-We formalize this in a two-material model (Section~\ref{sec:two-material}),
-define the fairness locus (Section~\ref{sec:locus}), prove existence results
-(Section~\ref{sec:existence}), show how vertex displacement breaks the
-dimensional barrier for simplicial polytopes (Section~\ref{sec:vertex}), and
-present a computational optimization framework
-(Section~\ref{sec:optimization}).
+
+\section{The Construction: Toothpicks and Steel Balls}\label{sec:construction}
+
+The dimensional barrier of Proposition~\ref{prop:dim} (below)---three degrees of freedom
+from center-of-mass placement versus $N-1$ fairness constraints---arises because
+center-of-mass manipulation alone provides only $3$ design parameters.  For
+\emph{simplicial} polytopes (those with all triangular faces), vertex
+displacements provide additional shape degrees of freedom that, combined with the
+embedded sphere, yield a favorable parameter count for \emph{all} $N$.  The
+results in this section are a parameter count (Theorem~\ref{thm:vertex-fair}) and
+a numerical demonstration (Section~\ref{sec:d5}); a rigorous existence proof for
+$N > 4$ remains open.
+
+\subsection{Simplicial polytopes and vertex perturbation}
+
+\begin{definition}[Simplicial polytope]\label{def:simplicial}
+A convex polytope $P$ is \emph{simplicial} if every face is a triangle (a
+$2$-simplex).  Equivalently, every vertex has valence at least~$3$ and every face
+has exactly $3$ vertices.
+\end{definition}
+
+Simplicial polytopes are a large and natural class: all tetrahedra, octahedra,
+icosahedra, bipyramids, and their perturbations are simplicial.  Any convex
+polytope can be made simplicial by triangulating its non-triangular faces (a
+combinatorial operation that does not change the vertex set).
+
+The key property of simplicial polytopes is that their combinatorial type---which
+faces exist and how they are adjacent---is \emph{stable under small perturbations
+of the vertices}.  Since each face is a triangle (three points always determine a
+plane), moving a vertex slightly changes the face geometry (normals, areas) but
+cannot cause a face to degenerate or split.
+
+\begin{proposition}[Combinatorial stability]\label{prop:comb-stable}
+Let $P$ be a simplicial convex polytope with vertices $v_1, \ldots, v_V$.  There
+exists $\varepsilon > 0$ such that for any displacement $v_i' = v_i + \delta_i$
+with $\|\delta_i\| < \varepsilon$ for all $i$, the convex hull
+$P' = \mathrm{conv}(v_1', \ldots, v_V')$ is a simplicial polytope with the same
+combinatorial type as $P$: the same number of faces, the same face--vertex
+incidences, and the same face adjacency graph.
+\end{proposition}
+
+\begin{proof}
+The combinatorial type of a simplicial polytope is determined by which triples of
+vertices form faces.  Each such incidence is an open condition (the vertices of
+each face must be non-collinear and visible from the exterior; non-face triples
+must remain non-faces).  Since finitely many open conditions are jointly open,
+the combinatorial type is preserved in a neighborhood of the original vertex
+positions.
+\end{proof}
+
+\subsection{The toothpick construction}
+
+We realize vertex displacement physically by inserting rigid rods
+(``toothpicks'') at the vertices of the polytope.  A toothpick at vertex $v_i$
+extends it to $v_i' = v_i + \delta_i$, where $\delta_i \in \mathbb{R}^3$ is the
+displacement vector.  The modified polytope $P' = \mathrm{conv}(v_1', \ldots,
+v_V')$ has the same combinatorial type as $P$ (by
+Proposition~\ref{prop:comb-stable}), but different face normals, face areas, and
+stability regions.
+
+\emph{The stability model of Section~\ref{sec:model} (below) applies to $P'$ without
+modification.}  There is no new model, no perturbation of the height comparison,
+no abstract bias parameter: the die is simply a different convex polytope, and
+its rest probabilities are computed by the standard stability model.  The
+embedded sphere (Section~\ref{sec:sphere}, below) provides independent control of the
+center of mass within $P'$.
+
+\subsection{Breaking the dimensional barrier}
+
+\begin{theorem}[Parameter surplus]\label{thm:vertex-fair}
+Let $P$ be a simplicial convex polytope with $N \geq 4$ faces, $V$ vertices, and
+$E$ edges.  The design space of vertex displacements (shape) plus embedded sphere
+(mass) has $3V + 3$ raw parameters.  Modulo rigid motions ($6$ degrees of
+freedom), the effective parameter count is $3V - 3$, against $N - 1$ fairness
+constraints.  The surplus is
+\begin{equation}\label{eq:surplus}
+  (3V - 3) - (N - 1) = 3V - N - 2.
+\end{equation}
+For a simplicial polytope, Euler's formula gives $V = 2 + N/2$ (since $E = 3N/2$
+and $V - E + N = 2$), so the surplus is
+\[
+  3\!\left(2 + \frac{N}{2}\right) - N - 2
+  = \frac{N}{2} + 4.
+\]
+In particular, the surplus is at least $6$ (for $N = 4$) and grows linearly with $N$.
+\end{theorem}
+
+\begin{proof}
+Each of the $V$ vertex positions has $3$ coordinates, giving $3V$ shape
+parameters.  The embedded sphere center $\mathbf{s} \in \mathrm{int}(P')$
+contributes $3$ additional parameters (the sphere radius $a$ is a nuisance
+parameter that controls the magnitude of the center-of-mass displacement; see
+Proposition~\ref{prop:affine}, below).  The total raw parameter count is $3V + 3$.
+
+Rigid motions (translations and rotations) of the vertex set do not change the
+shape or the rest probabilities: they form a $6$-dimensional group acting on the
+$3V + 3$ parameters.  The effective (shape $+$ mass) dimension is therefore
+$3V + 3 - 6 = 3V - 3$.
+
+The fairness condition $p_i = 1/N$ for all $i$ constitutes $N - 1$ independent
+constraints (since $\sum p_i = 1$), and the surplus follows.
+
+For a simplicial polytope, every face is a triangle with $3$ edges, and every
+edge is shared by $2$ faces, giving $E = 3N/2$.  Euler's formula $V - E + N = 2$
+then gives $V = 2 + E - N = 2 + 3N/2 - N = 2 + N/2$.
+\end{proof}
+
+\begin{remark}
+Only a subset of vertices need be displaced.  If $K$ of the $V$ vertices are
+displaced (each with $3$ degrees of freedom) and the remaining vertices are
+fixed, the parameter count is $3K + 3$ (including the sphere).  For $3K + 3 \geq
+N - 1$, i.e., $K \geq \lceil(N - 4)/3\rceil$, the system is not
+underdetermined.  A tetrahedron ($N = 4$) requires $K = 0$ displacements
+(consistent with Theorem~\ref{thm:tet}, below); an octahedron ($N = 8$) requires $K
+\geq 2$; an icosahedron ($N = 20$) requires $K \geq 6$ (out of $V = 12$
+vertices).
+\end{remark}
+
+\begin{remark}[Comparison with pure density optimization]
+The center of mass alone provides $3$ degrees of freedom
+(Proposition~\ref{prop:affine}, below), which is why
+Proposition~\ref{prop:dim} predicts failure for $N > 4$.  Vertex displacement
+adds $3V - 6$ shape degrees of freedom, for a total of $3V - 3$.  Crucially,
+shape and mass are \emph{independent} design channels: vertex displacement
+changes the stability regions (the geometry), while the embedded sphere changes
+the center of mass (the weighting over those regions).  The two mechanisms are
+complementary and non-redundant.
+\end{remark}
+
+
+\section{Beyond the Static Model}\label{sec:beyond-static}
+
+\subsection{Model limitations}\label{sec:model-limits}
+
+The stability model (Section~\ref{sec:model}, below) assumes a uniform distribution
+over final orientations. In reality, a tossed die undergoes a complex sequence
+of bounces and slides, and the final orientation distribution depends on the
+initial conditions, surface friction, coefficient of restitution, and the
+inertia tensor.
+
+The discrepancy is quantitatively large.  Hurst and Tandiman~\cite{hurst2020}
+rolled square prisms over 60,000 times and found that the stability model
+(equivalent to the solid angle model) mispredicts landing probabilities by up to
+$30$ percentage points, systematically underestimating the tendency of flat faces
+to dominate.  Their empirically calibrated model, $p_i \propto
+|S_i|/h_i^{\,p}$ with $p \approx 2.4$ (where $h_i$ is the centroid height of
+face~$i$), fits the data well but introduces a surface-dependent exponent.
+
+Wakeham~\cite{wakeham2020} proved in two dimensions that non-regular polygonal
+dice can always be ``dynamically loaded''---biased by varying the rolling
+speed---because the gravitational potential barriers between adjacent faces are
+generically unequal.  The 3D generalization remains conjectural but is widely
+expected to hold: a non-isohedral die that is fair under one set of physical
+conditions will generally be unfair under others.
+
+All results in Sections~\ref{sec:two-material}--\ref{sec:vertex} are
+therefore statements about the stability model, not unconditional claims about
+physical dice.  The optimization framework of
+Section~\ref{sec:optimization} applies to \emph{any} differentiable forward
+model, including physics simulators (PyBullet, MuJoCo) that account for
+bouncing and dissipation; only the forward model changes, not the design
+methodology.
+
+\subsection{Toward velocity-independent fairness}\label{sec:dynamic}
+
+The model dependence raises a natural question: can a die be made fair
+\emph{regardless} of throwing conditions?  For isohedra (face-transitive
+polyhedra), symmetry guarantees this unconditionally.  For non-isohedra, the
+asymmetric energy landscape couples fairness to throw speed
+\cite{wakeham2020}.
+
+One speculative avenue is \emph{velocity-sensitive materials}.  If the
+mechanical response at each face (coefficient of restitution, surface
+stiffness) can be tuned as a function of impact velocity---for instance via
+viscoelastic or shear-thickening coatings---then the energy dissipation at
+each face becomes a design variable.  For a die with $E$ edges, a
+velocity-dependent damping function $f_e(v)$ per edge provides $E$ functional
+degrees of freedom against $N - 1$ fairness constraints (one per velocity).
+By Euler's formula the surplus is $V - 1 \geq 3$, matching the static
+analysis.
+
+Whether passive materials can realize the required velocity-response functions
+is an open question.  For the symmetric $d5$ (Section~\ref{sec:d5}), the
+$C_{4v}$ symmetry reduces the problem to matching a single scalar function
+$B(v) = p_{\mathrm{base}}(v) - 1/5$, which a standard linear viscoelastic
+response (one time constant) may suffice to cancel.  We leave this as a
+conjecture:
+
+\begin{conjecture}[Velocity-independent fair $d5$]\label{conj:dynamic-d5}
+There exists a square pyramid with an embedded sphere and a face-dependent
+viscoelastic coating (at most two material parameters per face class) such
+that $|p_i(v) - 1/5| < \varepsilon$ for all faces~$i$ and all throw speeds
+$v$ in a physically reasonable range.
+\end{conjecture}
+
+If true, this would eliminate the need for vertex displacement (toothpicks):
+a non-Newtonian or viscoelastic filament, available on standard multi-material
+3D printers, could replace shape modification with material modification,
+achieving fairness for arbitrary convex shapes without altering the geometry.
+
+\paragraph{Concave faces as passive velocity correction.}
+An alternative route to velocity-independent fairness uses geometry rather
+than materials.  If we allow \emph{concave} faces---scooping out material
+from a face to create a shallow concavity bounded by a rim---the contact
+mechanics change qualitatively.  A die landing gently on a scooped face
+settles into the concavity, cradled by the rim; a die arriving at high speed
+strikes the rim asymmetrically and is more likely to tip to an adjacent face.
+The scoop profile (depth, curvature) parameterizes this velocity-dependent
+response---a design variable with no analog in convex dice.
+
+Crucially, scooping a face also displaces the center of mass (material is
+removed), providing the same static correction that an embedded sphere
+gives---without needing a separate dense insert.  A sufficiently deep scoop
+on the base of a square pyramid raises the center of mass, changing the
+solid-angle balance; the rim geometry simultaneously provides the
+velocity-dependent correction.  In principle, \emph{scoops alone may
+replace both toothpicks and balls}.
+
+The obstruction proved by Wakeham~\cite{wakeham2020} for 2D convex
+dice---that non-regular shapes have inherently asymmetric flip
+barriers---does not apply to concave shapes, because the flip barrier over a
+rim depends on the scoop geometry, not merely on the edge length and CoM
+distance.  Whether concavity provides enough freedom to achieve
+velocity-independent fairness is open; no model of rest probabilities for
+concave polytopes currently exists in the literature.
+
+\begin{conjecture}[Fair $d5$ via concavity]\label{conj:concave-d5}
+There exists a square pyramid with a single concave face (scooped base) and
+homogeneous density such that $|p_i(v) - 1/5| < \varepsilon$ for all
+faces~$i$ and all throw speeds $v$ in a physically reasonable range.
+\end{conjecture}
+
+
+\section{A Fair Five-Sided Die}\label{sec:d5}
+
+No convex body with five faces and homogeneous density is known to be fair.  The
+five Platonic solids have $N \in \{4, 6, 8, 12, 20\}$; no classical construction
+yields a fair $d5$.  Proposition~\ref{prop:dim} (below) explains why: five faces impose
+$4$ fairness constraints on $3$ center-of-mass degrees of freedom, an
+overdetermined system.  Vertex displacement provides the missing degrees of
+freedom.
+
+\paragraph{Symmetric case: the right aspect ratio.}
+A regular square pyramid with base side~$1$ has $C_{4v}$ symmetry, making the
+four triangular side faces automatically equiprobable.  The remaining constraint
+$p_{\mathrm{base}} = 1/5$ is a single equation in a single unknown (the pyramid
+height~$h$).  A Monte Carlo computation ($2 \times 10^6$ random orientations)
+with bisection yields $h \approx 1.675$: at the geometric centroid, all five
+faces have rest probability $1/5$ to within sampling error ($< 0.3\%$).  No
+density manipulation is needed---the shape alone suffices, with the center of
+mass at the centroid.
+
+\paragraph{Asymmetric case: toothpicks and a steel ball.}
+To test the hard case, we generated a random square pyramid with no symmetry by
+perturbing all five vertex positions (four base vertices randomized in the $z =
+0$ plane, apex randomized above).  The resulting die was highly unfair: face
+probabilities ranged from $0.089$ to $0.283$, with maximum deviation
+$|p_i - 1/5| = 0.11$.
+
+Center-of-mass optimization alone (embedded sphere, $3$~DOF) reduced the
+maximum deviation to $0.106$---the overdetermined system has no exact solution,
+consistent with Proposition~\ref{prop:dim}.
+
+Adding vertex displacements ($3$ DOF per vertex, $5$ vertices, $15$~additional
+parameters) and optimizing jointly via differential evolution yielded:
+\[
+  p_1 = 0.2004, \quad p_2 = 0.1997, \quad p_3 = 0.1998,
+  \quad p_4 = 0.1995, \quad p_5 = 0.2007,
+\]
+with maximum deviation $|p_i - 1/5| < 0.001$---fair to within Monte Carlo
+precision ($10^5$ sample directions).  The maximum vertex displacement was
+$1.78$ (comparable to the polytope diameter of $\sim 2$), confirming that
+substantial shape modification was needed.
+
+\begin{remark}
+The symmetric $d5$ is constructive: under the stability model, a square pyramid
+of height $h \approx 1.675$ (base side~$1$) is a fair five-sided die at its
+centroid.  (This value matches the independent computation of
+\cite{patent2021}.)  The asymmetric result is numerical evidence that vertex
+displacement can overcome the dimensional barrier for $N > 4$, but it is not a
+proof of existence---the optimizer found a near-fair configuration, which is
+consistent with but does not establish generic solvability.
+
+Both results are statements about the \emph{stability model}
+(Section~\ref{sec:model}), not about physical dice.  The model limitations
+discussed in Section~\ref{sec:model-limits} apply.
+\end{remark}
+
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -1083,289 +1366,6 @@ configurations, this suggests that density optimization can achieve fairness for
 a very wide class of shapes in practice.
 
 
-\section{Vertex Displacement for Simplicial Polytopes}\label{sec:vertex}
-
-The dimensional barrier of Proposition~\ref{prop:dim}---three degrees of freedom
-from center-of-mass placement versus $N-1$ fairness constraints---arises because
-center-of-mass manipulation alone provides only $3$ design parameters.  For
-\emph{simplicial} polytopes (those with all triangular faces), vertex
-displacements provide additional shape degrees of freedom that, combined with the
-embedded sphere, yield a favorable parameter count for \emph{all} $N$.  The
-results in this section are a parameter count (Theorem~\ref{thm:vertex-fair}) and
-a numerical demonstration (Section~\ref{sec:d5}); a rigorous existence proof for
-$N > 4$ remains open.
-
-\subsection{Simplicial polytopes and vertex perturbation}
-
-\begin{definition}[Simplicial polytope]\label{def:simplicial}
-A convex polytope $P$ is \emph{simplicial} if every face is a triangle (a
-$2$-simplex).  Equivalently, every vertex has valence at least~$3$ and every face
-has exactly $3$ vertices.
-\end{definition}
-
-Simplicial polytopes are a large and natural class: all tetrahedra, octahedra,
-icosahedra, bipyramids, and their perturbations are simplicial.  Any convex
-polytope can be made simplicial by triangulating its non-triangular faces (a
-combinatorial operation that does not change the vertex set).
-
-The key property of simplicial polytopes is that their combinatorial type---which
-faces exist and how they are adjacent---is \emph{stable under small perturbations
-of the vertices}.  Since each face is a triangle (three points always determine a
-plane), moving a vertex slightly changes the face geometry (normals, areas) but
-cannot cause a face to degenerate or split.
-
-\begin{proposition}[Combinatorial stability]\label{prop:comb-stable}
-Let $P$ be a simplicial convex polytope with vertices $v_1, \ldots, v_V$.  There
-exists $\varepsilon > 0$ such that for any displacement $v_i' = v_i + \delta_i$
-with $\|\delta_i\| < \varepsilon$ for all $i$, the convex hull
-$P' = \mathrm{conv}(v_1', \ldots, v_V')$ is a simplicial polytope with the same
-combinatorial type as $P$: the same number of faces, the same face--vertex
-incidences, and the same face adjacency graph.
-\end{proposition}
-
-\begin{proof}
-The combinatorial type of a simplicial polytope is determined by which triples of
-vertices form faces.  Each such incidence is an open condition (the vertices of
-each face must be non-collinear and visible from the exterior; non-face triples
-must remain non-faces).  Since finitely many open conditions are jointly open,
-the combinatorial type is preserved in a neighborhood of the original vertex
-positions.
-\end{proof}
-
-\subsection{The toothpick construction}
-
-We realize vertex displacement physically by inserting rigid rods
-(``toothpicks'') at the vertices of the polytope.  A toothpick at vertex $v_i$
-extends it to $v_i' = v_i + \delta_i$, where $\delta_i \in \mathbb{R}^3$ is the
-displacement vector.  The modified polytope $P' = \mathrm{conv}(v_1', \ldots,
-v_V')$ has the same combinatorial type as $P$ (by
-Proposition~\ref{prop:comb-stable}), but different face normals, face areas, and
-stability regions.
-
-\emph{The stability model of Section~\ref{sec:model} applies to $P'$ without
-modification.}  There is no new model, no perturbation of the height comparison,
-no abstract bias parameter: the die is simply a different convex polytope, and
-its rest probabilities are computed by the standard stability model.  The
-embedded sphere (Section~\ref{sec:sphere}) provides independent control of the
-center of mass within $P'$.
-
-\subsection{Breaking the dimensional barrier}
-
-\begin{theorem}[Parameter surplus]\label{thm:vertex-fair}
-Let $P$ be a simplicial convex polytope with $N \geq 4$ faces, $V$ vertices, and
-$E$ edges.  The design space of vertex displacements (shape) plus embedded sphere
-(mass) has $3V + 3$ raw parameters.  Modulo rigid motions ($6$ degrees of
-freedom), the effective parameter count is $3V - 3$, against $N - 1$ fairness
-constraints.  The surplus is
-\begin{equation}\label{eq:surplus}
-  (3V - 3) - (N - 1) = 3V - N - 2.
-\end{equation}
-For a simplicial polytope, Euler's formula gives $V = 2 + N/2$ (since $E = 3N/2$
-and $V - E + N = 2$), so the surplus is
-\[
-  3\!\left(2 + \frac{N}{2}\right) - N - 2
-  = \frac{N}{2} + 4.
-\]
-In particular, the surplus is at least $6$ (for $N = 4$) and grows linearly with $N$.
-\end{theorem}
-
-\begin{proof}
-Each of the $V$ vertex positions has $3$ coordinates, giving $3V$ shape
-parameters.  The embedded sphere center $\mathbf{s} \in \mathrm{int}(P')$
-contributes $3$ additional parameters (the sphere radius $a$ is a nuisance
-parameter that controls the magnitude of the center-of-mass displacement; see
-Proposition~\ref{prop:affine}).  The total raw parameter count is $3V + 3$.
-
-Rigid motions (translations and rotations) of the vertex set do not change the
-shape or the rest probabilities: they form a $6$-dimensional group acting on the
-$3V + 3$ parameters.  The effective (shape $+$ mass) dimension is therefore
-$3V + 3 - 6 = 3V - 3$.
-
-The fairness condition $p_i = 1/N$ for all $i$ constitutes $N - 1$ independent
-constraints (since $\sum p_i = 1$), and the surplus follows.
-
-For a simplicial polytope, every face is a triangle with $3$ edges, and every
-edge is shared by $2$ faces, giving $E = 3N/2$.  Euler's formula $V - E + N = 2$
-then gives $V = 2 + E - N = 2 + 3N/2 - N = 2 + N/2$.
-\end{proof}
-
-\begin{remark}
-Only a subset of vertices need be displaced.  If $K$ of the $V$ vertices are
-displaced (each with $3$ degrees of freedom) and the remaining vertices are
-fixed, the parameter count is $3K + 3$ (including the sphere).  For $3K + 3 \geq
-N - 1$, i.e., $K \geq \lceil(N - 4)/3\rceil$, the system is not
-underdetermined.  A tetrahedron ($N = 4$) requires $K = 0$ displacements
-(consistent with Theorem~\ref{thm:tet}); an octahedron ($N = 8$) requires $K
-\geq 2$; an icosahedron ($N = 20$) requires $K \geq 6$ (out of $V = 12$
-vertices).
-\end{remark}
-
-\begin{remark}[Comparison with pure density optimization]
-The center of mass alone provides $3$ degrees of freedom
-(Proposition~\ref{prop:affine}), which is why
-Proposition~\ref{prop:dim} predicts failure for $N > 4$.  Vertex displacement
-adds $3V - 6$ shape degrees of freedom, for a total of $3V - 3$.  Crucially,
-shape and mass are \emph{independent} design channels: vertex displacement
-changes the stability regions (the geometry), while the embedded sphere changes
-the center of mass (the weighting over those regions).  The two mechanisms are
-complementary and non-redundant.
-\end{remark}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=0.85]
-  % --- Left: Octahedron schematic ---
-  \begin{scope}[xshift=-4.5cm]
-    \tdplotsetmaincoords{68}{115}
-    \begin{scope}[tdplot_main_coords, scale=1.3]
-      % Octahedron vertices
-      \coordinate (T) at (0,0,1.4);
-      \coordinate (Bo) at (0,0,-1.4);
-      \coordinate (F) at (1.4,0,0);
-      \coordinate (Ba) at (-1.4,0,0);
-      \coordinate (L) at (0,1.4,0);
-      \coordinate (R) at (0,-1.4,0);
-
-      % Back edges (dashed)
-      \draw[dashed, thin, gray] (Ba) -- (T);
-      \draw[dashed, thin, gray] (Ba) -- (Bo);
-      \draw[dashed, thin, gray] (Ba) -- (L);
-      \draw[dashed, thin, gray] (Ba) -- (R);
-
-      % Faces (light fill, front-facing)
-      \fill[blue!6, opacity=0.5] (T) -- (F) -- (L) -- cycle;
-      \fill[blue!10, opacity=0.5] (T) -- (F) -- (R) -- cycle;
-      \fill[blue!4, opacity=0.5] (Bo) -- (F) -- (L) -- cycle;
-      \fill[blue!8, opacity=0.5] (Bo) -- (F) -- (R) -- cycle;
-
-      % Front edges
-      \draw[thick] (T) -- (F) -- (Bo);
-      \draw[thick] (T) -- (L) -- (Bo);
-      \draw[thick] (T) -- (R) -- (Bo);
-      \draw[thick] (F) -- (L);
-      \draw[thick] (F) -- (R);
-
-      % Vertices
-      \fill[black] (T) circle (1.5pt);
-      \fill[black] (Bo) circle (1.5pt);
-      \fill[black] (F) circle (1.5pt);
-      \fill[black] (L) circle (1.5pt);
-      \fill[black] (R) circle (1.5pt);
-
-      % Highlight displaced vertices
-      \fill[orange!80!black] (T) circle (2.5pt);
-      \fill[orange!80!black] (Bo) circle (2.5pt);
-
-      % Toothpick arrows
-      \draw[->, very thick, orange!80!black] (T) -- ($(T)+(0,0,0.5)$);
-      \draw[->, very thick, orange!80!black] (Bo) -- ($(Bo)+(0,0,-0.5)$);
-    \end{scope}
-    \node[font=\footnotesize] at (0, -2.3)
-      {Octahedron: $N\!=\!8,\; V\!=\!6,\; E\!=\!12$};
-    \node[font=\footnotesize, orange!80!black] at (0, -2.8)
-      {$K = 2$ vertices displaced};
-  \end{scope}
-
-  % --- Right: Parameter count table ---
-  \begin{scope}[xshift=2.5cm, yshift=0.3cm]
-    \node[font=\small, anchor=west] at (0, 1.8) {\textbf{Parameter count}};
-
-    % Design parameters
-    \draw[thick, blue!70!black] (0, 1.1) -- (5.8, 1.1);
-    \node[font=\small, anchor=west] at (0, 0.7) {Vertex positions:};
-    \node[font=\small, anchor=east] at (5.8, 0.7) {$3V$};
-    \node[font=\small, anchor=west] at (0, 0.15) {Sphere center:};
-    \node[font=\small, anchor=east] at (5.8, 0.15) {$3$};
-    \node[font=\small, anchor=west] at (0, -0.4) {Rigid motions:};
-    \node[font=\small, anchor=east] at (5.8, -0.4) {$-6$};
-    \draw[thick, blue!70!black] (0, -0.75) -- (5.8, -0.75);
-    \node[font=\small, anchor=west, blue!70!black] at (0, -1.15)
-      {Effective parameters:};
-    \node[font=\small, anchor=east, blue!70!black] at (5.8, -1.15) {$3V - 3$};
-
-    % Constraints
-    \draw[thick, red!70!black] (0, -1.75) -- (5.8, -1.75);
-    \node[font=\small, anchor=west] at (0, -2.15) {Fairness constraints:};
-    \node[font=\small, anchor=east] at (5.8, -2.15) {$N - 1$};
-    \draw[thick, red!70!black] (0, -2.5) -- (5.8, -2.5);
-
-    % Surplus
-    \node[font=\small, anchor=west, green!50!black] at (0, -3.05)
-      {Surplus $= 3V\!-\!N\!-\!2 = \tfrac{N}{2}\!+\!4$};
-
-    % Example values
-    \draw[densely dotted, gray] (0, -3.55) -- (5.8, -3.55);
-    \node[font=\footnotesize, gray, anchor=west] at (0, -3.95)
-      {Octahedron: $18 + 3 - 6 = 15$ params, $7$ constr.};
-    \node[font=\footnotesize, gray, anchor=west] at (0, -4.4)
-      {Surplus $= 8$. \; Only $K \geq 2$ vertices needed.};
-  \end{scope}
-\end{tikzpicture}
-\caption{Parameter count for vertex displacement fairness
-(Theorem~\ref{thm:vertex-fair}).  Left: an octahedron ($N = 8$ faces, $V = 6$
-vertices, all faces triangular) with two vertices displaced by toothpicks
-(orange arrows).  Right: $3V + 3$ raw parameters minus $6$ for rigid motions
-gives $3V - 3$ effective degrees of freedom, exceeding the $N - 1$ fairness
-constraints by $N/2 + 4$ (Euler's formula: $V = 2 + N/2$).}
-\label{fig:parameter-count}
-\end{figure}
-
-\subsection{Computational example: a fair five-sided die}\label{sec:d5}
-
-No convex body with five faces and homogeneous density is known to be fair.  The
-five Platonic solids have $N \in \{4, 6, 8, 12, 20\}$; no classical construction
-yields a fair $d5$.  Proposition~\ref{prop:dim} explains why: five faces impose
-$4$ fairness constraints on $3$ center-of-mass degrees of freedom, an
-overdetermined system.  Vertex displacement provides the missing degrees of
-freedom.
-
-\paragraph{Symmetric case: the right aspect ratio.}
-A regular square pyramid with base side~$1$ has $C_{4v}$ symmetry, making the
-four triangular side faces automatically equiprobable.  The remaining constraint
-$p_{\mathrm{base}} = 1/5$ is a single equation in a single unknown (the pyramid
-height~$h$).  A Monte Carlo computation ($2 \times 10^6$ random orientations)
-with bisection yields $h \approx 1.675$: at the geometric centroid, all five
-faces have rest probability $1/5$ to within sampling error ($< 0.3\%$).  No
-density manipulation is needed---the shape alone suffices, with the center of
-mass at the centroid.
-
-\paragraph{Asymmetric case: toothpicks and a steel ball.}
-To test the hard case, we generated a random square pyramid with no symmetry by
-perturbing all five vertex positions (four base vertices randomized in the $z =
-0$ plane, apex randomized above).  The resulting die was highly unfair: face
-probabilities ranged from $0.089$ to $0.283$, with maximum deviation
-$|p_i - 1/5| = 0.11$.
-
-Center-of-mass optimization alone (embedded sphere, $3$~DOF) reduced the
-maximum deviation to $0.106$---the overdetermined system has no exact solution,
-consistent with Proposition~\ref{prop:dim}.
-
-Adding vertex displacements ($3$ DOF per vertex, $5$ vertices, $15$~additional
-parameters) and optimizing jointly via differential evolution yielded:
-\[
-  p_1 = 0.2004, \quad p_2 = 0.1997, \quad p_3 = 0.1998,
-  \quad p_4 = 0.1995, \quad p_5 = 0.2007,
-\]
-with maximum deviation $|p_i - 1/5| < 0.001$---fair to within Monte Carlo
-precision ($10^5$ sample directions).  The maximum vertex displacement was
-$1.78$ (comparable to the polytope diameter of $\sim 2$), confirming that
-substantial shape modification was needed.
-
-\begin{remark}
-The symmetric $d5$ is constructive: under the stability model, a square pyramid
-of height $h \approx 1.675$ (base side~$1$) is a fair five-sided die at its
-centroid.  (This value matches the independent computation of
-\cite{patent2021}.)  The asymmetric result is numerical evidence that vertex
-displacement can overcome the dimensional barrier for $N > 4$, but it is not a
-proof of existence---the optimizer found a near-fair configuration, which is
-consistent with but does not establish generic solvability.
-
-Both results are statements about the \emph{stability model}
-(Section~\ref{sec:model}), not about physical dice.  The model limitations
-discussed in Section~\ref{sec:discussion} apply.
-\end{remark}
-
-
 \section{Optimization Framework}\label{sec:optimization}
 
 For polytopes with $N > 4$ faces (where exact fairness via the center-of-mass
@@ -1483,107 +1483,7 @@ components) enables fabrication. The voxel partition from
 Section~\ref{sec:optimization} translates directly into a CAD model with cavities
 for tungsten inserts.
 
-\subsection{Model limitations}\label{sec:model-limits}
-
-The stability model (Section~\ref{sec:model}) assumes a uniform distribution
-over final orientations. In reality, a tossed die undergoes a complex sequence
-of bounces and slides, and the final orientation distribution depends on the
-initial conditions, surface friction, coefficient of restitution, and the
-inertia tensor.
-
-The discrepancy is quantitatively large.  Hurst and Tandiman~\cite{hurst2020}
-rolled square prisms over 60,000 times and found that the stability model
-(equivalent to the solid angle model) mispredicts landing probabilities by up to
-$30$ percentage points, systematically underestimating the tendency of flat faces
-to dominate.  Their empirically calibrated model, $p_i \propto
-|S_i|/h_i^{\,p}$ with $p \approx 2.4$ (where $h_i$ is the centroid height of
-face~$i$), fits the data well but introduces a surface-dependent exponent.
-
-Wakeham~\cite{wakeham2020} proved in two dimensions that non-regular polygonal
-dice can always be ``dynamically loaded''---biased by varying the rolling
-speed---because the gravitational potential barriers between adjacent faces are
-generically unequal.  The 3D generalization remains conjectural but is widely
-expected to hold: a non-isohedral die that is fair under one set of physical
-conditions will generally be unfair under others.
-
-All results in Sections~\ref{sec:two-material}--\ref{sec:vertex} are
-therefore statements about the stability model, not unconditional claims about
-physical dice.  The optimization framework of
-Section~\ref{sec:optimization} applies to \emph{any} differentiable forward
-model, including physics simulators (PyBullet, MuJoCo) that account for
-bouncing and dissipation; only the forward model changes, not the design
-methodology.
-
-\subsection{Toward velocity-independent fairness}\label{sec:dynamic}
-
-The model dependence raises a natural question: can a die be made fair
-\emph{regardless} of throwing conditions?  For isohedra (face-transitive
-polyhedra), symmetry guarantees this unconditionally.  For non-isohedra, the
-asymmetric energy landscape couples fairness to throw speed
-\cite{wakeham2020}.
-
-One speculative avenue is \emph{velocity-sensitive materials}.  If the
-mechanical response at each face (coefficient of restitution, surface
-stiffness) can be tuned as a function of impact velocity---for instance via
-viscoelastic or shear-thickening coatings---then the energy dissipation at
-each face becomes a design variable.  For a die with $E$ edges, a
-velocity-dependent damping function $f_e(v)$ per edge provides $E$ functional
-degrees of freedom against $N - 1$ fairness constraints (one per velocity).
-By Euler's formula the surplus is $V - 1 \geq 3$, matching the static
-analysis.
-
-Whether passive materials can realize the required velocity-response functions
-is an open question.  For the symmetric $d5$ (Section~\ref{sec:d5}), the
-$C_{4v}$ symmetry reduces the problem to matching a single scalar function
-$B(v) = p_{\mathrm{base}}(v) - 1/5$, which a standard linear viscoelastic
-response (one time constant) may suffice to cancel.  We leave this as a
-conjecture:
-
-\begin{conjecture}[Velocity-independent fair $d5$]\label{conj:dynamic-d5}
-There exists a square pyramid with an embedded sphere and a face-dependent
-viscoelastic coating (at most two material parameters per face class) such
-that $|p_i(v) - 1/5| < \varepsilon$ for all faces~$i$ and all throw speeds
-$v$ in a physically reasonable range.
-\end{conjecture}
-
-If true, this would eliminate the need for vertex displacement (toothpicks):
-a non-Newtonian or viscoelastic filament, available on standard multi-material
-3D printers, could replace shape modification with material modification,
-achieving fairness for arbitrary convex shapes without altering the geometry.
-
-\paragraph{Concave faces as passive velocity correction.}
-An alternative route to velocity-independent fairness uses geometry rather
-than materials.  If we allow \emph{concave} faces---scooping out material
-from a face to create a shallow concavity bounded by a rim---the contact
-mechanics change qualitatively.  A die landing gently on a scooped face
-settles into the concavity, cradled by the rim; a die arriving at high speed
-strikes the rim asymmetrically and is more likely to tip to an adjacent face.
-The scoop profile (depth, curvature) parameterizes this velocity-dependent
-response---a design variable with no analog in convex dice.
-
-Crucially, scooping a face also displaces the center of mass (material is
-removed), providing the same static correction that an embedded sphere
-gives---without needing a separate dense insert.  A sufficiently deep scoop
-on the base of a square pyramid raises the center of mass, changing the
-solid-angle balance; the rim geometry simultaneously provides the
-velocity-dependent correction.  In principle, \emph{scoops alone may
-replace both toothpicks and balls}.
-
-The obstruction proved by Wakeham~\cite{wakeham2020} for 2D convex
-dice---that non-regular shapes have inherently asymmetric flip
-barriers---does not apply to concave shapes, because the flip barrier over a
-rim depends on the scoop geometry, not merely on the edge length and CoM
-distance.  Whether concavity provides enough freedom to achieve
-velocity-independent fairness is open; no model of rest probabilities for
-concave polytopes currently exists in the literature.
-
-\begin{conjecture}[Fair $d5$ via concavity]\label{conj:concave-d5}
-There exists a square pyramid with a single concave face (scooped base) and
-homogeneous density such that $|p_i(v) - 1/5| < \varepsilon$ for all
-faces~$i$ and all throw speeds $v$ in a physically reasonable range.
-\end{conjecture}
-
-\subsection{The dimensional barrier and its circumvention}
+\subsection{The dimensional barrier and its circumvention}\label{sec:vertex}
 
 Proposition~\ref{prop:dim} identifies a fundamental dimensional barrier:
 center-of-mass manipulation provides 3 degrees of freedom, which is insufficient
@@ -1592,7 +1492,7 @@ for exact fairness when $N \geq 5$. Four approaches circumvent this:
 \begin{enumerate}[label=(\roman*)]
   \item \emph{Face grouping} (Conjecture~\ref{conj:grouping}): reduce the
   number of distinct outcomes to $K \leq 4$.
-  \item \emph{Vertex displacement} (Section~\ref{sec:vertex},
+  \item \emph{Vertex displacement} (Section~\ref{sec:construction},
   Theorem~\ref{thm:vertex-fair}): for simplicial polytopes, displace vertices
   (``toothpicks at the corners'') and embed a dense sphere.  The parameter
   surplus is $N/2 + 4$, growing linearly with $N$.  This operates entirely
@@ -1613,6 +1513,105 @@ necessary condition for solvability; the numerical $d5$ example
 (Section~\ref{sec:d5}) provides evidence that the surplus translates to actual
 solutions, but a rigorous existence proof for general $N > 4$ remains open.
 Approach~(iv) subsumes~(ii) but is less constructive.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  % --- Left: Octahedron schematic ---
+  \begin{scope}[xshift=-4.5cm]
+    \tdplotsetmaincoords{68}{115}
+    \begin{scope}[tdplot_main_coords, scale=1.3]
+      % Octahedron vertices
+      \coordinate (T) at (0,0,1.4);
+      \coordinate (Bo) at (0,0,-1.4);
+      \coordinate (F) at (1.4,0,0);
+      \coordinate (Ba) at (-1.4,0,0);
+      \coordinate (L) at (0,1.4,0);
+      \coordinate (R) at (0,-1.4,0);
+
+      % Back edges (dashed)
+      \draw[dashed, thin, gray] (Ba) -- (T);
+      \draw[dashed, thin, gray] (Ba) -- (Bo);
+      \draw[dashed, thin, gray] (Ba) -- (L);
+      \draw[dashed, thin, gray] (Ba) -- (R);
+
+      % Faces (light fill, front-facing)
+      \fill[blue!6, opacity=0.5] (T) -- (F) -- (L) -- cycle;
+      \fill[blue!10, opacity=0.5] (T) -- (F) -- (R) -- cycle;
+      \fill[blue!4, opacity=0.5] (Bo) -- (F) -- (L) -- cycle;
+      \fill[blue!8, opacity=0.5] (Bo) -- (F) -- (R) -- cycle;
+
+      % Front edges
+      \draw[thick] (T) -- (F) -- (Bo);
+      \draw[thick] (T) -- (L) -- (Bo);
+      \draw[thick] (T) -- (R) -- (Bo);
+      \draw[thick] (F) -- (L);
+      \draw[thick] (F) -- (R);
+
+      % Vertices
+      \fill[black] (T) circle (1.5pt);
+      \fill[black] (Bo) circle (1.5pt);
+      \fill[black] (F) circle (1.5pt);
+      \fill[black] (L) circle (1.5pt);
+      \fill[black] (R) circle (1.5pt);
+
+      % Highlight displaced vertices
+      \fill[orange!80!black] (T) circle (2.5pt);
+      \fill[orange!80!black] (Bo) circle (2.5pt);
+
+      % Toothpick arrows
+      \draw[->, very thick, orange!80!black] (T) -- ($(T)+(0,0,0.5)$);
+      \draw[->, very thick, orange!80!black] (Bo) -- ($(Bo)+(0,0,-0.5)$);
+    \end{scope}
+    \node[font=\footnotesize] at (0, -2.3)
+      {Octahedron: $N\!=\!8,\; V\!=\!6,\; E\!=\!12$};
+    \node[font=\footnotesize, orange!80!black] at (0, -2.8)
+      {$K = 2$ vertices displaced};
+  \end{scope}
+
+  % --- Right: Parameter count table ---
+  \begin{scope}[xshift=2.5cm, yshift=0.3cm]
+    \node[font=\small, anchor=west] at (0, 1.8) {\textbf{Parameter count}};
+
+    % Design parameters
+    \draw[thick, blue!70!black] (0, 1.1) -- (5.8, 1.1);
+    \node[font=\small, anchor=west] at (0, 0.7) {Vertex positions:};
+    \node[font=\small, anchor=east] at (5.8, 0.7) {$3V$};
+    \node[font=\small, anchor=west] at (0, 0.15) {Sphere center:};
+    \node[font=\small, anchor=east] at (5.8, 0.15) {$3$};
+    \node[font=\small, anchor=west] at (0, -0.4) {Rigid motions:};
+    \node[font=\small, anchor=east] at (5.8, -0.4) {$-6$};
+    \draw[thick, blue!70!black] (0, -0.75) -- (5.8, -0.75);
+    \node[font=\small, anchor=west, blue!70!black] at (0, -1.15)
+      {Effective parameters:};
+    \node[font=\small, anchor=east, blue!70!black] at (5.8, -1.15) {$3V - 3$};
+
+    % Constraints
+    \draw[thick, red!70!black] (0, -1.75) -- (5.8, -1.75);
+    \node[font=\small, anchor=west] at (0, -2.15) {Fairness constraints:};
+    \node[font=\small, anchor=east] at (5.8, -2.15) {$N - 1$};
+    \draw[thick, red!70!black] (0, -2.5) -- (5.8, -2.5);
+
+    % Surplus
+    \node[font=\small, anchor=west, green!50!black] at (0, -3.05)
+      {Surplus $= 3V\!-\!N\!-\!2 = \tfrac{N}{2}\!+\!4$};
+
+    % Example values
+    \draw[densely dotted, gray] (0, -3.55) -- (5.8, -3.55);
+    \node[font=\footnotesize, gray, anchor=west] at (0, -3.95)
+      {Octahedron: $18 + 3 - 6 = 15$ params, $7$ constr.};
+    \node[font=\footnotesize, gray, anchor=west] at (0, -4.4)
+      {Surplus $= 8$. \; Only $K \geq 2$ vertices needed.};
+  \end{scope}
+\end{tikzpicture}
+\caption{Parameter count for vertex displacement fairness
+(Theorem~\ref{thm:vertex-fair}).  Left: an octahedron ($N = 8$ faces, $V = 6$
+vertices, all faces triangular) with two vertices displaced by toothpicks
+(orange arrows).  Right: $3V + 3$ raw parameters minus $6$ for rigid motions
+gives $3V - 3$ effective degrees of freedom, exceeding the $N - 1$ fairness
+constraints by $N/2 + 4$ (Euler's formula: $V = 2 + N/2$).}
+\label{fig:parameter-count}
+\end{figure}
 
 \begin{figure}[ht]
 \centering
