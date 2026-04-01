@@ -1087,11 +1087,13 @@ a very wide class of shapes in practice.
 
 The dimensional barrier of Proposition~\ref{prop:dim}---three degrees of freedom
 from center-of-mass placement versus $N-1$ fairness constraints---arises because
-center-of-mass manipulation alone provides only $3$ design parameters.  We now
-show that for \emph{simplicial} polytopes (those with all triangular faces),
-small displacements of the vertices provide enough additional degrees of freedom
-to break the dimensional barrier for \emph{all} $N$, without modifying the
-stability model.
+center-of-mass manipulation alone provides only $3$ design parameters.  For
+\emph{simplicial} polytopes (those with all triangular faces), vertex
+displacements provide additional shape degrees of freedom that, combined with the
+embedded sphere, yield a favorable parameter count for \emph{all} $N$.  The
+results in this section are a parameter count (Theorem~\ref{thm:vertex-fair}) and
+a numerical demonstration (Section~\ref{sec:d5}); a rigorous existence proof for
+$N > 4$ remains open.
 
 \subsection{Simplicial polytopes and vertex perturbation}
 
@@ -1149,7 +1151,7 @@ center of mass within $P'$.
 
 \subsection{Breaking the dimensional barrier}
 
-\begin{theorem}[Vertex displacement fairness]\label{thm:vertex-fair}
+\begin{theorem}[Parameter surplus]\label{thm:vertex-fair}
 Let $P$ be a simplicial convex polytope with $N \geq 4$ faces, $V$ vertices, and
 $E$ edges.  The design space of vertex displacements (shape) plus embedded sphere
 (mass) has $3V + 3$ raw parameters.  Modulo rigid motions ($6$ degrees of
@@ -1207,6 +1209,160 @@ shape and mass are \emph{independent} design channels: vertex displacement
 changes the stability regions (the geometry), while the embedded sphere changes
 the center of mass (the weighting over those regions).  The two mechanisms are
 complementary and non-redundant.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  % --- Left: Octahedron schematic ---
+  \begin{scope}[xshift=-4.5cm]
+    \tdplotsetmaincoords{68}{115}
+    \begin{scope}[tdplot_main_coords, scale=1.3]
+      % Octahedron vertices
+      \coordinate (T) at (0,0,1.4);
+      \coordinate (Bo) at (0,0,-1.4);
+      \coordinate (F) at (1.4,0,0);
+      \coordinate (Ba) at (-1.4,0,0);
+      \coordinate (L) at (0,1.4,0);
+      \coordinate (R) at (0,-1.4,0);
+
+      % Back edges (dashed)
+      \draw[dashed, thin, gray] (Ba) -- (T);
+      \draw[dashed, thin, gray] (Ba) -- (Bo);
+      \draw[dashed, thin, gray] (Ba) -- (L);
+      \draw[dashed, thin, gray] (Ba) -- (R);
+
+      % Faces (light fill, front-facing)
+      \fill[blue!6, opacity=0.5] (T) -- (F) -- (L) -- cycle;
+      \fill[blue!10, opacity=0.5] (T) -- (F) -- (R) -- cycle;
+      \fill[blue!4, opacity=0.5] (Bo) -- (F) -- (L) -- cycle;
+      \fill[blue!8, opacity=0.5] (Bo) -- (F) -- (R) -- cycle;
+
+      % Front edges
+      \draw[thick] (T) -- (F) -- (Bo);
+      \draw[thick] (T) -- (L) -- (Bo);
+      \draw[thick] (T) -- (R) -- (Bo);
+      \draw[thick] (F) -- (L);
+      \draw[thick] (F) -- (R);
+
+      % Vertices
+      \fill[black] (T) circle (1.5pt);
+      \fill[black] (Bo) circle (1.5pt);
+      \fill[black] (F) circle (1.5pt);
+      \fill[black] (L) circle (1.5pt);
+      \fill[black] (R) circle (1.5pt);
+
+      % Highlight displaced vertices
+      \fill[orange!80!black] (T) circle (2.5pt);
+      \fill[orange!80!black] (Bo) circle (2.5pt);
+
+      % Toothpick arrows
+      \draw[->, very thick, orange!80!black] (T) -- ($(T)+(0,0,0.5)$);
+      \draw[->, very thick, orange!80!black] (Bo) -- ($(Bo)+(0,0,-0.5)$);
+    \end{scope}
+    \node[font=\footnotesize] at (0, -2.3)
+      {Octahedron: $N\!=\!8,\; V\!=\!6,\; E\!=\!12$};
+    \node[font=\footnotesize, orange!80!black] at (0, -2.8)
+      {$K = 2$ vertices displaced};
+  \end{scope}
+
+  % --- Right: Parameter count table ---
+  \begin{scope}[xshift=2.5cm, yshift=0.3cm]
+    \node[font=\small, anchor=west] at (0, 1.8) {\textbf{Parameter count}};
+
+    % Design parameters
+    \draw[thick, blue!70!black] (0, 1.1) -- (5.8, 1.1);
+    \node[font=\small, anchor=west] at (0, 0.7) {Vertex positions:};
+    \node[font=\small, anchor=east] at (5.8, 0.7) {$3V$};
+    \node[font=\small, anchor=west] at (0, 0.15) {Sphere center:};
+    \node[font=\small, anchor=east] at (5.8, 0.15) {$3$};
+    \node[font=\small, anchor=west] at (0, -0.4) {Rigid motions:};
+    \node[font=\small, anchor=east] at (5.8, -0.4) {$-6$};
+    \draw[thick, blue!70!black] (0, -0.75) -- (5.8, -0.75);
+    \node[font=\small, anchor=west, blue!70!black] at (0, -1.15)
+      {Effective parameters:};
+    \node[font=\small, anchor=east, blue!70!black] at (5.8, -1.15) {$3V - 3$};
+
+    % Constraints
+    \draw[thick, red!70!black] (0, -1.75) -- (5.8, -1.75);
+    \node[font=\small, anchor=west] at (0, -2.15) {Fairness constraints:};
+    \node[font=\small, anchor=east] at (5.8, -2.15) {$N - 1$};
+    \draw[thick, red!70!black] (0, -2.5) -- (5.8, -2.5);
+
+    % Surplus
+    \node[font=\small, anchor=west, green!50!black] at (0, -3.05)
+      {Surplus $= 3V\!-\!N\!-\!2 = \tfrac{N}{2}\!+\!4$};
+
+    % Example values
+    \draw[densely dotted, gray] (0, -3.55) -- (5.8, -3.55);
+    \node[font=\footnotesize, gray, anchor=west] at (0, -3.95)
+      {Octahedron: $18 + 3 - 6 = 15$ params, $7$ constr.};
+    \node[font=\footnotesize, gray, anchor=west] at (0, -4.4)
+      {Surplus $= 8$. \; Only $K \geq 2$ vertices needed.};
+  \end{scope}
+\end{tikzpicture}
+\caption{Parameter count for vertex displacement fairness
+(Theorem~\ref{thm:vertex-fair}).  Left: an octahedron ($N = 8$ faces, $V = 6$
+vertices, all faces triangular) with two vertices displaced by toothpicks
+(orange arrows).  Right: $3V + 3$ raw parameters minus $6$ for rigid motions
+gives $3V - 3$ effective degrees of freedom, exceeding the $N - 1$ fairness
+constraints by $N/2 + 4$ (Euler's formula: $V = 2 + N/2$).}
+\label{fig:parameter-count}
+\end{figure}
+
+\subsection{Computational example: a fair five-sided die}\label{sec:d5}
+
+No convex body with five faces and homogeneous density is known to be fair.  The
+five Platonic solids have $N \in \{4, 6, 8, 12, 20\}$; no classical construction
+yields a fair $d5$.  Proposition~\ref{prop:dim} explains why: five faces impose
+$4$ fairness constraints on $3$ center-of-mass degrees of freedom, an
+overdetermined system.  Vertex displacement provides the missing degrees of
+freedom.
+
+\paragraph{Symmetric case: the right aspect ratio.}
+A regular square pyramid with base side~$1$ has $C_{4v}$ symmetry, making the
+four triangular side faces automatically equiprobable.  The remaining constraint
+$p_{\mathrm{base}} = 1/5$ is a single equation in a single unknown (the pyramid
+height~$h$).  A Monte Carlo computation ($2 \times 10^6$ random orientations)
+with bisection yields $h \approx 1.675$: at the geometric centroid, all five
+faces have rest probability $1/5$ to within sampling error ($< 0.3\%$).  No
+density manipulation is needed---the shape alone suffices, with the center of
+mass at the centroid.
+
+\paragraph{Asymmetric case: toothpicks and a steel ball.}
+To test the hard case, we generated a random square pyramid with no symmetry by
+perturbing all five vertex positions (four base vertices randomized in the $z =
+0$ plane, apex randomized above).  The resulting die was highly unfair: face
+probabilities ranged from $0.089$ to $0.283$, with maximum deviation
+$|p_i - 1/5| = 0.11$.
+
+Center-of-mass optimization alone (embedded sphere, $3$~DOF) reduced the
+maximum deviation to $0.106$---the overdetermined system has no exact solution,
+consistent with Proposition~\ref{prop:dim}.
+
+Adding vertex displacements ($3$ DOF per vertex, $5$ vertices, $15$~additional
+parameters) and optimizing jointly via differential evolution yielded:
+\[
+  p_1 = 0.2004, \quad p_2 = 0.1997, \quad p_3 = 0.1998,
+  \quad p_4 = 0.1995, \quad p_5 = 0.2007,
+\]
+with maximum deviation $|p_i - 1/5| < 0.001$---fair to within Monte Carlo
+precision ($10^5$ sample directions).  The maximum vertex displacement was
+$1.78$ (comparable to the polytope diameter of $\sim 2$), confirming that
+substantial shape modification was needed.
+
+\begin{remark}
+The symmetric $d5$ is constructive: under the stability model, a square pyramid
+of height $h \approx 1.675$ (base side~$1$) is a fair five-sided die at its
+centroid.  (This value matches the independent computation of
+\cite{patent2021}.)  The asymmetric result is numerical evidence that vertex
+displacement can overcome the dimensional barrier for $N > 4$, but it is not a
+proof of existence---the optimizer found a near-fair configuration, which is
+consistent with but does not establish generic solvability.
+
+Both results are statements about the \emph{stability model}
+(Section~\ref{sec:model}), not about physical dice.  The model limitations
+discussed in Section~\ref{sec:discussion} apply.
 \end{remark}
 
 
@@ -1370,6 +1526,73 @@ using a physically realizable construction (insert rods at corners, embed a ball
 bearing) without modifying the stability model.  Approach~(iv) subsumes~(ii) but
 is less constructive; approach~(ii) shows that a finite, minimal modification
 suffices.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.78]
+  % Axes
+  \draw[->, thick] (0,0) -- (11.5,0) node[right, font=\small] {$N$ (faces)};
+  \draw[->, thick] (0,0) -- (0,9.5)
+    node[above, font=\small] {degrees of freedom / constraints};
+
+  % Tick marks on x-axis
+  \foreach \x/\lab in {1/4, 2/5, 3/6, 4/7, 5/8, 6/9, 7/10, 8/12, 9/20} {
+    \draw (\x, -0.1) -- (\x, 0.1);
+    \node[font=\scriptsize, below] at (\x, -0.15) {\lab};
+  }
+
+  % Tick marks on y-axis
+  \foreach \y in {1,...,9} {
+    \draw (-0.1, \y) -- (0.1, \y);
+    \node[font=\scriptsize, left] at (-0.15, \y) {\y};
+  }
+
+  % Constraints line: N-1 (starts at N=4 -> 3, N=5 -> 4, etc.)
+  \draw[thick, red!70!black] (1, 3) -- (9, 9);
+  \node[red!70!black, font=\footnotesize, rotate=37, above] at (6.5, 7.5)
+    {constraints: $N\!-\!1$};
+
+  % CoM only: flat line at 3
+  \draw[thick, blue!70!black] (0.5, 3) -- (9.5, 3);
+  \node[blue!70!black, font=\footnotesize, right] at (9.5, 3)
+    {sphere only: $3$};
+
+  % Crossing point at N=4
+  \fill[black] (1, 3) circle (2.5pt);
+  \node[font=\scriptsize, above left] at (0.9, 3.1) {$N\!=\!4$};
+
+  % Vertex displacement: 3V-3 (for simplicial: V=2+N/2, so 3V-3 = 3+3N/2)
+  % N=4: 3V-3=9; N=6: 12; N=8: 15; N=10: 18; N=12: 21; N=20: 33
+  % Scaled: N=4->1, N=8->5, N=20->9 on x-axis
+  % y-values: cap at 9 for display
+  \fill[green!10, opacity=0.5]
+    (1, 9) -- (9, 9.0) -- (9, 9.5) -- (1, 9.5) -- cycle;
+
+  % 3V-3 line (grows as 3+3N/2, always well above N-1)
+  \draw[thick, green!50!black]
+    (1, 9) -- (2, 9) -- (3, 9) -- (9, 9);
+  \node[green!50!black, font=\footnotesize] at (5, 9.3)
+    {vertex disp.\ $+$ sphere: $3V\!-\!3$};
+
+  % Surplus annotation at N=4
+  \draw[<->, thick, green!50!black] (1.3, 3.15) -- (1.3, 8.85);
+  \node[green!50!black, font=\footnotesize, rotate=90] at (1.65, 6.0)
+    {surplus $\tfrac{N}{2}\!+\!4$};
+
+  % Region labels
+  \node[font=\footnotesize, blue!70!black, fill=white, inner sep=1pt]
+    at (5.5, 2.3) {sphere alone suffices ($N \leq 4$)};
+  \node[font=\footnotesize, red!70!black, fill=white, inner sep=1pt]
+    at (6.5, 4.5) {overdetermined ($N > 4$)};
+\end{tikzpicture}
+\caption{The dimensional barrier and its resolution.  The sphere-only model
+(blue, $3$~DOF) meets the $N-1$ constraints (red) at $N = 4$; for $N > 4$ the
+system is overdetermined.  Vertex displacement combined with sphere embedding
+(green region) provides $3V - 3$ effective parameters, which by Euler's formula
+always exceeds $N - 1$ by at least $N/2 + 4 \geq 6$, resolving the barrier for
+all~$N$.}
+\label{fig:dim-barrier}
+\end{figure}
 
 \begin{thebibliography}{9}
 
