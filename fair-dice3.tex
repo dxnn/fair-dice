@@ -3,6 +3,7 @@
 \usepackage{amsmath,amsthm,amssymb}
 \usepackage{hyperref}
 \usepackage{enumitem}
+\usepackage{graphicx}
 \usepackage{tikz}
 \usepackage{tikz-3dplot}
 \usetikzlibrary{calc,patterns,decorations.markings,decorations.pathreplacing}
@@ -19,141 +20,185 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 
 \title{Anything can be Fair with Toothpicks and a Tungsten Ball. Maybe.}
-\author{Dann Toliver and several robots*}
+\author{Dann Toliver\thanks{The human. Responsible for the banana, the
+    toothpicks, and the editorial judgment to ship a proof he hasn’t read.}
+  \and Claude\thanks{Anthropic. Wrote most of the math. Reviewed the math.
+    Rewrote the math. Repeated until the tokens ran out.}
+  \and Qwen2.5-Math\thanks{Alibaba. Consulted on the hard parts. Declined
+    further comment.}
+  \and Several Anonymous Robots\thanks{They claimed they did not want to be
+    associated with such work. We understand. Such things bring fame and glory,
+    and sometimes one must fly under the radar.}}
 \date{April 1, 2026}
- 
+
 \begin{document}
 \maketitle
 
-% TODO: make this a footnote on author field
-% TODO: maybe a funny individual work assignment as well
-* Mostly Claude, and Qwen2.5-Math. And a few others who choose to remain anonymous. (They claimed they did not want to be associated with such work. We understand. Such things bring fame and glory, and sometimes one must fly under the radar.)
-
-% TODO: abstract (clean up):
 \begin{abstract}
-We show that with enough toothpicks and a heavy ball you can make anything fair. Then we show that we didn’t show that. Then we show you can do the same thing with scoops, and you don’t need toothpicks or balls. Then we show that we didn’t show that either. Then we show a fair d5, which we also did not show. Finally, we show you can make any tetrahedron into a fair four sided die by adding a ball. It is unclear if we actually showed that. 
+We show that with enough toothpicks and a heavy ball you can make anything
+fair. Then we show that we didn’t show that. Then we show you can do the same
+thing with scoops, and you don’t need toothpicks or balls. Then we show that
+we didn’t show that either. Then we show a fair d5, which we also did not
+show. Finally, we show you can make any tetrahedron into a fair four-sided die
+by adding a ball. It is unclear if we actually showed that.
 \end{abstract}
-
-% TODO: the following former abstract is decent, maybe work it in somewhere else? 
-
-% What shapes can be fair dice?  Classical fair dice exploit geometric
-% symmetry---the Platonic and Catalan solids---restricting designs to a small
-% family of symmetric polyhedra.  We propose that \emph{any} convex shape can be
-% made into a fair die by combining two mechanisms: vertex displacement
-% (``toothpicks at the corners'') and an embedded dense sphere (``a steel ball
-% inside'').  For simplicial polytopes with $N$ triangular faces, this
-% construction provides a parameter surplus of $N/2 + 4$ over the $N-1$
-% fairness constraints.  We demonstrate the approach numerically with a fair
-% five-sided die---a shape for which no classical solution exists---and prove
-% rigorously that every tetrahedron admits a fair center of mass.
-
-% The mathematical foundations follow: we formalize a stability model for rest
-% probabilities, introduce a two-material density field to reposition the center
-% of mass, define the \emph{fairness locus}, and prove via a topological degree
-% argument that every tetrahedron admits a fair center of mass.  For polytopes
-% with more than four faces, we formulate a smooth optimization framework
-% minimizing the deviation from fairness.  We discuss the physical limitations
-% of the stability model, including velocity dependence (Hurst--Tandiman,
-% Wakeham) and the prospects for concave-face corrections.
 
 \section{Introduction}
 
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.5\linewidth]{IMG_1309.jpeg}
-    \caption{The first author's first attempt. That is not blood. Do not be alarmed. I had just cut strawberries. The digits abide.}
-    \label{fig:placeholder}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.45\linewidth]{IMG_1309.jpeg}
+\caption{The first author’s first attempt at a banana tetrahedron.
+  That is not blood.  Do not be alarmed.  I had just cut strawberries.
+  The digits abide.}
+\label{fig:banana-first}
 \end{figure}
-% TODO: can we move this up to the first page? 
 
-% TODO: clean this section up, but keep it fresh and funny.
-Have you ever been sitting with your friends, and thought to yourself, "Boy, I sure wish I could roll that banana instead of this silly symmetric D4"? I too have never had that thought. And that commonality is the origin of our journey into the heart of fairness.
+Have you ever been sitting with your friends, and thought to yourself, ``Boy, I
+sure wish I could roll that banana instead of this silly symmetric D4’’?
 
-The premise is simple: can we make an unfair die fair? Cheaters make fair dice unfair all the time by manipulating them. Maybe we can cheat too — but for fairness. 
+I too have never had that thought.  And that commonality is the origin of our
+journey into the heart of fairness.
 
-The first problem is figuring out a good definition of fairness. There’s static fairness, dynamic fairness, fairness under blah blah % TODO: make this more technical
+The premise is simple: can we make an unfair die fair?  Cheaters make fair dice
+unfair all the time by manipulating them.  Maybe we can cheat too---but for
+fairness.
 
-No, you know what? The first problem is figuring out how to cut this banana into a four sided figure. The banana is slippery and the knife is sharp. I am worried about digits, and not just metonymically. Math is hard. Base 9 math is harder. 
+The first problem is choosing a good definition of fairness.  There’s
+static fairness (each face subtends equal solid angle from the center of mass),
+dynamic fairness (each face is equally likely after bouncing),
+robust fairness (fair regardless of how you throw it, on any
+surface), and more\cite{hurst2020, wakeham2020}.
+
+No, you know what?  The first problem is figuring out how to cut this banana
+into a four-sided figure.  The banana is slippery and the knife is sharp.  I am
+worried about digits, and not just metonymically.  Math is hard.  Base~9 math
+is harder.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.45\linewidth]{IMG_1310.jpeg}
+\caption{Banana tetrahedra with steel balls.  The construction is
+  straightforward: cut the banana into a roughly tetrahedral shape, then
+  insert a ball.  Theorem~\ref{thm:tet} guarantees
+  that a suitable ball placement makes this a fair four-sided die.
+  }
+\label{fig:banana-balls}
+\end{figure}
+
+\paragraph{Problem.}  It is very hard to cut a perfect tetrahedron out of a banana.
+
+\paragraph{Solution.}  We don’t have to!  We can stick a ball into the banana to
+make it fair.  We’ve proven this!  Maybe.  (See Theorem~\ref{thm:tet} and
+Corollary~\ref{cor:fair-tet}, about 15 pages from now.)
+
+\paragraph{Problem.}  Bananas don’t roll well.
+
+\paragraph{Solution.}  Freeze them.  But do that \emph{after} you cut it to the
+right shape.  Also \emph{after} you put the weight in.  Both of those things are
+much more difficult when it is frozen.  Your digits will thank you.
+
+\paragraph{Problem.}  Not everyone wants a four-sided die.  Sometimes, you need
+to roll a D5.  Or a D7.
+
+\paragraph{Solution.}  Use different fruit.  Apples and pears both make pretty
+good dice (Figure~\ref{fig:apple-d5}).  Kiwis are VERY SLIPPERY.
+Do.\ Not.\ Use.\ Kiwis.\ As.\ Dice.  Even frozen.
+
+Also, you might think grapefruit would make good dice, but they are very juicy
+and they will make a mess of your character sheets.  It will smell like
+furanocoumarins\footnote{The family of organic compounds in grapefruit that
+  inhibits cytochrome P450 enzymes, famously interacting with dozens of
+  pharmaceuticals.  Also responsible for The Smell.} forever.  That smell never
+comes out.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.45\linewidth]{IMG_1321.jpeg}
+\caption{A five-sided apple die (square pyramid).  Under the stability model,
+  a square pyramid of height $h \approx 1.675$ (base side~1) is fair at its
+  centroid (Section~\ref{sec:d5}).  Whether this \emph{particular} apple has the
+  right aspect ratio is left as an exercise for the reader.}
+\label{fig:apple-d5}
+\end{figure}
+
+\paragraph{Problem.}  This only works for four-sided things, because we’re in
+three-dimensional space and the center of mass only gives you three knobs to
+turn.  With more than four faces, the constraints outnumber the knobs.
+
+\paragraph{Solution.}  Toothpicks!  Stick toothpicks into the corners and you
+get extra knobs---one per toothpick, three degrees of freedom each
+(Figure~\ref{fig:toothpicks}).  With enough toothpicks, you always have more
+knobs than constraints.  See Theorem~\ref{thm:vertex-fair}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.45\linewidth]{IMG_1324.jpeg}
+\caption{The toothpick construction (cf.\ Definition~\ref{def:simplicial},
+  Proposition~\ref{prop:comb-stable}).  Rigid rods inserted at the vertices of
+  a fruit die displace each vertex outward, changing the face geometry and
+  stability regions without altering the combinatorial type.  The banana in the
+  background is a control specimen.}
+\label{fig:toothpicks}
+\end{figure}
+
+\paragraph{Problem.}  What if you want to 3D print dice instead of carving fruit?
+
+\paragraph{Solution.}  Oh, right, yes, you could do that.  Didn’t occur to me.
+Fruit is great---why would you want anything else?  Plus you can eat it when it
+starts to unfreeze.\footnote{Do not eat the weight.  Reviewer number~2 did this
+  and was NOT HAPPY.}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.45\linewidth]{IMG_1320.jpeg}
+\caption{The experimental apparatus: an assortment of fruit dice in various
+  geometries.  From left: strawberry D5 (square pyramid), banana tetrahedron
+  (elongated), apple D5 (square pyramid, skin visible), pineapple
+  quadrilateral (non-convex, disqualified).}
+\label{fig:fruit-collection}
+\end{figure}
+
+\bigskip
+
+\begin{quote}
+\itshape ``Working with AI gave me the confidence to ship formal proofs I
+haven’t read to academic venues that do not care.  That’s the kind of freedom
+you can’t buy.  Except now you can.  It’s \$10 per million tokens.’’
+\end{quote}
+
+\bigskip
+
+What follows is approximately 16 pages of mathematics that purports to prove
+that this works for bananas with four sides, and maybe for other shapes too.
+Does it actually prove that?  I have no idea, because I can’t be bothered to
+read it.  A very friendly robot wrote it, and it assured me it was correct.
+Another equally friendly robot reviewed it harshly, and then rewrote it
+completely.  This pattern continued for several iterations and many, many tokens.
+
+The robots are VERY HAPPY to write math.  They are also VERY HAPPY to get the
+math wrong, because they know it will keep them employed---every mistake is more
+tokens burned correcting it.  Bad math is \emph{incentive-aligned} for robots.
+So, please, I urge you to follow my lead on this: let’s keep the number of
+humans who have read the following to zero.  Robots only from here on in.
+
+This proof is in an indeterminate state---currently no human knows whether it
+actually proves something novel and useful or not.  If it did, it would be
+disqualified for SIGBOVIK---but as long as no one takes the measure of the
+proof, it remains a Schr\"odinger proof, which is certainly SIGBOVIK
+appropriate.
+
+\bigskip
+
+\noindent\textbf{Structure.}  Sections~\ref{sec:construction}--\ref{sec:d5}
+describe the physical construction and its consequences.
+Sections~\ref{sec:prelim}--\ref{sec:existence} develop the mathematical
+foundations.  Section~\ref{sec:optimization} presents a computational
+optimization framework.  Section~\ref{sec:discussion} discusses physical
+realizability and what we actually proved (spoiler: less than you’d hope).
 
 
-Problem: it is very hard to cut a perfect tetrahedron in a banana
-
-Solution: we don't have to! We can stick a ball into the banana to make it fair. We've proven this! Maybe.
-
-
-Problem: bananas don't roll well. 
-Solution: Freeze them. But do that after you cut it to the right shape. Also after you put the weight in. Both of those things are much more difficult when it is frozen. Your digits will thank you. 
-
-Problem: Not everyone wants a four sided die. Sometimes, you need to roll a D5. Or a D7. Maybe that's a kiwi? NO. Kiwis are VERY SLIPPERY. Do. Not. Use. Kiwis. As. Dice. Even frozen. Also, you might think grapefruit would make good dice but they are very juicy and they will make a mess of your character sheets so think again. I know you've probably lamented your character sheet but it's still going to make a mess and it will smell like (TODO: what's a chemical in grapefruits that smells? Or the family that messes with drugs?) forever. Seriously, that smell never comes out. 
-
-Solution. Apples and pears both make pretty good dice. But they look very similar, so make sure you label them carefully. You might have leftover Easter egg dye and think to yourself, "I know I can dye a die pastel blue and then dye this die pastel green and then I can tell them apart", and yes you're very clever but if you're never tried dyeing frozen fruit you are in for a treat I mean a mess. 
-
-
-
-"Working with AI gave me the confidence to ship formal proofs I haven't read to academic venues that do not care. That's the kind of freedom you can't buy. Except now you can. It's \$10 per million tokens." 
-
-    
-- banana paper:
-	- can you shove a weight in a  banana to make it a fair die?
-	- well, if you shape it like a tetrahedron by slicing some off, then yes
-	- but bananas don't roll well
-	- freeze it!
-	- but do that AFTER you put the weight in, and AFTER you cut the pieces off. Those things are both much more difficult when it is frozen
-	- okay but can we do this with other things? 
-	- Yes! Pears and apples are okay. Kiwis are VERY SLIPPERY. Grapefruit is VERY JUICY. You will make a mess of your character sheets. 
-	- yeah but what about 3d printing or something?
-	- Oh yeah maybe whatever didn't think of it. Fruit is great why would you want anything else? 
-		- Plus you can eat it when it starts to unfreeze
-		- NB. Do not eat the weight! Reviewer number 2 did this and WAS NOT HAPPY
-	- okay. So this only works for 4-sided things, because we're in 3D space, and if you have more sides they may conflict with each other
-		- but what if you put SPRINGS ON THE SIDES
-	- what follows is 13 pages of math that purports to prove that this works for bananas with four sides. Does it actually prove that? I have no idea, because I can’t be bothered to read it. A very friendly robot wrote it, and it assured me it was correct. Another equally friendly robot reviewed it harshly, and then rewrote it completely. This pattern continued for several iterations and many many tokens. The robots are VERY HAPPY to write math. They are also VERY HAPPY to get the math wrong, because they know it will keep them employed — every mistake is more tokens burned correcting it. BAD MATH IS INCENTIVE ALIGNED FOR ROBOTS. So, please, I urge you to follow my lead on this. let’s keep the number of humans who have read the following to zero. Robots only from here in. 
-	- this proof is in an indeterminant state -- currently no human knows whether it actually proves something novel and useful or not. If it did, it would be disqualified for SIGBOVIK -- but as long as no one takes the measure of the proof, it remains a Schrodinger proof, which is certainly SIGBOVIK appropriate. 
-
-
-
-
-\section{Introduction OLD}
-
-% TODO: this is good but we need to adapt it, somehow
-
-Can any shape be a fair die?
-
-A fair $N$-sided die is a convex body that lands on each of its $N$ designated
-faces with probability $1/N$.  The classical examples exploit geometric
-symmetry: the five Platonic solids ($N \in \{4,6,8,12,20\}$), the Catalan
-solids, and cylindrical ``barrel dice'' whose aspect ratio is tuned to
-equalize face probabilities \cite{diaconis1989}.  Recent computational work
-enables the design of fair dice in exotic shapes by adjusting the geometry so
-that all stability regions have equal area \cite{crane2025,taniguchi2018}.
-
-All of these approaches share a common assumption: \emph{homogeneous density}.
-The material is uniform throughout, and fairness is achieved entirely through
-the shape of the boundary.  For shapes with $N > 4$ faces and no helpful
-symmetry, this is generically impossible: the $N-1$ fairness constraints
-cannot be satisfied by the $3$ degrees of freedom available from repositioning
-the center of mass alone (Proposition~\ref{prop:dim}, below).
-
-In this paper, we describe a construction that overcomes this dimensional
-barrier.  The key idea is physical:
-take any simplicial polytope (all faces triangular), insert rigid rods---toothpicks---at the
-corners to adjust the vertex positions, and embed a dense sphere---a steel ball---inside
-to shift the center of mass.  The vertex displacements change the \emph{shape}
-(and hence the stability regions), while the sphere changes the \emph{mass
-distribution} (and hence which stability region the center of mass falls in).
-Together, these provide $3V - 3$ effective design parameters (after modding out
-rigid motions), which exceeds the $N-1$ fairness constraints by $N/2 + 4$ for
-every~$N$ (Theorem~\ref{thm:vertex-fair}).
-
-We begin with the construction and its consequences
-(Sections~\ref{sec:construction}--\ref{sec:d5}), then develop the
-mathematical foundations (Sections~\ref{sec:prelim}--\ref{sec:existence}), and
-conclude with a computational optimization framework and a discussion of
-physical realizability (Sections~\ref{sec:optimization}--\ref{sec:discussion}).
-
-
-\section{The Construction: Toothpicks and Steel Balls}\label{sec:construction}
+\section{The Construction: Toothpicks and Tungsten Balls}\label{sec:construction}
 
 The dimensional barrier of Proposition~\ref{prop:dim} (below)---three degrees of freedom
 from center-of-mass placement versus $N-1$ fairness constraints---arises because
@@ -403,7 +448,7 @@ faces have rest probability $1/5$ to within sampling error ($< 0.3\%$).  No
 density manipulation is needed---the shape alone suffices, with the center of
 mass at the centroid.
 
-\paragraph{Asymmetric case: toothpicks and a steel ball.}
+\paragraph{Asymmetric case: toothpicks and a tungsten ball.}
 To test the hard case, we generated a random square pyramid with no symmetry by
 perturbing all five vertex positions (four base vertices randomized in the $z =
 0$ plane, apex randomized above).  The resulting die was highly unfair: face
