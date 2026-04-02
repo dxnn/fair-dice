@@ -74,7 +74,7 @@ into a four-sided figure.  The banana is slippery and the knife is sharp.  I am
 worried about digits, and not just metonymically.  Math is hard.  Base~9 math
 is harder.
 
-\paragraph{Problem.}  It is very hard to cut a perfect tetrahedron out of a banana.
+\paragraph{Problem.}  It is very difficult to cut a perfect tetrahedron out of a banana.
 
 \paragraph{Solution.}  Do not try to cut the banana perfectly, that is impossible.
 Instead, only try to realize the truth: there are no perfect tetrahedrons.
@@ -101,7 +101,7 @@ Do.\ Not.\ Use.\ Kiwis.\ As.\ Dice.  Even frozen.
 
 Also, you might think grapefruit would make good dice, but they are very juicy
 and they will make a mess of your character sheets.
-I know you've probably lamented your character sheet
+I know you've probably laminated your character sheet
 but it's still going to make a mess and they will smell like furanocoumarins forever.
 Seriously, that smell never comes out.
 
@@ -162,7 +162,7 @@ phase space disconnects --- all the little ways physics makes life difficult.
 But you know what would fix all of that? Non-Newtonian toothpicks. 
 Given toothpicks that are bendy or stiff in proportion to the velocity, 
 and differently bendy in different directions, we could probably make some pretty great banana dice.
-And if not the would still be decent hors'doeurvs. 
+And if not they would still be decent hors d'oeuvres. 
 
 
 \paragraph{Problem.}  Everyone always talks about convex polyhedra but what if we made them concave? Like what if we scooped out some of the faces to change the centre of mess? Maybe we don't even need balls and toothpicks.
@@ -195,12 +195,10 @@ Plus you can eat it when it starts to unfreeze.\footnote{Do not eat the weight. 
 \includegraphics[width=0.45\linewidth]{IMG_1320.jpeg}
 \caption{The experimental apparatus: an assortment of fruit dice in various
   geometries.  Clockwise from left: strawberry D5 (square pyramid), pineapple D5 (triangular prism),
-  apple D5 (triangular prism, skin visible), and another pineapple D5s.
+  apple D5 (triangular prism, skin visible), and another pineapple D5.
   Triangular prisms are very common for pineapple, and very uncommon for apples. Coincidence?}
 \label{fig:fruit-collection}
 \end{figure}
-
-% TODO: add D7 apple photo
 
 
 \bigskip
@@ -241,7 +239,7 @@ describe the physical construction and its consequences.
 Sections~\ref{sec:prelim}--\ref{sec:existence} develop the mathematical
 foundations.  Section~\ref{sec:optimization} presents a computational
 optimization framework.  Section~\ref{sec:discussion} discusses physical
-realizability and what we actually proved (spoiler: less than you’d hope).
+realizability and what we actually proved.
 
 
 \section{The Construction: Toothpicks and Tungsten Balls}\label{sec:construction}
@@ -419,7 +417,7 @@ stiffness) can be tuned as a function of impact velocity---for instance via
 viscoelastic or shear-thickening coatings---then the energy dissipation at
 each face becomes a design variable.  For a die with $E$ edges, a
 velocity-dependent damping function $f_e(v)$ per edge provides $E$ functional
-degrees of freedom against $N - 1$ fairness constraints (one per velocity).
+degrees of freedom against $N - 1$ fairness constraints at each velocity.
 By Euler's formula the surplus is $V - 1 \geq 3$, matching the static
 analysis.
 
@@ -483,6 +481,13 @@ yields a fair $d5$.  Proposition~\ref{prop:dim} (below) explains why: five faces
 $4$ fairness constraints on $3$ center-of-mass degrees of freedom, an
 overdetermined system.  Vertex displacement provides the missing degrees of
 freedom.
+
+\begin{remark}
+The square pyramid is \emph{not} simplicial (its base is a quadrilateral),
+so Theorem~\ref{thm:vertex-fair} does not directly apply.  The d5
+construction here uses aspect ratio and center-of-mass placement alone,
+without vertex displacement.
+\end{remark}
 
 \paragraph{Symmetric case: the right aspect ratio.}
 A regular square pyramid with base side~$1$ has $C_{4v}$ symmetry, making the
@@ -844,7 +849,7 @@ so $p_i \to 1/2$ (Lemma~\ref{lem:boundary}).}
 Let $\mathbf{q}_i$ denote a point in the relative interior of face $F_i$. As
 $\mathbf{c} \to \mathbf{q}_i$ from the interior of $P$, the stability region
 $S_i(\mathbf{c})$ converges to the hemisphere $H_i = \{\mathbf{d} \in S^2 :
-\mathbf{d} \cdot \mathbf{n}_i > 0\}$ in the Hausdorff metric. Hence:
+\mathbf{d} \cdot \mathbf{n}_i > 0\}$ in measure (i.e., $|S_i(\mathbf{c}) \triangle H_i| \to 0$). Hence:
 \[
   p_i(\mathbf{c}) \to \frac{1}{2}.
 \]
@@ -873,7 +878,7 @@ belongs to $S_i(\mathbf{c})$.
 
 Conversely, any $\mathbf{d}$ with $\mathbf{n}_i \cdot \mathbf{d} \leq 0$
 cannot belong to $S_i(\mathbf{c})$, since $F_i$ does not face downward for such
-directions.  Thus $S_i(\mathbf{c}) \to H_i$ in the Hausdorff metric.
+directions.  Thus $S_i(\mathbf{c}) \to H_i$ in measure.
 The boundary great circle $\{\mathbf{d} : \mathbf{n}_i \cdot \mathbf{d} = 0\}$
 has measure zero, so $|H_i| = 2\pi$ and
 $p_i(\mathbf{c}) \to 2\pi / 4\pi = 1/2$.
@@ -886,7 +891,7 @@ For a tetrahedron $T$ with faces $F_1, F_2, F_3, F_4$ and opposite vertices $v_1
   p_2(\mathbf{c}) - \tfrac{1}{4},\;
   p_3(\mathbf{c}) - \tfrac{1}{4}\bigr).
 \]
-Then the continuous extension of $f$ to $\bar{T}$ satisfies $f(\mathbf{c}) \neq \mathbf{0}$ for all $\mathbf{c} \in \partial T$.
+Then for any sequence $\mathbf{c}_n \in \mathrm{int}(T)$ converging to a point in the relative interior of a face or in the relative interior of an edge of $T$, we have $\liminf_{n \to \infty} \|f(\mathbf{c}_n)\| > 0$.
 \end{lemma}
 
 \begin{proof}
@@ -898,28 +903,34 @@ near $F_i$, so $f(\mathbf{c}) \neq \mathbf{0}$ there.
 
 \emph{Case 2: Edges.} Consider an edge $e = F_i \cap F_j$ shared by faces $F_i$ and $F_j$, and let $\mathbf{q} \in \mathrm{relint}(e)$. As $\mathbf{c} \to \mathbf{q}$ from the interior, both $w_i(\mathbf{c}) \to 0^-$ and $w_j(\mathbf{c}) \to 0^-$ (since $\mathbf{c}$ approaches the supporting planes of both $F_i$ and $F_j$ simultaneously). For any non-adjacent face $F_k$ ($k \notin \{i,j\}$), the weight $w_k(\mathbf{c})$ remains bounded away from zero: $w_k(\mathbf{c}) \to w_k(\mathbf{q}) < 0$, since $\mathbf{q}$ lies on the edge, strictly interior to $P$'s convex hull and bounded away from the supporting plane of $F_k$.
 
-We use the height criterion (Remark~\ref{rem:power-diagram}; justified by Remark~\ref{rem:proj-height}). For any direction $\mathbf{d}$ with $\mathbf{n}_i \cdot \mathbf{d} > 0$, the height $h_i = w_i / (\mathbf{n}_i \cdot \mathbf{d}) \to 0^-$ as $w_i \to 0^-$.  Similarly $h_j \to 0^-$ when $\mathbf{n}_j \cdot \mathbf{d} > 0$. For any non-adjacent face $F_k$, $h_k = w_k / (\mathbf{n}_k \cdot \mathbf{d})$ remains bounded negative (since $w_k$ is bounded negative while $\mathbf{n}_k \cdot \mathbf{d}$ is bounded).  Therefore $h_i$ and $h_j$ are closer to zero than any $h_k$, so faces $F_i$ and $F_j$ win the height comparison for almost every $\mathbf{d}$.  The \emph{adjacent} faces dominate:
+We use the height criterion (Remark~\ref{rem:power-diagram}; justified by Remark~\ref{rem:proj-height}). For any direction $\mathbf{d}$ with $\mathbf{n}_i \cdot \mathbf{d} > 0$, the height $h_i = w_i / (\mathbf{n}_i \cdot \mathbf{d}) \to 0^-$ as $w_i \to 0^-$.  Similarly $h_j \to 0^-$ when $\mathbf{n}_j \cdot \mathbf{d} > 0$. For any non-adjacent face $F_k$, $h_k = w_k / (\mathbf{n}_k \cdot \mathbf{d})$ remains bounded negative (since $w_k$ is bounded negative while $\mathbf{n}_k \cdot \mathbf{d}$ is bounded).  Therefore $h_i$ and $h_j$ are closer to zero than any $h_k$, so faces $F_i$ and $F_j$ win the height comparison for every direction $\mathbf{d}$ where at least one of $\mathbf{n}_i \cdot \mathbf{d} > 0$ or $\mathbf{n}_j \cdot \mathbf{d} > 0$.  Let $\Omega_{ij} = |\{\mathbf{d} \in S^2 : \mathbf{n}_i \cdot \mathbf{d} \leq 0 \text{ and } \mathbf{n}_j \cdot \mathbf{d} \leq 0\}|$ be the solid angle of directions where neither face is downward-facing; this is positive but strictly less than $2\pi$ (since the dihedral angle of a tetrahedron is less than $\pi$).  The \emph{adjacent} faces dominate:
 \[
-  p_i(\mathbf{c}) + p_j(\mathbf{c}) \to 1.
+  p_i(\mathbf{c}) + p_j(\mathbf{c}) \to 1 - \frac{\Omega_{ij}}{4\pi} > \frac{1}{2}.
 \]
-Hence $\max(p_i(\mathbf{c}), p_j(\mathbf{c})) \geq 1/2 > 1/4$. Since $\{i,j\} \subset \{1,2,3,4\}$ and $|\{i,j\}| = 2$, at least one of $i, j$ is in $\{1,2,3\}$, giving a positive component of $f$. Thus $f(\mathbf{c}) \neq \mathbf{0}$.
+Hence $\max(p_i(\mathbf{c}), p_j(\mathbf{c})) > 1/4$. Since $\{i,j\} \subset \{1,2,3,4\}$ and $|\{i,j\}| = 2$, at least one of $i, j$ is in $\{1,2,3\}$, giving a positive component of $f$. Thus $f(\mathbf{c}) \neq \mathbf{0}$.
 
-\emph{Case 3: Vertices.} Consider a vertex $v_k$, which is the vertex opposite face $F_k$. The three faces meeting at $v_k$ are the faces $F_i$ with $i \neq k$. As $\mathbf{c} \to v_k$ from the interior, for each face $F_i$ meeting at $v_k$ we have $w_i(\mathbf{c}) \to 0^-$ (since $v_k$ lies on the supporting plane of each such $F_i$). Meanwhile, the opposite face $F_k$ has $w_k(\mathbf{c}) \to w_k(v_k) < 0$, bounded away from zero (since $v_k$ is the vertex farthest from the supporting plane of $F_k$).
+\emph{Case 3: Vertices.} The vertex case is more delicate; see
+Remark~\ref{rem:vertex-gap}.
 
-By the height criterion: for any direction $\mathbf{d}$ with $\mathbf{n}_i \cdot \mathbf{d} > 0$, the heights $h_i \to 0^-$ for each face $F_i$ meeting at $v_k$, while $h_k$ remains bounded negative. The three faces adjacent to $v_k$ dominate:
-\[
-  \sum_{i \neq k} p_i(\mathbf{c}) \to 1, \qquad p_k(\mathbf{c}) \to 0.
-\]
-
-We consider two sub-cases.
-\begin{itemize}
-  \item If $k \in \{1,2,3\}$: then $p_k(\mathbf{c}) \to 0$, so $f_k(\mathbf{c}) = p_k(\mathbf{c}) - 1/4 \to -1/4 \neq 0$, hence $f(\mathbf{c}) \neq \mathbf{0}$.
-  \item If $k = 4$: then the three faces meeting at $v_4$ are $F_1, F_2, F_3$, with $p_1 + p_2 + p_3 \to 1$. If all three equaled $1/4$, their sum would be $3/4 \neq 1$, a contradiction. So at least one $p_i \neq 1/4$, hence $f(\mathbf{c}) \neq \mathbf{0}$.
-\end{itemize}
-In either case $f(\mathbf{c}) \neq \mathbf{0}$.
-
-In all cases, $f(\mathbf{c}) \neq \mathbf{0}$ on $\partial T$.
+In Cases 1 and 2, $\liminf \|f(\mathbf{c}_n)\| > 0$ for sequences converging to face or edge interiors.
 \end{proof}
+
+\begin{remark}[Vertex gap]\label{rem:vertex-gap}
+The nonvanishing claim does not extend to vertices. As $\mathbf{c} \to v_k$
+(the vertex opposite face $F_k$), the faces meeting at $v_k$ dominate for most
+directions, but $F_k$ retains the directions in the ``exclusive cone''
+$E_k = \{\mathbf{d} : \mathbf{n}_k \cdot \mathbf{d} > 0,\;
+\mathbf{n}_i \cdot \mathbf{d} \leq 0 \;\forall\, i \neq k\}$, which has
+positive solid angle.  For the regular tetrahedron, $|E_k| = \pi$ (by the
+normal-sum relation $\mathbf{n}_k = -\sum_{i \neq k} \mathbf{n}_i$ and the
+spherical excess formula), giving $p_k \to 1/4$ and $f \to \mathbf{0}$ at all
+four vertices.  The proof of Theorem~\ref{thm:tet} therefore requires either a
+separate argument at vertices (showing $f$ does not \emph{equal} zero in a
+punctured neighborhood of each vertex) or a modified topological argument that
+avoids the boundary entirely.  We leave the vertex case as a gap; an
+exhaustion argument on shrinking subdomains $T_\delta$ would close it if the
+degree can be shown to stabilize.
+\end{remark}
 
 \section{Two-Material Density Distributions}\label{sec:two-material}
 
@@ -935,7 +946,7 @@ partitioned into two measurable regions $\Sigma_H$ and $\Sigma_L = P \setminus
   |\Sigma_L|},
 \end{equation}
 where $|\cdot|$ denotes volume. Define the density ratio $r = \rho_H / \rho_L >
-1$ and the volume of the polytope $V = |P|$. Setting $\alpha = |\Sigma_H| / V
+1$ and the volume of the polytope $V_P = |P|$. Setting $\alpha = |\Sigma_H| / V_P
 \in (0,1)$ and letting $\bar{\mathbf{x}}_H$ and $\bar{\mathbf{x}}_L$ denote the
 centroids of $\Sigma_H$ and $\Sigma_L$ respectively:
 \begin{equation}\label{eq:com2}
@@ -954,7 +965,7 @@ $\|\mathbf{c} - \mathbf{c}^*\| < \delta$.
 \end{theorem}
 
 \begin{proof}
-Since $\mathbf{c}^* \in \mathrm{int}(P)$, there exists $\varepsilon > 0$ such that $B_\varepsilon(\mathbf{c}^*) \subset P$. Set $\Sigma_H = B_\varepsilon(\mathbf{c}^*)$, so $\bar{\mathbf{x}}_H = \mathbf{c}^*$ (centroid of a ball centered at $\mathbf{c}^*$), and let $\bar{\mathbf{x}}_L$ be the centroid of $\Sigma_L = P \setminus \overline{\Sigma_H}$. Let $\alpha = |B_\varepsilon(\mathbf{c}^*)| / V > 0$. From equation~\eqref{eq:com2}:
+Since $\mathbf{c}^* \in \mathrm{int}(P)$, there exists $\varepsilon > 0$ such that $B_\varepsilon(\mathbf{c}^*) \subset P$. Set $\Sigma_H = B_\varepsilon(\mathbf{c}^*)$, so $\bar{\mathbf{x}}_H = \mathbf{c}^*$ (centroid of a ball centered at $\mathbf{c}^*$), and let $\bar{\mathbf{x}}_L$ be the centroid of $\Sigma_L = P \setminus \overline{\Sigma_H}$. Let $\alpha = |B_\varepsilon(\mathbf{c}^*)| / V_P > 0$. From equation~\eqref{eq:com2}:
 \[
   \mathbf{c}(r) - \mathbf{c}^* = \frac{(1-\alpha)(\bar{\mathbf{x}}_L - \mathbf{c}^*)}{r\alpha + (1-\alpha)}.
 \]
@@ -1047,7 +1058,7 @@ Let $\mathbf{n} \in S^2$ be the normal to the cutting hyperplane and let $t \in 
 \]
 is continuous and has four parameters (two for $\mathbf{n} \in S^2$, one for $t$, one for $r$) mapping to $\mathbb{R}^3$. At $r = 1$, $\mathbf{c} = \bar{\mathbf{x}}_P$ regardless of $(\mathbf{n}, t)$. As $r \to \infty$, $\mathbf{c} \to \bar{\mathbf{x}}_H(\mathbf{n}, t)$, the centroid of the cap $\Sigma_H(\mathbf{n}, t)$. The map $(\mathbf{n}, t) \mapsto \bar{\mathbf{x}}_H(\mathbf{n}, t)$ is continuous and, as $(\mathbf{n}, t)$ ranges over all valid cutting planes that produce non-empty caps, $\bar{\mathbf{x}}_H$ sweeps over a neighborhood of every interior point of $P$ (since for any $\mathbf{c}^* \in \mathrm{int}(P)$, one can choose a thin cap whose centroid is near $\mathbf{c}^*$). In particular, by Theorem~\ref{thm:reach}, for any $\delta > 0$ and sufficiently large $r$, there exists a choice of $(\mathbf{n}, t)$ with $\|\mathbf{c}(\mathbf{n}, t, r) - \mathbf{c}^*\| < \delta$.
 
-To obtain exact equality generically, observe that for large $r$ the image of $\Psi_r$ contains a neighborhood of every interior point (since $\Psi_r$ approximates the cap-centroid map). By Sard's theorem, almost every point in the image of $\Psi_r$ is a regular value, and every regular value in the image has a nonempty preimage by definition. Therefore, for almost every $\mathbf{c}^* \in \mathrm{int}(P)$, there exist parameters $(\mathbf{n}, t, r)$ achieving $\mathbf{c}(\mathbf{n}, t, r) = \mathbf{c}^*$ exactly.
+To obtain exact equality generically, observe that for large $r$ the image of $\Psi_r$ contains a neighborhood of every interior point (this requires verifying that the cap-centroid map is a submersion, which we omit; the statement is not needed for the main results, see Remark~\ref{rem:approx-suffices}). By Sard's theorem, almost every point in the image of $\Psi_r$ is a regular value, and every regular value in the image has a nonempty preimage by definition. Therefore, for almost every $\mathbf{c}^* \in \mathrm{int}(P)$, there exist parameters $(\mathbf{n}, t, r)$ achieving $\mathbf{c}(\mathbf{n}, t, r) = \mathbf{c}^*$ exactly.
 \end{proof}
 
 \begin{remark}
@@ -1270,7 +1281,7 @@ v_4$ (vertex $v_i$ is opposite face $F_i$). Define:
 We must show $f^{-1}(\mathbf{0}) \neq \varnothing$. We use a topological degree argument.
 
 \emph{Step 1: Verify $f \neq 0$ on the boundary of $T$.}
-By Lemma~\ref{lem:nonvanish-boundary}, $f(\mathbf{c}) \neq \mathbf{0}$ for all $\mathbf{c} \in \partial T$.
+By Lemma~\ref{lem:nonvanish-boundary}, $f$ is nonvanishing near the face interiors and edge interiors of $\partial T$ (see Remark~\ref{rem:vertex-gap} for the vertex case).
 
 \emph{Step 2: Regular tetrahedron and Jacobian nonsingularity.}
 Consider a regular tetrahedron $T_0$ with vertices at:
@@ -1334,9 +1345,9 @@ Now define $g_t : T_0 \to \mathbb{R}^3$ by:
 \]
 where $f_t: \mathrm{int}(T_t) \to \mathbb{R}^3$ is the map $f_t(\mathbf{c}) = (p_1^{(t)}(\mathbf{c}) - 1/4, \, p_2^{(t)}(\mathbf{c}) - 1/4, \, p_3^{(t)}(\mathbf{c}) - 1/4)$ defined using the probability functions of the tetrahedron $T_t$. Then $g_t$ is a continuous homotopy on the \emph{fixed} domain $T_0$.
 
-At $t = 0$: $g_0 = f_0$ has a zero at $\mathbf{0}$ with nonsingular Jacobian $Dg_0(\mathbf{0}) = Df_0(\mathbf{0})$. Moreover, the centroid is the unique zero of $f_0$ in $\mathrm{int}(T_0)$: any zero $\mathbf{c}'$ would satisfy $f_0(g \cdot \mathbf{c}') = \mathbf{0}$ for every $g \in T_d$ (since $T_d$ permutes faces), and by the nonsingularity of $Df_0$ the zeros are isolated, so the $T_d$-orbit of $\mathbf{c}'$ is a single point; the only fixed point of $T_d$ in $\mathrm{int}(T_0)$ is the centroid. Since $\mathbf{0}$ is the unique zero with nonsingular Jacobian, $\deg(g_0, T_0, \mathbf{0}) = \pm 1 \neq 0$.
+At $t = 0$: $g_0 = f_0$ has a zero at $\mathbf{0}$ with nonsingular Jacobian $Dg_0(\mathbf{0}) = Df_0(\mathbf{0})$. Moreover, $\deg(g_0, T_0, \mathbf{0}) = \pm 1$.  To see this, note that any zero $\mathbf{c}'$ of $f_0$ generates a $T_d$-orbit of zeros (since $T_d$ permutes faces and hence maps zeros to zeros).  For a non-fixed zero $\mathbf{c}' \neq \mathbf{0}$, the orbit contains elements related by both proper and improper rotations; the improper rotations reverse the orientation of $\mathbb{R}^3$, so the Jacobian signs at paired orbit elements cancel.  Thus non-fixed orbits contribute $0$ to the total degree, and the degree equals the contribution from the centroid alone, which is $\mathrm{sign}(\det Df_0(\mathbf{0})) = \pm 1$.
 
-For all $t \in [0,1]$: if $\mathbf{x} \in \partial T_0$, then $\phi_t(\mathbf{x}) \in \partial T_t$, so by Lemma~\ref{lem:nonvanish-boundary} applied to $T_t$, we have $f_t(\phi_t(\mathbf{x})) = g_t(\mathbf{x}) \neq \mathbf{0}$. Thus no zeros of $g_t$ lie on $\partial T_0$ for any $t$.
+For all $t \in [0,1]$: if $\mathbf{x} \in \partial T_0$, then $\phi_t(\mathbf{x}) \in \partial T_t$, so by Lemma~\ref{lem:nonvanish-boundary} applied to $T_t$, $g_t(\mathbf{x}) \neq \mathbf{0}$ for $\mathbf{x}$ mapping to face or edge interiors. The vertex case (Remark~\ref{rem:vertex-gap}) remains a gap in this proof.
 
 By the homotopy invariance of the Brouwer degree (on the fixed domain $T_0$ with no boundary zeros):
 \[
