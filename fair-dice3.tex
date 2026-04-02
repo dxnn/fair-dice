@@ -60,7 +60,7 @@ I too have never had that thought.  And that commonality is the origin of our
 journey into the heart of fairness.
 
 The premise is simple: can we make an unfair die fair?  Cheaters make fair dice
-unfair all the time by manipulating them.  Maybe we can cheat too---but for
+unfair all the time by manipulating them.  Maybe we can cheat too --- but for
 fairness.
 
 The first problem is choosing a good definition of fairness.  There’s
@@ -76,41 +76,49 @@ is harder.
 
 \paragraph{Problem.}  It is very hard to cut a perfect tetrahedron out of a banana.
 
-\paragraph{Solution.}  Do not try to cut the banana perfectly, that is impossible. 
-Instead, only try to realize the truth: there are no perfect tetrahedrons. 
+\paragraph{Solution.}  Do not try to cut the banana perfectly, that is impossible.
+Instead, only try to realize the truth: there are no perfect tetrahedrons.
 Then you'll see that it is not the banana that is unfair, it is all dice.
 
-But that's okay, because we can make them fair by sticking a tungsten ball in them. 
-I mean, that might be really difficult with regular dice, but that's the advantage 
-of using bananas instead. See Theorem~\ref{thm:tet} 
-for details on exactly where to stick it\footnote{Actually, Theorem~\ref{thm:tet} is an existence 
+But that's okay, because we can make them fair by sticking a tungsten ball in them.
+I mean, that might be really difficult with regular dice, but that's the advantage
+of using bananas instead. See Theorem~\ref{thm:tet}
+for details on exactly where to stick it\footnote{Actually, Theorem~\ref{thm:tet} is an existence
 proof, so it cannot help you determine where to stick it. Run the optimizer first,
-bananas get really messy if you have to move the insert.}. 
+bananas get really messy if you have to move the insert.}.
 
 \paragraph{Problem.}  Bananas don’t roll well.
 
-\paragraph{Solution.}  This one is easy: freeze them.  But make sure you do that 
-after you cut it to the right shape.  Also, wait until after you put the weight in.  
+\paragraph{Solution.}  This one is easy: freeze them.  But make sure you do that
+after you cut it to the right shape.  Also, wait until after you put the weight in.
 Both of those things are \emph{much} more difficult when it is frozen.  Your digits will thank you.
 
 \paragraph{Problem.}  Not everyone wants a four-sided die.  Sometimes, you need
 to roll a D5.  Or even a D7.
 
 \paragraph{Solution.}  Use different fruit. Maybe a kiwi? NO. Kiwis are VERY SLIPPERY.
-Do.\ Not.\ Use.\ Kiwis.\ As.\ Dice.  Even frozen. 
+Do.\ Not.\ Use.\ Kiwis.\ As.\ Dice.  Even frozen.
 
 Also, you might think grapefruit would make good dice, but they are very juicy
-and they will make a mess of your character sheets. 
-I know you've probably lamented your character sheet 
+and they will make a mess of your character sheets.
+I know you've probably lamented your character sheet
 but it's still going to make a mess and they will smell like furanocoumarins forever.
-Seriously, that smell never comes out. 
+Seriously, that smell never comes out.
 
-Apples and pears, on the other hand, both make pretty good dice (Figure~\ref{fig:apple-d5}). % TODO: replace apple-d5
-But they look very similar, so make sure you label them carefully. 
-You might have leftover Easter egg dye and think to yourself, 
-"I know I can dye a die pastel blue and then dye this die pastel green and then I can tell them apart", 
-and yes you're very clever but if you're never tried dyeing frozen fruit you are in for a treat I mean a mess. 
+Apples and pears, on the other hand, both make pretty good dice (Figure~\ref{fig:apple-d7}).
+But they look very similar, so make sure you label them carefully.
+You might have leftover Easter egg dye and think to yourself,
+``I know I can dye a die pastel blue and then dye this die pastel green and then I can tell them apart'',
+and yes you're very clever but if you're never tried dyeing frozen fruit you are in for a treat I mean a mess.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.45\linewidth]{IMG_1321.jpeg}
+\caption{A seven-sided apple die (pentagonal prism).  Seven faces require
+  toothpicks: the center of mass provides only three degrees of freedom,
+  but a D7 needs six constraints satisfied simultaneously.}
+\label{fig:apple-d7}
+\end{figure}
 
 \begin{figure}[t]
 \centering
@@ -130,17 +138,39 @@ and yes you're very clever but if you're never tried dyeing frozen fruit you are
   a square pyramid of height $h \approx 1.675$ (base side~1) is fair at its
   centroid (Section~\ref{sec:d5}).  Whether this \emph{particular} strawberry has the
   right aspect ratio is left as an exercise for the reader.}
-\label{fig:apple-d5}
+\label{fig:strawberry-d5}
 \end{figure}
 
 \paragraph{Problem.}  This only works for four-sided things, because we’re in
 three-dimensional space and the center of mass only gives you three knobs to
 turn.  With more than four faces, the constraints outnumber the knobs.
 
-\paragraph{Solution.}  Toothpicks!  Stick toothpicks into the corners and you
-get extra knobs---one per toothpick, three degrees of freedom each
+\paragraph{Solution.}  Hmmm, yes, that's a very good point. If only we had some
+way to slightly perturb the shape, so that the centre of mass wasn't the only 
+knob we could turn. Hey, you know what goes really well with small oddly shaped pieces of fruit?
+Toothpicks. 
+Stick toothpicks into the corners and you
+get extra three knobs each
 (Figure~\ref{fig:toothpicks}).  With enough toothpicks, you always have more
 knobs than constraints.  See Theorem~\ref{thm:vertex-fair}.
+
+
+\paragraph{Problem.}  Well sure that's fine for static fairness, but when things roll the shape really matters, like maybe different faces come up more often at different speeds, or on different surfaces, stuff like that.
+
+\paragraph{Solution.}  Okay, yes, but that's just because of angular momentum, asymmetric flip barriers, 
+phase space disconnects --- all the little ways physics makes life difficult. 
+But you know what would fix all of that? Non-Newtonian toothpicks. 
+Given toothpicks that are bendy or stiff in proportion to the velocity, 
+and differently bendy in different directions, we could probably make some pretty great banana dice.
+And if not the would still be decent hors'doeurvs. 
+
+
+\paragraph{Problem.}  Everyone always talks about convex polyhedra but what if we made them concave? Like what if we scooped out some of the faces to change the centre of mess? Maybe we don't even need balls and toothpicks.
+
+\paragraph{Solution.}  That's actually a really good idea. And no one has proven that that can't work, 
+so that's almost like a proof that it can. 
+
+
 
 \begin{figure}[t]
 \centering
@@ -155,7 +185,7 @@ knobs than constraints.  See Theorem~\ref{thm:vertex-fair}.
 
 \paragraph{Problem.}  Couldn't you just 3D print dice instead of carving fruit?
 
-\paragraph{Solution.}  Oh yeah maybe whatever didn't think of it. 
+\paragraph{Solution.}  Oh yeah maybe whatever didn't think of it.
 Fruit is great why would you want anything else?
 Plus you can eat it when it starts to unfreeze.\footnote{Do not eat the weight.  Reviewer number~2 did this
   and was NOT HAPPY.}
@@ -164,8 +194,8 @@ Plus you can eat it when it starts to unfreeze.\footnote{Do not eat the weight. 
 \centering
 \includegraphics[width=0.45\linewidth]{IMG_1320.jpeg}
 \caption{The experimental apparatus: an assortment of fruit dice in various
-  geometries.  Clockwise from left: strawberry D5 (square pyramid), pineapple D5 (triangular prism), 
-  apple D5 (triangular prism, skin visible), and another pineapple D5s. 
+  geometries.  Clockwise from left: strawberry D5 (square pyramid), pineapple D5 (triangular prism),
+  apple D5 (triangular prism, skin visible), and another pineapple D5s.
   Triangular prisms are very common for pineapple, and very uncommon for apples. Coincidence?}
 \label{fig:fruit-collection}
 \end{figure}
@@ -196,9 +226,9 @@ tokens burned correcting it.  Bad math is \emph{incentive-aligned} for robots.
 
 Hence this proof is in an indeterminate state: currently no human knows whether it
 actually proves something novel and useful.  If it did, then it would be
-disqualified for SIGBOVIK --- but as long as no one takes the measure it, 
+disqualified for SIGBOVIK --- but as long as no one takes the measure of it,
 then it remains a Schr\"odinger proof, which is certainly SIGBOVIK
-appropriate. 
+appropriate.
 
 So, please, I urge you to follow my lead on this: let’s keep the number of
 humans who have read the following to zero.  Robots only from here on in.
