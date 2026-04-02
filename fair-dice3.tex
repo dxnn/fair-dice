@@ -919,13 +919,16 @@ then $f_i > 0$ directly.  If $i = 4$, then $p_4 \to 1/2$ forces
 $p_1 + p_2 + p_3 \to 1/2 < 3/4$, so $\min(p_1, p_2, p_3) < 1/4$ and some $f_j < 0$.
 In either case $f(\mathbf{c}) \neq \mathbf{0}$.
 
-\emph{Case 2: Edges.} Consider an edge $e = F_i \cap F_j$ shared by faces $F_i$ and $F_j$, and let $\mathbf{q} \in \mathrm{relint}(e)$. As $\mathbf{c} \to \mathbf{q}$ from the interior, both $w_i(\mathbf{c}) \to 0^-$ and $w_j(\mathbf{c}) \to 0^-$ (since $\mathbf{c}$ approaches the supporting planes of both $F_i$ and $F_j$ simultaneously). For any non-adjacent face $F_k$ ($k \notin \{i,j\}$), the weight $w_k(\mathbf{c})$ remains bounded away from zero: $w_k(\mathbf{c}) \to w_k(\mathbf{q}) < 0$, since $\mathbf{q}$ lies on the edge, strictly interior to $P$'s convex hull and bounded away from the supporting plane of $F_k$.
+\emph{Case 2: Edges.} Consider an edge $e = F_i \cap F_j$ shared by faces $F_i$ and $F_j$, and let $\mathbf{q} \in \mathrm{relint}(e)$. As $\mathbf{c} \to \mathbf{q}$ from the interior, both $w_i(\mathbf{c}) \to 0^-$ and $w_j(\mathbf{c}) \to 0^-$ (since $\mathbf{c}$ approaches the supporting planes of both $F_i$ and $F_j$ simultaneously). For any non-adjacent face $F_k$ ($k \notin \{i,j\}$), the weight $w_k(\mathbf{c})$ remains bounded away from zero: $w_k(\mathbf{c}) \to w_k(\mathbf{q}) < 0$, since $\mathbf{q}$ lies on edge $e = F_i \cap F_j$, which does not lie on the supporting plane of $F_k$ (for a non-degenerate tetrahedron, no edge lies on a non-adjacent face's supporting plane).
 
 We use the height criterion (Remark~\ref{rem:power-diagram}; justified by Remark~\ref{rem:proj-height}). For any direction $\mathbf{d}$ with $\mathbf{n}_i \cdot \mathbf{d} > 0$, the height $h_i = w_i / (\mathbf{n}_i \cdot \mathbf{d}) \to 0^-$ as $w_i \to 0^-$.  Similarly $h_j \to 0^-$ when $\mathbf{n}_j \cdot \mathbf{d} > 0$. For any non-adjacent face $F_k$, $h_k = w_k / (\mathbf{n}_k \cdot \mathbf{d})$ remains bounded negative (since $w_k$ is bounded negative while $\mathbf{n}_k \cdot \mathbf{d}$ is bounded).  Therefore $h_i$ and $h_j$ are closer to zero than any $h_k$, so faces $F_i$ and $F_j$ win the height comparison for every direction $\mathbf{d}$ where at least one of $\mathbf{n}_i \cdot \mathbf{d} > 0$ or $\mathbf{n}_j \cdot \mathbf{d} > 0$.  Let $\Omega_{ij} = |\{\mathbf{d} \in S^2 : \mathbf{n}_i \cdot \mathbf{d} \leq 0 \text{ and } \mathbf{n}_j \cdot \mathbf{d} \leq 0\}|$ be the solid angle of directions where neither face is downward-facing; this is positive but strictly less than $2\pi$ (since the dihedral angle of a tetrahedron is less than $\pi$).  The \emph{adjacent} faces dominate:
 \[
   p_i(\mathbf{c}) + p_j(\mathbf{c}) \to 1 - \frac{\Omega_{ij}}{4\pi} > \frac{1}{2}.
 \]
-Hence $\max(p_i(\mathbf{c}), p_j(\mathbf{c})) > 1/4$. Since $\{i,j\} \subset \{1,2,3,4\}$ and $|\{i,j\}| = 2$, at least one of $i, j$ is in $\{1,2,3\}$, giving a positive component of $f$. Thus $f(\mathbf{c}) \neq \mathbf{0}$.
+Hence $p_i + p_j > 1/2$.  If some $p_m > 1/4$ with $m \in \{1,2,3\}$, then $f_m > 0$.
+Otherwise $p_1, p_2, p_3 \leq 1/4$, forcing $p_4 \geq 1/2 > 1/4$ and
+$p_1 + p_2 + p_3 \leq 1/2 < 3/4$, so some $p_k < 1/4$ with $k \in \{1,2,3\}$,
+giving $f_k < 0$.  In either case $f(\mathbf{c}) \neq \mathbf{0}$.
 
 \emph{Case 3: Vertices.} Let $v_k$ be a vertex of $T$, opposite face $F_k$.
 The three faces $F_i$ ($i \neq k$) meet at $v_k$, so $v_k$ lies on each of
@@ -945,7 +948,7 @@ $\mathbf{d}$.  The only directions where $F_k$ can win are the
 \]
 the set of directions where $F_k$ is the only downward-facing face.  This is a
 spherical triangle with solid angle $|E_k| \in (0, 2\pi)$ (bounded away from
-zero and from $4\pi$ for any non-degenerate tetrahedron, since the four outward
+zero for any non-degenerate tetrahedron, since the four outward
 normals are in general position).  In the limit:
 \begin{equation}\label{eq:vertex-limit}
   p_k(\mathbf{c}) \;\longrightarrow\; \frac{|E_k|}{4\pi}, \qquad
@@ -955,12 +958,11 @@ normals are in general position).  In the limit:
 We now show $\|f\|$ stays bounded away from zero.  We treat two sub-cases depending on
 $|E_k|$ relative to $\pi$.
 
-\emph{Sub-case $|E_k| \neq \pi$:} If $|E_k| < \pi$, then $\sum_{i \neq k} p_i > 3/4$, so
-$\max_{i \neq k} p_i > 1/4$, and at least one face $F_j$ with $j \in \{1,2,3\}$ has
-$p_j > 1/4$ (since at most one of $\{i \neq k\}$ can be face~$4$), giving $f_j > 0$.
-If $|E_k| > \pi$, then $\sum_{i \neq k} p_i < 3/4$; since there are three faces summing to
-less than $3/4$, at least one $p_i < 1/4$, and at least one such $i$ lies in $\{1,2,3\}$,
-giving $f_i < 0$.
+\emph{Sub-case $|E_k| \neq \pi$:} We have $p_k \to |E_k|/(4\pi) \neq 1/4$.
+If $k \in \{1,2,3\}$, then $f_k = p_k - 1/4 \neq 0$ directly.
+If $k = 4$, then $p_4 \neq 1/4$, so $p_1 + p_2 + p_3 = 1 - p_4 \neq 3/4$;
+by the pigeonhole principle, some $p_j \neq 1/4$ with $j \in \{1,2,3\}$,
+giving $f_j \neq 0$.
 
 \emph{Sub-case $|E_k| = \pi$:} If $k \in \{1,2,3\}$, then $f_k = p_k - 1/4 \to 0$.
 However, the three adjacent faces (including $F_4$) share directions in the
@@ -1119,52 +1121,12 @@ to any target $\mathbf{c}^*$ by increasing the density ratio~$r$
 \label{fig:tetrahedron-com}
 \end{figure}
 
-\begin{theorem}[Generic exact reachability]\label{thm:exact-reach}
-For any convex polytope $P$, the set of exactly reachable centers of mass
-\[
-  \mathcal{R}(P) = \bigl\{\mathbf{c} \in \mathrm{int}(P) :
-  \text{there exist } r > 1 \text{ and a measurable partition }
-  (\Sigma_H, \Sigma_L) \text{ with }
-  \mathbf{c}(\Sigma_H) = \mathbf{c}\bigr\}
-\]
-is dense in $\mathrm{int}(P)$.  More precisely, for almost every
-$\mathbf{c}^* \in \mathrm{int}(P)$ (in the sense of Lebesgue measure), there
-exists a density ratio $r^* > 1$ and a measurable two-material partition
-$(\Sigma_H, \Sigma_L)$ with density ratio $r^*$ whose center of mass equals
-$\mathbf{c}^*$ exactly.
-\end{theorem}
-
-\begin{proof}
-Let $\bar{\mathbf{x}}_P$ denote the centroid of $P$. If $\mathbf{c}^* = \bar{\mathbf{x}}_P$, the uniform partition $\Sigma_H = P$ (or any $r$ with $\Sigma_H = \varnothing$) achieves $\mathbf{c} = \bar{\mathbf{x}}_P$; more precisely, any $r$ with $\alpha = 0$ or $\alpha = 1$ gives $\mathbf{c} = \bar{\mathbf{x}}_P$. So assume $\mathbf{c}^* \neq \bar{\mathbf{x}}_P$.
-
-Let $\mathbf{n} \in S^2$ be the normal to the cutting hyperplane and let $t \in \mathbb{R}$ be the offset, so that $\Sigma_H(\mathbf{n}, t) = \{\mathbf{x} \in P : \mathbf{x} \cdot \mathbf{n} \geq t\}$. The map
-\[
-  \Psi: (\mathbf{n}, t, r) \mapsto \mathbf{c}(\mathbf{n}, t, r)
-\]
-is continuous and has four parameters (two for $\mathbf{n} \in S^2$, one for $t$, one for $r$) mapping to $\mathbb{R}^3$. At $r = 1$, $\mathbf{c} = \bar{\mathbf{x}}_P$ regardless of $(\mathbf{n}, t)$. As $r \to \infty$, $\mathbf{c} \to \bar{\mathbf{x}}_H(\mathbf{n}, t)$, the centroid of the cap $\Sigma_H(\mathbf{n}, t)$. The map $(\mathbf{n}, t) \mapsto \bar{\mathbf{x}}_H(\mathbf{n}, t)$ is continuous and, as $(\mathbf{n}, t)$ ranges over all valid cutting planes that produce non-empty caps, $\bar{\mathbf{x}}_H$ sweeps over a neighborhood of every interior point of $P$ (since for any $\mathbf{c}^* \in \mathrm{int}(P)$, one can choose a thin cap whose centroid is near $\mathbf{c}^*$). In particular, by Theorem~\ref{thm:reach}, for any $\delta > 0$ and sufficiently large $r$, there exists a choice of $(\mathbf{n}, t)$ with $\|\mathbf{c}(\mathbf{n}, t, r) - \mathbf{c}^*\| < \delta$.
-
-To obtain exact equality generically, observe that for large $r$ the image of $\Psi_r$ contains a neighborhood of every interior point (this requires verifying that the cap-centroid map is a submersion, which we omit; the statement is not needed for the main results, see Remark~\ref{rem:approx-suffices}). By Sard's theorem, almost every point in the image of $\Psi_r$ is a regular value, and every regular value in the image has a nonempty preimage by definition. Therefore, for almost every $\mathbf{c}^* \in \mathrm{int}(P)$, there exist parameters $(\mathbf{n}, t, r)$ achieving $\mathbf{c}(\mathbf{n}, t, r) = \mathbf{c}^*$ exactly.
-\end{proof}
-
 \begin{remark}
 Theorem~\ref{thm:reach} shows that the density ratio $r$ controls the
 ``reachable set'' of centers of mass. For $r = 1$ (uniform density), only the
 centroid $\bar{\mathbf{x}}_P$ is achievable. As $r \to \infty$, the entire
 interior becomes reachable. In practice, a resin/tungsten combination gives $r
 \approx 16$, which suffices for substantial displacement of the center of mass.
-\end{remark}
-
-\begin{remark}\label{rem:approx-suffices}
-For the application to fair dice, approximate reachability
-(Theorem~\ref{thm:reach}) is already sufficient. Since the rest probabilities
-$p_i(\mathbf{c})$ depend continuously on $\mathbf{c}$, if $\mathbf{c}^*$ is a
-fair center of mass, then for any $\varepsilon > 0$ there exists $\delta > 0$
-such that $\|\mathbf{c} - \mathbf{c}^*\| < \delta$ implies
-$|p_i(\mathbf{c}) - 1/N| < \varepsilon$ for all $i$. Thus approximate
-reachability yields dice that are fair to within any desired tolerance.
-The exact reachability guarantee of Theorem~\ref{thm:exact-reach} (for generic
-targets) is therefore not needed for the main results of this paper; we include
-it for completeness.
 \end{remark}
 
 \subsection{The embedded sphere model}\label{sec:sphere}
@@ -1248,25 +1210,6 @@ Varying both $\mathbf{s}$ and $a$, the full reachable set is
     \bigl\{(1 - \lambda(a))\,\bar{\mathbf{x}}_P
     + \lambda(a)\,\mathbf{s} : \mathbf{s} \in P_{-a}\bigr\}.
 \end{equation}
-
-\begin{proposition}[Approximate reachability via embedded sphere]\label{prop:sphere-reach}
-For any $\mathbf{c}^* \in \mathrm{int}(P)$ and any $\delta > 0$, there exist
-$\mathbf{s} \in P_{-a}$ and $a > 0$ such that, for all sufficiently large density
-ratio $r$, the embedded sphere model achieves $\|\mathbf{c}(\mathbf{s}, a) -
-\mathbf{c}^*\| < \delta$.
-\end{proposition}
-
-\begin{proof}
-Since $\mathbf{c}^* \in \mathrm{int}(P)$, choose any $a < d(\mathbf{c}^*,
-\partial P)$ and set $\mathbf{s} = \mathbf{c}^*$, so that $B_a(\mathbf{s})
-\subset P$.  Then:
-\[
-  \|\mathbf{c}(\mathbf{s}, a) - \mathbf{c}^*\|
-  = (1 - \lambda)\,\|\bar{\mathbf{x}}_P - \mathbf{c}^*\|.
-\]
-As $r \to \infty$, $\lambda(a) \to (r-1)V_a / ((r-1)V_a) = 1$ for any fixed $a > 0$
-(from~\eqref{eq:lambda}), so $\|\mathbf{c} - \mathbf{c}^*\| \to 0$.
-\end{proof}
 
 \begin{remark}[Inverse formula for sphere placement]\label{rem:inverse}
 Given a target center of mass $\mathbf{c}^*$ and a choice of radius $a$ (which
@@ -1578,9 +1521,8 @@ tetrahedron.}
 
 \begin{corollary}\label{cor:fair-tet}
 For any non-degenerate tetrahedron and any $\varepsilon > 0$,
-there exists a two-material density distribution making it an approximately fair 4-sided die.
-More precisely, for any $\varepsilon > 0$, there exists a two-material
-distribution such that $|p_i - 1/4| < \varepsilon$ for all~$i$.
+there exists a two-material density distribution such that
+$|p_i - 1/4| < \varepsilon$ for all~$i$.
 \end{corollary}
 
 \begin{proof}
