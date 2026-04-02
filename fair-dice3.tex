@@ -71,7 +71,7 @@ The first problem is choosing a good definition of fairness.  There’s
 static fairness (each face subtends equal solid angle from the center of mass),
 dynamic fairness (each face is equally likely after bouncing),
 robust fairness (fair regardless of how you throw it, on any
-surface), and more\cite{hurst2020, wakeham2020}.
+surface), and more~\cite{hurst2020, wakeham2020}.
 
 No, you know what?  The first problem is figuring out how to cut this banana
 into a four-sided figure.  The banana is slippery and the knife is sharp.  I am
@@ -113,7 +113,7 @@ Apples and pears, on the other hand, both make pretty good dice (Figure~\ref{fig
 But they look very similar, so make sure you label them carefully.
 You might have leftover Easter egg dye and think to yourself,
 ``I know I can dye a die pastel blue and then dye this die pastel green and then I can tell them apart'',
-and yes you're very clever but if you're never tried dyeing frozen fruit you are in for a treat I mean a mess.
+and yes you're very clever but if you've never tried dyeing frozen fruit you are in for a treat I mean a mess.
 
 \begin{figure}[t]
 \centering
@@ -482,10 +482,10 @@ faces~$i$ and all throw speeds $v$ in a physically reasonable range.
 \section{A Fair Five-Sided Die}\label{sec:d5}
 
 No convex body with five faces and homogeneous density is known to be fair.  The
-classical fair dice---Platonic solids, Catalan solids, and barrel
-dice~\cite{diaconis1989}---have $N \in \{4, 6, 8, 12, 20\}$ or exploit
-cylindrical symmetry; no classical construction yields a fair
-$d5$~\cite{taniguchi2018}.  Proposition~\ref{prop:dim} (below) explains why: five faces impose
+classical fair dice---Platonic solids ($N \in \{4, 6, 8, 12, 20\}$), Catalan
+solids (isohedra with up to 120 faces), and barrel
+dice~\cite{diaconis1989}---all rely on geometric symmetry; no classical
+construction yields a fair $d5$~\cite{taniguchi2018}.  Proposition~\ref{prop:dim} (below) explains why: five faces impose
 $4$ fairness constraints on $3$ center-of-mass degrees of freedom, an
 overdetermined system.  Vertex displacement provides the missing degrees of
 freedom.
@@ -1264,7 +1264,7 @@ Since $\mathbf{c}^* \in \mathrm{int}(P)$, choose any $a < d(\mathbf{c}^*,
   \|\mathbf{c}(\mathbf{s}, a) - \mathbf{c}^*\|
   = (1 - \lambda)\,\|\bar{\mathbf{x}}_P - \mathbf{c}^*\|.
 \]
-As $r \to \infty$, $\lambda(a) \to V_a / V_a = 1$ for any fixed $a > 0$
+As $r \to \infty$, $\lambda(a) \to (r-1)V_a / ((r-1)V_a) = 1$ for any fixed $a > 0$
 (from~\eqref{eq:lambda}), so $\|\mathbf{c} - \mathbf{c}^*\| \to 0$.
 \end{proof}
 
@@ -1636,7 +1636,7 @@ $\mathbf{I}$, the fairness condition ($N-1$ equations in 9 unknowns) is
 generically solvable for $N \leq 10$. The following remark is speculative and
 describes a promising direction for future work.
 
-\begin{remark}[Inertia tensor design]\label{remark:inertia}
+\begin{remark}[Inertia tensor design]\label{rem:inertia}
 Under a physically realistic rest probability model $p_i(\mathbf{c}, \mathbf{I})$ that accounts for both the center of mass and inertia tensor, for any convex polytope with $N \leq 10$ stable resting faces, one might expect that a two-material density distribution generically achieves exact fairness. The heuristic justification is dimensional: the space of achievable $(\mathbf{c}, \mathbf{I})$ pairs (9-dimensional) exceeds the dimension of the fairness constraint (8 independent equations for $N = 10$). However, this is speculative and requires validation with a detailed physical model of die tumbling dynamics.
 \end{remark}
 
@@ -1752,8 +1752,8 @@ probability distribution. For example:
 \subsection{Physical realizability}
 
 The two-material model is directly realizable via modern manufacturing. A resin
-body ($\rho_L \approx 1.2$ g/cm$^3$) with tungsten carbide inserts ($\rho_H
-\approx 15.6$ g/cm$^3$) gives a density ratio of approximately $13$. By
+body ($\rho_L \approx 1.2$ g/cm$^3$) with tungsten inserts ($\rho_H
+\approx 19.3$ g/cm$^3$) gives a density ratio of approximately $16$. By
 Theorem~\ref{thm:reach}, this suffices to place the center of mass over a wide
 range of interior positions.
 
@@ -1777,7 +1777,7 @@ for exact fairness when $N \geq 5$. Four approaches circumvent this:
   surplus is $N/2 + 4$, growing linearly with $N$.  This operates entirely
   within the standard stability model---no modification of the physics, only
   of the shape.
-  \item \emph{Inertia tensor exploitation} (Remark~\ref{remark:inertia}):
+  \item \emph{Inertia tensor exploitation} (Remark~\ref{rem:inertia}):
   use the full 9 degrees of freedom available in the density distribution,
   under a physics model sensitive to the inertia tensor (speculative).
   \item \emph{General shape co-optimization}: if the boundary shape is an
