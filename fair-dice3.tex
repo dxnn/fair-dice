@@ -30,6 +30,10 @@
     and sometimes one must fly under the radar.}}
 \date{April 1, 2026}
 
+\pagestyle{empty}
+\makeatletter
+\let\ps@plain\ps@empty
+\makeatother
 \begin{document}
 \maketitle
 
@@ -319,7 +323,8 @@ constraints.  The surplus is
   (3V - 3) - (N - 1) = 3V - N - 2.
 \end{equation}
 For a simplicial polytope, Euler's formula gives $V = 2 + N/2$ (since $E = 3N/2$
-and $V - E + N = 2$), so the surplus is
+and $V - E + N = 2$; note $N$ is necessarily even because $E = 3N/2$ must be an
+integer), so the surplus is
 \[
   3\!\left(2 + \frac{N}{2}\right) - N - 2
   = \frac{N}{2} + 4.
@@ -418,8 +423,9 @@ viscoelastic or shear-thickening coatings---then the energy dissipation at
 each face becomes a design variable.  For a die with $E$ edges, a
 velocity-dependent damping function $f_e(v)$ per edge provides $E$ functional
 degrees of freedom against $N - 1$ fairness constraints at each velocity.
-By Euler's formula the surplus is $V - 1 \geq 3$, matching the static
-analysis.
+By Euler's formula the surplus is $V - 1 = N/2 + 1 \geq 3$, qualitatively
+similar to (though smaller than) the static surplus $N/2 + 4$ of
+Theorem~\ref{thm:vertex-fair}.
 
 Whether passive materials can realize the required velocity-response functions
 is an open question.  For the symmetric $d5$ (Section~\ref{sec:d5}), the
@@ -476,8 +482,10 @@ faces~$i$ and all throw speeds $v$ in a physically reasonable range.
 \section{A Fair Five-Sided Die}\label{sec:d5}
 
 No convex body with five faces and homogeneous density is known to be fair.  The
-five Platonic solids have $N \in \{4, 6, 8, 12, 20\}$; no classical construction
-yields a fair $d5$.  Proposition~\ref{prop:dim} (below) explains why: five faces impose
+classical fair dice---Platonic solids, Catalan solids, and barrel
+dice~\cite{diaconis1989}---have $N \in \{4, 6, 8, 12, 20\}$ or exploit
+cylindrical symmetry; no classical construction yields a fair
+$d5$~\cite{taniguchi2018}.  Proposition~\ref{prop:dim} (below) explains why: five faces impose
 $4$ fairness constraints on $3$ center-of-mass degrees of freedom, an
 overdetermined system.  Vertex displacement provides the missing degrees of
 freedom.
@@ -906,8 +914,10 @@ conclusion holds for sequences converging to any vertex of $T$.
 We verify this by cases: face interiors, edges, and vertices.
 
 \emph{Case 1: Face interiors.} As $\mathbf{c}$ approaches the interior of face $F_i$,
-Lemma~\ref{lem:boundary} gives $p_i(\mathbf{c}) \to 1/2 > 1/4$. Thus $f_i(\mathbf{c}) > 0$
-near $F_i$, so $f(\mathbf{c}) \neq \mathbf{0}$ there.
+Lemma~\ref{lem:boundary} gives $p_i(\mathbf{c}) \to 1/2 > 1/4$.  If $i \in \{1,2,3\}$,
+then $f_i > 0$ directly.  If $i = 4$, then $p_4 \to 1/2$ forces
+$p_1 + p_2 + p_3 \to 1/2 < 3/4$, so $\min(p_1, p_2, p_3) < 1/4$ and some $f_j < 0$.
+In either case $f(\mathbf{c}) \neq \mathbf{0}$.
 
 \emph{Case 2: Edges.} Consider an edge $e = F_i \cap F_j$ shared by faces $F_i$ and $F_j$, and let $\mathbf{q} \in \mathrm{relint}(e)$. As $\mathbf{c} \to \mathbf{q}$ from the interior, both $w_i(\mathbf{c}) \to 0^-$ and $w_j(\mathbf{c}) \to 0^-$ (since $\mathbf{c}$ approaches the supporting planes of both $F_i$ and $F_j$ simultaneously). For any non-adjacent face $F_k$ ($k \notin \{i,j\}$), the weight $w_k(\mathbf{c})$ remains bounded away from zero: $w_k(\mathbf{c}) \to w_k(\mathbf{q}) < 0$, since $\mathbf{q}$ lies on the edge, strictly interior to $P$'s convex hull and bounded away from the supporting plane of $F_k$.
 
