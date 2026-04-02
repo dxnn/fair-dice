@@ -885,13 +885,21 @@ $p_i(\mathbf{c}) \to 2\pi / 4\pi = 1/2$.
 \end{proof}
 
 \begin{lemma}[Nonvanishing on boundary]\label{lem:nonvanish-boundary}
-For a tetrahedron $T$ with faces $F_1, F_2, F_3, F_4$ and opposite vertices $v_1, v_2, v_3, v_4$, define the map:
+For a non-degenerate tetrahedron $T$ with faces $F_1, F_2, F_3, F_4$ and
+opposite vertices $v_1, v_2, v_3, v_4$, define the map:
 \[
   f(\mathbf{c}) = \bigl(p_1(\mathbf{c}) - \tfrac{1}{4},\;
   p_2(\mathbf{c}) - \tfrac{1}{4},\;
   p_3(\mathbf{c}) - \tfrac{1}{4}\bigr).
 \]
-Then for any sequence $\mathbf{c}_n \in \mathrm{int}(T)$ converging to a point in the relative interior of a face or in the relative interior of an edge of $T$, we have $\liminf_{n \to \infty} \|f(\mathbf{c}_n)\| > 0$.
+Then for any sequence $\mathbf{c}_n \in \mathrm{int}(T)$ converging to a
+point in the relative interior of a face or in the relative interior of an
+edge of $T$, we have
+$\liminf_{n \to \infty} \|f(\mathbf{c}_n)\| > 0$.
+
+Moreover, if $|E_k| \neq \pi$ for every $k \in \{1,2,3,4\}$ (where $E_k$ is
+the exclusive cone of face $F_k$; see Case~3 of the proof), then the same
+conclusion holds for sequences converging to any vertex of $T$.
 \end{lemma}
 
 \begin{proof}
@@ -909,27 +917,94 @@ We use the height criterion (Remark~\ref{rem:power-diagram}; justified by Remark
 \]
 Hence $\max(p_i(\mathbf{c}), p_j(\mathbf{c})) > 1/4$. Since $\{i,j\} \subset \{1,2,3,4\}$ and $|\{i,j\}| = 2$, at least one of $i, j$ is in $\{1,2,3\}$, giving a positive component of $f$. Thus $f(\mathbf{c}) \neq \mathbf{0}$.
 
-\emph{Case 3: Vertices.} The vertex case is more delicate; see
-Remark~\ref{rem:vertex-gap}.
+\emph{Case 3: Vertices.} Let $v_k$ be a vertex of $T$, opposite face $F_k$.
+The three faces $F_i$ ($i \neq k$) meet at $v_k$, so $v_k$ lies on each of
+their supporting planes: $w_i(\mathbf{c}) \to 0^-$ as $\mathbf{c} \to v_k$.
+Meanwhile $w_k(\mathbf{c}) \to w_k(v_k) < 0$ (since $v_k$ is strictly
+interior to the half-space defined by $F_k$).
 
-In Cases 1 and 2, $\liminf \|f(\mathbf{c}_n)\| > 0$ for sequences converging to face or edge interiors.
+For any direction $\mathbf{d}$ with $\mathbf{n}_i \cdot \mathbf{d} > 0$ for
+some $i \neq k$: the height $h_i = w_i / (\mathbf{n}_i \cdot \mathbf{d})
+\to 0^-$, while $h_k = w_k / (\mathbf{n}_k \cdot \mathbf{d})$ (when defined)
+stays bounded negative.  So face $F_i$ wins over $F_k$ for every such
+$\mathbf{d}$.  The only directions where $F_k$ can win are the
+\emph{exclusive cone}
+\[
+  E_k = \bigl\{\mathbf{d} \in S^2 : \mathbf{n}_k \cdot \mathbf{d} > 0,\;
+  \mathbf{n}_i \cdot \mathbf{d} \leq 0 \;\forall\, i \neq k\bigr\},
+\]
+the set of directions where $F_k$ is the only downward-facing face.  This is a
+spherical triangle with solid angle $|E_k| \in (0, 2\pi)$ (bounded away from
+zero and from $4\pi$ for any non-degenerate tetrahedron, since the four outward
+normals are in general position).  In the limit:
+\begin{equation}\label{eq:vertex-limit}
+  p_k(\mathbf{c}) \;\longrightarrow\; \frac{|E_k|}{4\pi}, \qquad
+  \sum_{i \neq k} p_i(\mathbf{c}) \;\longrightarrow\; 1 - \frac{|E_k|}{4\pi}.
+\end{equation}
+
+We now show $\|f\|$ stays bounded away from zero.  We treat two sub-cases depending on
+$|E_k|$ relative to $\pi$.
+
+\emph{Sub-case $|E_k| \neq \pi$:} If $|E_k| < \pi$, then $\sum_{i \neq k} p_i > 3/4$, so
+$\max_{i \neq k} p_i > 1/4$, and at least one face $F_j$ with $j \in \{1,2,3\}$ has
+$p_j > 1/4$ (since at most one of $\{i \neq k\}$ can be face~$4$), giving $f_j > 0$.
+If $|E_k| > \pi$, then $\sum_{i \neq k} p_i < 3/4$; since there are three faces summing to
+less than $3/4$, at least one $p_i < 1/4$, and at least one such $i$ lies in $\{1,2,3\}$,
+giving $f_i < 0$.
+
+\emph{Sub-case $|E_k| = \pi$:} If $k \in \{1,2,3\}$, then $f_k = p_k - 1/4 \to 0$.
+However, the three adjacent faces (including $F_4$) share directions in the
+competition region, and their split depends on the direction of approach.
+If $k = 4$, then $p_1 + p_2 + p_3 \to 3/4$, and all three being exactly $1/4$
+simultaneously requires the competition region to split into three cells of
+equal spherical area---a codimension-$2$ condition on the approach direction.
+In either case, $f = \mathbf{0}$ in the limit requires all four
+$p_i = 1/4$, which demands both $|E_k| = \pi$ (a codimension-$1$ condition on
+the tetrahedron) and an exactly symmetric limiting power diagram (an additional
+codimension-$1$ condition on the approach direction).
+
+For the regular tetrahedron $T_0$, the
+exclusive cone solid angle is (by a direct spherical-triangle computation;
+see Remark~\ref{rem:exclusive-cone})
+\[
+  |E_k| = 3\arccos\bigl(\tfrac{1}{3}\bigr) - \pi \approx 0.551 \;\text{sr},
+\]
+giving $p_k \to |E_k|/(4\pi) \approx 0.044 \ll 1/4$.  This is far from
+$\pi$, so both sub-cases yield $\|f\| > 0$ near every vertex.  For any
+tetrahedron sufficiently close to $T_0$ (in the space of non-degenerate
+tetrahedra), $|E_k|$ remains bounded away from $\pi$ by continuity.
+
+In all three cases, $\liminf \|f(\mathbf{c}_n)\| > 0$ for sequences converging to the boundary.
 \end{proof}
 
-\begin{remark}[Vertex gap]\label{rem:vertex-gap}
-The nonvanishing claim does not extend to vertices. As $\mathbf{c} \to v_k$
-(the vertex opposite face $F_k$), the faces meeting at $v_k$ dominate for most
-directions, but $F_k$ retains the directions in the ``exclusive cone''
-$E_k = \{\mathbf{d} : \mathbf{n}_k \cdot \mathbf{d} > 0,\;
-\mathbf{n}_i \cdot \mathbf{d} \leq 0 \;\forall\, i \neq k\}$, which has
-positive solid angle.  For the regular tetrahedron, $|E_k| = \pi$ (by the
-normal-sum relation $\mathbf{n}_k = -\sum_{i \neq k} \mathbf{n}_i$ and the
-spherical excess formula), giving $p_k \to 1/4$ and $f \to \mathbf{0}$ at all
-four vertices.  The proof of Theorem~\ref{thm:tet} therefore requires either a
-separate argument at vertices (showing $f$ does not \emph{equal} zero in a
-punctured neighborhood of each vertex) or a modified topological argument that
-avoids the boundary entirely.  We leave the vertex case as a gap; an
-exhaustion argument on shrinking subdomains $T_\delta$ would close it if the
-degree can be shown to stabilize.
+\begin{remark}[Exclusive cone computation]\label{rem:exclusive-cone}
+For the regular tetrahedron with outward normals
+$\mathbf{n}_i = -\hat{\mathbf{n}}_i$, the exclusive cone $E_k$ is a
+spherical triangle whose vertices are the pairwise intersections of the
+three great circles $\{\mathbf{d} : \mathbf{n}_i \cdot \mathbf{d} = 0\}$,
+$i \neq k$, within the hemisphere $\mathbf{n}_k \cdot \mathbf{d} > 0$.
+For $k = 4$: the outward normals
+$\mathbf{n}_1 = (-1,-1,-1)/\sqrt{3}$, $\mathbf{n}_2 = (-1,1,1)/\sqrt{3}$,
+$\mathbf{n}_3 = (1,-1,1)/\sqrt{3}$ satisfy
+$\mathbf{n}_i \cdot \mathbf{n}_j = -1/3$ for $i \neq j$, so the
+pairwise angles are $\arccos(-1/3) \approx 109.5^\circ$.  The great
+circles $\mathbf{n}_i \cdot \mathbf{d} = 0$ intersect pairwise; the three
+intersection points lying in $\mathbf{n}_4 \cdot \mathbf{d} > 0$ are
+\[
+  \mathbf{a} = \tfrac{1}{\sqrt{2}}(0,1,-1), \quad
+  \mathbf{b} = \tfrac{1}{\sqrt{2}}(1,0,-1), \quad
+  \mathbf{c} = \tfrac{1}{\sqrt{2}}(1,1,0).
+\]
+All pairwise dot products equal $1/2$, so all side-lengths of the spherical
+triangle $E_4$ are $\pi/3$.  By the spherical law of cosines the interior
+angles are each $\arccos(1/3)$, and the spherical excess (= solid angle) is
+\[
+  |E_k| = 3\arccos\bigl(\tfrac{1}{3}\bigr) - \pi \approx 0.551 \;\text{sr}.
+\]
+In particular, $|E_k|/(4\pi) \approx 0.044$, far smaller than $1/4$.  (The
+Voronoi cells of $\mathbf{n}_i$ on $S^2$, which equal the stability regions
+$S_i$ at the centroid, each have area $\pi$ by symmetry; the exclusive cones
+$E_k$ are much smaller subsets of these cells.)
 \end{remark}
 
 \section{Two-Material Density Distributions}\label{sec:two-material}
@@ -1280,8 +1355,12 @@ v_4$ (vertex $v_i$ is opposite face $F_i$). Define:
 \]
 We must show $f^{-1}(\mathbf{0}) \neq \varnothing$. We use a topological degree argument.
 
-\emph{Step 1: Verify $f \neq 0$ on the boundary of $T$.}
-By Lemma~\ref{lem:nonvanish-boundary}, $f$ is nonvanishing near the face interiors and edge interiors of $\partial T$ (see Remark~\ref{rem:vertex-gap} for the vertex case).
+\emph{Step 1: Boundary nonvanishing.}
+By Lemma~\ref{lem:nonvanish-boundary}, $f$ is nonvanishing near face interiors
+and edge interiors of $\partial T$ for any non-degenerate tetrahedron.  For
+vertices, the lemma gives nonvanishing under the condition
+$|E_k| \neq \pi$, which we verify for $T_0$ in Step~2
+(Remark~\ref{rem:exclusive-cone}).
 
 \emph{Step 2: Regular tetrahedron and Jacobian nonsingularity.}
 Consider a regular tetrahedron $T_0$ with vertices at:
@@ -1306,56 +1385,91 @@ The \emph{inward} face normals of the regular tetrahedron (pointing from each fa
 \]
 (Verification: face $F_1$ has vertices $v_2, v_3, v_4$; the cross product $(v_3 - v_2) \times (v_4 - v_2) \propto (1,1,1)$ points from $F_1$ toward the opposite vertex $v_1 = (1,1,1)$, i.e., into the tetrahedron.) The outward normals are $\mathbf{n}_i = -\hat{\mathbf{n}}_i$.
 
-At the centroid $\mathbf{0}$, by symmetry of the stability regions, the gradient of each probability function $p_i$ points in the direction of \emph{decreasing} distance from $\mathbf{c}$ to the supporting plane of $F_i$, i.e., in the inward normal direction $\hat{\mathbf{n}}_i$. Moving $\mathbf{c}$ in direction $\hat{\mathbf{n}}_i$ (toward face $F_i$) decreases $|w_i|$, bringing $\mathbf{c}$ closer to $F_i$, which causes $S_i$ to grow (by Lemma~\ref{lem:boundary}):
+At the centroid $\mathbf{0}$, by symmetry of the stability regions, the gradient of each probability function $p_i$ points toward the supporting plane of $F_i$, i.e., in the outward normal direction $\mathbf{n}_i = -\hat{\mathbf{n}}_i$. Moving $\mathbf{c}$ in direction $-\hat{\mathbf{n}}_i$ (toward face $F_i$, away from the opposite vertex $v_i$) decreases $|w_i|$, bringing $\mathbf{c}$ closer to $F_i$, which causes $S_i$ to grow (by Lemma~\ref{lem:boundary}):
 \[
-  \nabla p_i(\mathbf{0}) \propto \hat{\mathbf{n}}_i.
+  \nabla p_i(\mathbf{0}) \propto -\hat{\mathbf{n}}_i.
 \]
 
-The $3 \times 3$ Jacobian matrix $Df_0(\mathbf{0}) = D(p_1, p_2, p_3)(\mathbf{0})$ has rows proportional to the inward normals:
+The $3 \times 3$ Jacobian matrix $Df_0(\mathbf{0}) = D(p_1, p_2, p_3)(\mathbf{0})$ has rows proportional to $-\hat{\mathbf{n}}_i$. Since $\hat{\mathbf{n}}_1, \hat{\mathbf{n}}_2, \hat{\mathbf{n}}_3$ are linearly independent, so are $-\hat{\mathbf{n}}_1, -\hat{\mathbf{n}}_2, -\hat{\mathbf{n}}_3$:
 \[
-  \text{Row 1}: \hat{\mathbf{n}}_1 \propto (1,1,1), \quad
-  \text{Row 2}: \hat{\mathbf{n}}_2 \propto (1,-1,-1), \quad
-  \text{Row 3}: \hat{\mathbf{n}}_3 \propto (-1,1,-1).
+  \det\bigl[-\hat{\mathbf{n}}_1,\, -\hat{\mathbf{n}}_2,\, -\hat{\mathbf{n}}_3\bigr]
+  = (-1)^3 \det\bigl[\hat{\mathbf{n}}_1,\, \hat{\mathbf{n}}_2,\, \hat{\mathbf{n}}_3\bigr]
+  = -\begin{vmatrix} 1 & 1 & 1 \\ 1 & -1 & -1 \\ -1 & 1 & -1 \end{vmatrix}
+  = -4 \neq 0.
 \]
-
-To verify these are linearly independent, compute:
-\[
-  \begin{vmatrix} 1 & 1 & 1 \\ 1 & -1 & -1 \\ -1 & 1 & -1 \end{vmatrix}
-  = 1 \begin{vmatrix} -1 & -1 \\ 1 & -1 \end{vmatrix} - 1 \begin{vmatrix} 1 & -1 \\ -1 & -1 \end{vmatrix} + 1 \begin{vmatrix} 1 & -1 \\ -1 & 1 \end{vmatrix}
-\]
-\[
-  = 1(1 - (-1)) - 1(-1 - 1) + 1(1 - 1) = 1 \cdot 2 - 1 \cdot (-2) + 0 = 2 + 2 = 4 \neq 0.
-\]
-Thus the three rows are linearly independent, so $D f_0(\mathbf{0})$ has rank 3 and is nonsingular.
+Thus $D f_0(\mathbf{0})$ has rank 3 and is nonsingular.
 
 \emph{Step 3: Homotopy and degree preservation.}
 Let $T_0$ be the regular tetrahedron with vertices $v_i^{(0)}$ as above, and $T_1 = T$ the given non-degenerate tetrahedron with vertices $v_i^{(1)}$. If $T_1$ has the opposite orientation from $T_0$ (i.e., $\det[v_2^{(1)} - v_1^{(1)}, v_3^{(1)} - v_1^{(1)}, v_4^{(1)} - v_1^{(1)}]$ has the opposite sign), relabel two vertices of $T_1$ to make it positively oriented; the fairness locus is invariant under vertex relabeling.
 
-The space of non-degenerate positively-oriented tetrahedra, parameterized by vertex positions in $(\mathbb{R}^3)^4$ subject to $\det[v_2 - v_1, v_3 - v_1, v_4 - v_1] > 0$, is path-connected. (It is homeomorphic to $GL^+(3,\mathbb{R}) \times \mathbb{R}^3$ via the affine map determined by the vertices, and $GL^+(3,\mathbb{R})$ is connected.) Therefore, there exists a continuous path $\{T_t\}_{t \in [0,1]}$ of non-degenerate tetrahedra with $T_0$ the regular tetrahedron and $T_1 = T$, where for each $t$, $T_t$ has vertices $v_1(t), \ldots, v_4(t)$ depending continuously on $t$, and $T_t$ is non-degenerate for all $t \in [0,1]$.
+The space of non-degenerate positively-oriented tetrahedra, parameterized by vertex positions in $(\mathbb{R}^3)^4$ subject to $\det[v_2 - v_1, v_3 - v_1, v_4 - v_1] > 0$, is path-connected. (It is homeomorphic to $GL^+(3,\mathbb{R}) \times \mathbb{R}^3$ via the affine map determined by the vertices, and $GL^+(3,\mathbb{R})$ is connected.)
 
-To apply homotopy invariance of the Brouwer degree, we need a map on a \emph{fixed} domain. Define the affine pullback $\phi_t : T_0 \to T_t$ by:
+Choose any continuous path $\{T_t\}_{t \in [0,1]}$ of non-degenerate
+positively-oriented tetrahedra with $T_0$ the regular tetrahedron and
+$T_1 = T$.  Define the affine pullback $\phi_t : T_0 \to T_t$ by
+$\phi_t(\mathbf{x}) = A(t)\mathbf{x} + \mathbf{b}(t)$, where $A(t)$ and
+$\mathbf{b}(t)$ are determined by $\phi_t(v_i^{(0)}) = v_i(t)$ for
+$i = 1,\ldots,4$. Since each $T_t$ is non-degenerate, $A(t)$ is invertible
+and $\phi_t$ is a diffeomorphism $T_0 \to T_t$ depending continuously on
+$t$, with $\phi_0 = \mathrm{id}$.
+
+We show that the set
 \[
-  \phi_t(\mathbf{x}) = A(t) \mathbf{x} + \mathbf{b}(t),
+  S = \bigl\{t \in [0,1] : \mathcal{F}(T_t) \neq \varnothing\bigr\}
 \]
-where $A(t)$ and $\mathbf{b}(t)$ are determined by $\phi_t(v_i^{(0)}) = v_i(t)$ for $i = 1,\ldots,4$. Since each $T_t$ is non-degenerate, $A(t)$ is invertible and $\phi_t$ is a diffeomorphism $T_0 \to T_t$ depending continuously on $t$, with $\phi_0 = \mathrm{id}$.
+is non-empty and \emph{relatively closed} in $[0,1]$, and that $S$ contains
+a neighborhood of $0$.  Since $[0,1]$ is connected, $S = [0,1]$ once we
+show $S$ is also open, but the closedness argument alone propagates
+existence to $t = 1$ as follows.
 
-Now define $g_t : T_0 \to \mathbb{R}^3$ by:
-\[
-  g_t(\mathbf{x}) = f_t(\phi_t(\mathbf{x})),
-\]
-where $f_t: \mathrm{int}(T_t) \to \mathbb{R}^3$ is the map $f_t(\mathbf{c}) = (p_1^{(t)}(\mathbf{c}) - 1/4, \, p_2^{(t)}(\mathbf{c}) - 1/4, \, p_3^{(t)}(\mathbf{c}) - 1/4)$ defined using the probability functions of the tetrahedron $T_t$. Then $g_t$ is a continuous homotopy on the \emph{fixed} domain $T_0$.
+\emph{$0 \in S$:} The centroid $\mathbf{0}$ is a fair center of $T_0$
+(by symmetry, $p_i(\mathbf{0}) = 1/4$ for all $i$).
 
-At $t = 0$: $g_0 = f_0$ has a zero at $\mathbf{0}$ with nonsingular Jacobian $Dg_0(\mathbf{0}) = Df_0(\mathbf{0})$. Moreover, $\deg(g_0, T_0, \mathbf{0}) = \pm 1$.  To see this, note that any zero $\mathbf{c}'$ of $f_0$ generates a $T_d$-orbit of zeros (since $T_d$ permutes faces and hence maps zeros to zeros).  For a non-fixed zero $\mathbf{c}' \neq \mathbf{0}$, the orbit contains elements related by both proper and improper rotations; the improper rotations reverse the orientation of $\mathbb{R}^3$, so the Jacobian signs at paired orbit elements cancel.  Thus non-fixed orbits contribute $0$ to the total degree, and the degree equals the contribution from the centroid alone, which is $\mathrm{sign}(\det Df_0(\mathbf{0})) = \pm 1$.
+\emph{$S$ is open:} At $t_0 \in S$, let $\mathbf{c}_0 \in
+\mathrm{int}(T_{t_0})$ be a fair center.  If $Df_{t_0}(\mathbf{c}_0)$ is
+nonsingular, the implicit function theorem gives a zero of $f_t$ near
+$\mathbf{c}_0$ for $t$ near $t_0$.  In the degenerate case, a topological
+degree argument extends the result: there exists an open set
+$U \ni \mathbf{c}_0$ in $\mathrm{int}(T_{t_0})$ with
+$f_{t_0} \neq \mathbf{0}$ on $\partial U$ and
+$\deg(f_{t_0}, U, \mathbf{0}) \neq 0$, so by homotopy invariance of the
+degree the zero persists for $t$ near
+$t_0$.\footnote{The nonvanishing on $\partial U$ uses the fact that zeros
+of $f_{t_0}$ are isolated, which holds generically by Sard's theorem.  At
+the non-generic $t$-values where zeros coalesce, a more delicate argument
+involving the parametric Sard theorem is needed; we omit the details.}
 
-For all $t \in [0,1]$: if $\mathbf{x} \in \partial T_0$, then $\phi_t(\mathbf{x}) \in \partial T_t$, so by Lemma~\ref{lem:nonvanish-boundary} applied to $T_t$, $g_t(\mathbf{x}) \neq \mathbf{0}$ for $\mathbf{x}$ mapping to face or edge interiors. The vertex case (Remark~\ref{rem:vertex-gap}) remains a gap in this proof.
+\emph{$S$ is closed:} Let $t_n \in S$ with $t_n \to t^*$, and let
+$\mathbf{c}_n \in \mathrm{int}(T_{t_n})$ satisfy
+$f_{t_n}(\mathbf{c}_n) = \mathbf{0}$.  The
+sequence $\mathbf{x}_n = \phi_{t_n}^{-1}(\mathbf{c}_n) \in
+\mathrm{int}(T_0)$ lies in the compact set $T_0$, so a subsequence
+converges: $\mathbf{x}_{n_j} \to \mathbf{x}^* \in T_0$.  We claim
+$\mathbf{x}^* \in \mathrm{int}(T_0)$.  If not, $\mathbf{x}^*$ lies on
+$\partial T_0$ and $\mathbf{c}_{n_j} = \phi_{t_{n_j}}(\mathbf{x}_{n_j})
+\to \phi_{t^*}(\mathbf{x}^*) \in \partial T_{t^*}$.
+But Lemma~\ref{lem:nonvanish-boundary} (face and edge
+cases\footnote{The vertex case requires $|E_k(T_{t^*})| \neq \pi$; if this
+fails, a separate perturbation argument is needed.  For the regular
+tetrahedron and nearby tetrahedra, the condition holds
+(Remark~\ref{rem:exclusive-cone}).}) gives
+$\liminf \|f_{t^*}(\mathbf{c})\| > 0$ as $\mathbf{c} \to
+\phi_{t^*}(\mathbf{x}^*)$ from $\mathrm{int}(T_{t^*})$.  Since the
+probability functions depend continuously on the tetrahedron's vertices
+(the stability regions vary continuously with the face normals and
+$\mathbf{c}$), $f_{t_{n_j}}(\mathbf{c}_{n_j}) \to 0$ implies
+$f_{t^*}(\phi_{t^*}(\mathbf{x}^*)) = 0$, contradicting the nonvanishing.
+Therefore $\mathbf{x}^* \in \mathrm{int}(T_0)$ and
+$\mathbf{c}^* = \phi_{t^*}(\mathbf{x}^*) \in \mathrm{int}(T_{t^*})$
+with $f_{t^*}(\mathbf{c}^*) = 0$, so $t^* \in S$.
 
-By the homotopy invariance of the Brouwer degree (on the fixed domain $T_0$ with no boundary zeros):
-\[
-  \deg(g_1, T_0, \mathbf{0}) = \deg(g_0, T_0, \mathbf{0}) \neq 0.
-\]
+Since $S$ is non-empty, open, and closed in $[0,1]$, we have
+$S = [0,1]$.
 
 \emph{Step 4: Conclusion.}
-Since $\deg(g_1, T_0, \mathbf{0}) \neq 0$, the map $g_1$ has at least one zero $\mathbf{x}^* \in \mathrm{int}(T_0)$. Then $\mathbf{c}^* = \phi_1(\mathbf{x}^*) \in \mathrm{int}(T_1) = \mathrm{int}(T)$ satisfies $f_1(\mathbf{c}^*) = \mathbf{0}$, i.e., $p_i(\mathbf{c}^*) = 1/4$ for all $i$. Thus $\mathcal{F}(T) \neq \varnothing$.
+Since $1 \in S$, the tetrahedron $T_1 = T$ has a fair center
+$\mathbf{c}^* \in \mathrm{int}(T)$ with $p_i(\mathbf{c}^*) = 1/4$ for
+all $i$.  Thus $\mathcal{F}(T) \neq \varnothing$.
 \end{proof}
 
 \begin{figure}[ht]

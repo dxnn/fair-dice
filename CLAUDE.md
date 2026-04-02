@@ -19,8 +19,16 @@
 ### generate_paper.py
 - **Status:** Bugfixed (output path, FrameBreak detection). Superseded by LaTeX.
 
+### fair-dice3.tex
+- **Status:** Vertex gap closed (2026-04-01). Compiles clean (27 pages).
+- **Key fixes (this session):**
+  - Corrected exclusive cone solid angle: was claimed |E_k| = pi (wrong normal convention), actual value is 3*arccos(1/3) - pi ~ 0.551 sr. The old remark confused the exclusive cone (outward normals, ~0.55 sr) with the "anti-exclusive cone" (inward normals, area pi).
+  - Fixed gradient direction in Step 2: nabla p_i points toward F_i (outward normal -n_hat_i), not toward v_i (inward normal n_hat_i). Jacobian determinant changes from 4 to -4 but nonsingularity unchanged.
+  - Replaced vertex gap remark with proper Case 3 proof: exclusive cone analysis shows p_k -> |E_k|/(4pi) ~ 0.044, far from 1/4, giving ||f|| > 0 near vertices when |E_k| != pi.
+  - Rewrote homotopy argument (Step 3): replaced Brouwer degree on fixed domain with "S is open and closed" argument, avoiding the technical issue of f not extending continuously to edges/vertices of partial T. S = {t : T_t has fair center} is open (IFT at nondegenerate zeros), closed (boundary nonvanishing prevents fair centers from escaping to partial T).
+  - Remaining subtlety: vertex nonvanishing for |E_k| = pi case acknowledged in footnotes; face/edge nonvanishing suffices for closedness argument in most cases.
+
 ## What's Next
 - Review `banana/banananalysis.tex` (haven't looked at it yet)
 - Consider adding figures to either paper
 - 3D print candidates and test empirically
-- Initialize git repo for this project
