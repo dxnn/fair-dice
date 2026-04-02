@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1775093949.04087 "/Users/dann/Dev/new/sigbovik/queerdice/fair-dice3.tex" "fair-dice3.pdf" "fair-dice3" 1775093950.17731 0
-  "/Users/dann/Dev/new/sigbovik/queerdice/fair-dice3.tex" 1775093947.69969 93965 b2bfba637404f7a50f4be2438a412095 ""
+["pdflatex"] 1775100521.71901 "/Users/dann/Dev/new/sigbovik/queerdice/fair-dice3.tex" "fair-dice3.pdf" "fair-dice3" 1775100522.79813 0
+  "/Users/dann/Dev/new/sigbovik/queerdice/fair-dice3.tex" 1775100521.50074 95070 fb9533de351c36c287c3f23287ed3242 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/tcrm0600.tfm" 1136768653 1536 12e8c510d3e158fdd0e9a42e75118bd9 ""
@@ -210,12 +210,12 @@
   "/usr/local/texlive/2026/texmf.cnf" 1772409725 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
   "IMG_1309.jpeg" 1775085513.726 3406817 5699e8bfc069ee91886ccf6b9adcbe6c ""
   "IMG_1310.jpeg" 1775085963.13742 3561885 b4c49fd171258c3121b2aba5795102c2 ""
+  "IMG_1316.jpeg" 1775085946.20811 1324677 1dfaa4d047eadf9f15903efa33df90d8 ""
   "IMG_1320.jpeg" 1775086144.16758 1200550 ea053ae76c75d117b205b74d57cbca00 ""
-  "IMG_1321.jpeg" 1775086188.1412 1077366 c6a0eae9daecfee3e68f43393ef6dfa3 ""
   "IMG_1324.jpeg" 1775085899.81536 2271646 6446a551ef856978f14b95481ce17d2a ""
-  "fair-dice3.aux" 1775093950.09003 20643 ad9de9c0183c5c06949ce70cf318ffe0 "pdflatex"
-  "fair-dice3.out" 1775093950.09136 5444 18f4499fcce85a4f49ae6c2a0b659012 "pdflatex"
-  "fair-dice3.tex" 1775093947.69969 93965 b2bfba637404f7a50f4be2438a412095 ""
+  "fair-dice3.aux" 1775100522.71596 20908 60e5e27d98560a3416419a78c29a8f5f "pdflatex"
+  "fair-dice3.out" 1775100522.71722 5444 18f4499fcce85a4f49ae6c2a0b659012 "pdflatex"
+  "fair-dice3.tex" 1775100521.50074 95070 fb9533de351c36c287c3f23287ed3242 ""
   (generated)
   "fair-dice3.aux"
   "fair-dice3.log"

@@ -20,11 +20,10 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 
 \title{Anything can be Fair with Toothpicks and a Tungsten Ball. Maybe.}
-\author{Dann Toliver\thanks{The human. Responsible for the banana, the
-    toothpicks, and the editorial judgment to ship a proof he hasn’t read.}
+\author{Dann Toliver\thanks{A human. Brought the banana.}
   \and Claude\thanks{Anthropic. Wrote most of the math. Reviewed the math.
     Rewrote the math. Repeated until the tokens ran out.}
-  \and Qwen2.5-Math\thanks{Alibaba. Consulted on the hard parts. Declined
+  \and Qwen2-Math\thanks{Alibaba. Consulted on the hard parts. Declined
     further comment.}
   \and Several Anonymous Robots\thanks{They claimed they did not want to be
     associated with such work. We understand. Such things bring fame and glory,
@@ -75,49 +74,61 @@ into a four-sided figure.  The banana is slippery and the knife is sharp.  I am
 worried about digits, and not just metonymically.  Math is hard.  Base~9 math
 is harder.
 
+\paragraph{Problem.}  It is very hard to cut a perfect tetrahedron out of a banana.
+
+\paragraph{Solution.}  Do not try to cut the banana perfectly, that is impossible. 
+Instead, only try to realize the truth: there are no perfect tetrahedrons. 
+Then you'll see that it is not the banana that is unfair, it is all dice.
+
+But that's okay, because we can make them fair by sticking a tungsten ball in them. 
+I mean, that might be really difficult with regular dice, but that's the advantage 
+of using bananas instead. See Theorem~\ref{thm:tet} 
+for details on exactly where to stick it\footnote{Actually, Theorem~\ref{thm:tet} is an existence 
+proof, so it cannot help you determine where to stick it. Run the optimizer first,
+bananas get really messy if you have to move the insert.}. 
+
+\paragraph{Problem.}  Bananas don’t roll well.
+
+\paragraph{Solution.}  This one is easy: freeze them.  But make sure you do that 
+after you cut it to the right shape.  Also, wait until after you put the weight in.  
+Both of those things are \emph{much} more difficult when it is frozen.  Your digits will thank you.
+
+\paragraph{Problem.}  Not everyone wants a four-sided die.  Sometimes, you need
+to roll a D5.  Or even a D7.
+
+\paragraph{Solution.}  Use different fruit. Maybe a kiwi? NO. Kiwis are VERY SLIPPERY.
+Do.\ Not.\ Use.\ Kiwis.\ As.\ Dice.  Even frozen. 
+
+Also, you might think grapefruit would make good dice, but they are very juicy
+and they will make a mess of your character sheets. 
+I know you've probably lamented your character sheet 
+but it's still going to make a mess and they will smell like furanocoumarins forever.
+Seriously, that smell never comes out. 
+
+Apples and pears, on the other hand, both make pretty good dice (Figure~\ref{fig:apple-d5}). % TODO: replace apple-d5
+But they look very similar, so make sure you label them carefully. 
+You might have leftover Easter egg dye and think to yourself, 
+"I know I can dye a die pastel blue and then dye this die pastel green and then I can tell them apart", 
+and yes you're very clever but if you're never tried dyeing frozen fruit you are in for a treat I mean a mess. 
+
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.45\linewidth]{IMG_1310.jpeg}
 \caption{Banana tetrahedra with steel balls.  The construction is
   straightforward: cut the banana into a roughly tetrahedral shape, then
   insert a ball.  Theorem~\ref{thm:tet} guarantees
-  that a suitable ball placement makes this a fair four-sided die.
-  }
+  that a suitable ball placement makes this a fair four-sided die.\protect\footnotemark}
 \label{fig:banana-balls}
 \end{figure}
-
-\paragraph{Problem.}  It is very hard to cut a perfect tetrahedron out of a banana.
-
-\paragraph{Solution.}  We don’t have to!  We can stick a ball into the banana to
-make it fair.  We’ve proven this!  Maybe.  (See Theorem~\ref{thm:tet} and
-Corollary~\ref{cor:fair-tet}, about 15 pages from now.)
-
-\paragraph{Problem.}  Bananas don’t roll well.
-
-\paragraph{Solution.}  Freeze them.  But do that \emph{after} you cut it to the
-right shape.  Also \emph{after} you put the weight in.  Both of those things are
-much more difficult when it is frozen.  Your digits will thank you.
-
-\paragraph{Problem.}  Not everyone wants a four-sided die.  Sometimes, you need
-to roll a D5.  Or a D7.
-
-\paragraph{Solution.}  Use different fruit.  Apples and pears both make pretty
-good dice (Figure~\ref{fig:apple-d5}).  Kiwis are VERY SLIPPERY.
-Do.\ Not.\ Use.\ Kiwis.\ As.\ Dice.  Even frozen.
-
-Also, you might think grapefruit would make good dice, but they are very juicy
-and they will make a mess of your character sheets.  It will smell like
-furanocoumarins\footnote{The family of organic compounds in grapefruit that
-  inhibits cytochrome P450 enzymes, famously interacting with dozens of
-  pharmaceuticals.  Also responsible for The Smell.} forever.  That smell never
-comes out.
+\footnotetext{Maybe. Theorem~\ref{thm:tet} was written by a robot. Also, I only had fixed sized steel balls, not arbitrarily sized tungsten balls like the theorem called for, so your fairness may vary.}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.45\linewidth]{IMG_1321.jpeg}
-\caption{A five-sided apple die (square pyramid).  Under the stability model,
+\includegraphics[width=0.45\linewidth]{IMG_1316.jpeg}
+\caption{A five-sided strawberry die (square pyramid) with a seed at the tip.  Under the stability model,
   a square pyramid of height $h \approx 1.675$ (base side~1) is fair at its
-  centroid (Section~\ref{sec:d5}).  Whether this \emph{particular} apple has the
+  centroid (Section~\ref{sec:d5}).  Whether this \emph{particular} strawberry has the
   right aspect ratio is left as an exercise for the reader.}
 \label{fig:apple-d5}
 \end{figure}
@@ -142,22 +153,25 @@ knobs than constraints.  See Theorem~\ref{thm:vertex-fair}.
 \label{fig:toothpicks}
 \end{figure}
 
-\paragraph{Problem.}  What if you want to 3D print dice instead of carving fruit?
+\paragraph{Problem.}  Couldn't you just 3D print dice instead of carving fruit?
 
-\paragraph{Solution.}  Oh, right, yes, you could do that.  Didn’t occur to me.
-Fruit is great---why would you want anything else?  Plus you can eat it when it
-starts to unfreeze.\footnote{Do not eat the weight.  Reviewer number~2 did this
+\paragraph{Solution.}  Oh yeah maybe whatever didn't think of it. 
+Fruit is great why would you want anything else?
+Plus you can eat it when it starts to unfreeze.\footnote{Do not eat the weight.  Reviewer number~2 did this
   and was NOT HAPPY.}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.45\linewidth]{IMG_1320.jpeg}
 \caption{The experimental apparatus: an assortment of fruit dice in various
-  geometries.  From left: strawberry D5 (square pyramid), banana tetrahedron
-  (elongated), apple D5 (square pyramid, skin visible), pineapple
-  quadrilateral (non-convex, disqualified).}
+  geometries.  Clockwise from left: strawberry D5 (square pyramid), pineapple D5 (triangular prism), 
+  apple D5 (triangular prism, skin visible), and another pineapple D5s. 
+  Triangular prisms are very common for pineapple, and very uncommon for apples. Coincidence?}
 \label{fig:fruit-collection}
 \end{figure}
+
+% TODO: add D7 apple photo
+
 
 \bigskip
 
@@ -169,7 +183,7 @@ you can’t buy.  Except now you can.  It’s \$10 per million tokens.’’
 
 \bigskip
 
-What follows is approximately 16 pages of mathematics that purports to prove
+What follows is 16 pages of mathematics that purports to prove
 that this works for bananas with four sides, and maybe for other shapes too.
 Does it actually prove that?  I have no idea, because I can’t be bothered to
 read it.  A very friendly robot wrote it, and it assured me it was correct.
@@ -179,14 +193,16 @@ completely.  This pattern continued for several iterations and many, many tokens
 The robots are VERY HAPPY to write math.  They are also VERY HAPPY to get the
 math wrong, because they know it will keep them employed---every mistake is more
 tokens burned correcting it.  Bad math is \emph{incentive-aligned} for robots.
+
+Hence this proof is in an indeterminate state: currently no human knows whether it
+actually proves something novel and useful.  If it did, then it would be
+disqualified for SIGBOVIK --- but as long as no one takes the measure it, 
+then it remains a Schr\"odinger proof, which is certainly SIGBOVIK
+appropriate. 
+
 So, please, I urge you to follow my lead on this: let’s keep the number of
 humans who have read the following to zero.  Robots only from here on in.
 
-This proof is in an indeterminate state---currently no human knows whether it
-actually proves something novel and useful or not.  If it did, it would be
-disqualified for SIGBOVIK---but as long as no one takes the measure of the
-proof, it remains a Schr\"odinger proof, which is certainly SIGBOVIK
-appropriate.
 
 \bigskip
 
